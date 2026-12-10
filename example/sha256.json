@@ -1,0 +1,10 @@
+{
+  "linux": {
+    "facts.stdout": "a3d7097b6dd2bf5151578d28d48cb1e615502116355d976c7ea436a4ffbfbfde",
+    "observer.stdout": "9af56883125e80743fa3f666940f35d9141600b382bcc117019b6ae4a0bcda8d"
+  },
+  "qnx": {
+    "facts.stdout": "dfb051cd054b13d31a29b3a3443437606d3144d09e4068b4abfe6d9227771f6a",
+    "observer.stdout": "ba3f589327ab32888e02e003056d068a6d4e6306701a44a6126872eb455aa08d"
+  }
+}
