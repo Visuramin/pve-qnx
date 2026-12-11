@@ -1,0 +1,27 @@
+{
+  "export_log": {
+    "aarch64_elf": "1ad6f0200c7164a9ed7bfb5efc1c3387bbbd640fdea72919be30a0be21cb1a96",
+    "ast_and_edit_ns": 55811245,
+    "manual_edit_replay_ns": 120785
+  },
+  "frame_log": {
+    "aarch64_elf": "bd4fb43a2b16af2b121e66abac233f3394c5c83c72f372191db6f0be79e9adac",
+    "ast_and_edit_ns": 60969505,
+    "manual_edit_replay_ns": 62149
+  },
+  "relay": {
+    "aarch64_elf": "253b558c80c315d14f7f38cffa97f8ba7d23d5954ed847911163205dcd5b2a43",
+    "ast_and_edit_ns": 47609644,
+    "manual_edit_replay_ns": 103098
+  },
+  "service_log": {
+    "aarch64_elf": "a249a3566081190b594e37455942d69c0c15de390ae84c5eaa251d46fc9d295f",
+    "ast_and_edit_ns": 55934764,
+    "manual_edit_replay_ns": 85926
+  },
+  "shift_window": {
+    "aarch64_elf": "b6e09b2ab9978049612db7e9aebd541989456e17ae178b721019bde1f722a7ea",
+    "ast_and_edit_ns": 103477598,
+    "manual_edit_replay_ns": 99145
+  }
+}

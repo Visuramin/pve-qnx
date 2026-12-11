@@ -1,0 +1,16 @@
+linux before all   148800/148800 exact; 0 wrong decisions; sha256=a4c37a503c353b79c0d9377e8cb5081ba2256d458921be2be7290e8f763241c1
+linux short  all   148800/148800 exact; 0 wrong decisions; sha256=a4c37a503c353b79c0d9377e8cb5081ba2256d458921be2be7290e8f763241c1
+linux after  all   148800/148800 exact; 0 wrong decisions; sha256=a4c37a503c353b79c0d9377e8cb5081ba2256d458921be2be7290e8f763241c1
+linux manual all   148800/148800 exact; 0 wrong decisions; sha256=a4c37a503c353b79c0d9377e8cb5081ba2256d458921be2be7290e8f763241c1
+qnx   before all   2761/148800 exact; 104355 wrong decisions; sha256=19ef5de1da21211907a71599399b6b1dfec380445713603699e69220e7c3202c
+qnx   short  all   2703/148800 exact; 146097 wrong decisions; sha256=a41226fcbf466b779c4e055afe74e816e700bd47350cea81b251c79179f73da7
+qnx   after  all   148800/148800 exact; 0 wrong decisions; sha256=a4c37a503c353b79c0d9377e8cb5081ba2256d458921be2be7290e8f763241c1
+qnx   manual all   148800/148800 exact; 0 wrong decisions; sha256=a4c37a503c353b79c0d9377e8cb5081ba2256d458921be2be7290e8f763241c1
+linux before edges 17/17 exact; 0 wrong decisions; sha256=1d568624133b89de50864569f2d0bf22f3761d1aa25912ccff521d5e03d5df35
+linux short  edges 17/17 exact; 0 wrong decisions; sha256=1d568624133b89de50864569f2d0bf22f3761d1aa25912ccff521d5e03d5df35
+linux after  edges 17/17 exact; 0 wrong decisions; sha256=1d568624133b89de50864569f2d0bf22f3761d1aa25912ccff521d5e03d5df35
+linux manual edges 17/17 exact; 0 wrong decisions; sha256=1d568624133b89de50864569f2d0bf22f3761d1aa25912ccff521d5e03d5df35
+qnx   before edges 13/17 exact; 3 wrong decisions; sha256=5277f500324bde52a5a9a3d0de8803afa7fb2e041ca2903aa8564eb30258662c
+qnx   short  edges 13/17 exact; 4 wrong decisions; sha256=fdbc771cdb953d7a3e1a9e39721e789a6fd7156480e74b72730c988649c9a5e9
+qnx   after  edges 17/17 exact; 0 wrong decisions; sha256=1d568624133b89de50864569f2d0bf22f3761d1aa25912ccff521d5e03d5df35
+qnx   manual edges 17/17 exact; 0 wrong decisions; sha256=1d568624133b89de50864569f2d0bf22f3761d1aa25912ccff521d5e03d5df35

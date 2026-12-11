@@ -1,0 +1,79 @@
+{
+  "rows": [
+    {
+      "arm": "manual",
+      "commands": 3,
+      "first_s": 0.6894206169999961,
+      "total_s": 2.048430437999997,
+      "output_files": 19,
+      "transfers": 0,
+      "builds": 0
+    },
+    {
+      "arm": "review",
+      "commands": 1,
+      "first_s": 0.539442777000005,
+      "total_s": 0.7260523239999941,
+      "output_files": 19,
+      "transfers": 0,
+      "builds": 0
+    },
+    {
+      "arm": "review",
+      "commands": 1,
+      "first_s": 0.6726877090000016,
+      "total_s": 0.8998814089999883,
+      "output_files": 19,
+      "transfers": 0,
+      "builds": 0
+    },
+    {
+      "arm": "manual",
+      "commands": 3,
+      "first_s": 0.8491632140000149,
+      "total_s": 2.1260503770000128,
+      "output_files": 19,
+      "transfers": 0,
+      "builds": 0
+    },
+    {
+      "arm": "manual",
+      "commands": 3,
+      "first_s": 0.5973810909999884,
+      "total_s": 1.8079006259999915,
+      "output_files": 19,
+      "transfers": 0,
+      "builds": 0
+    },
+    {
+      "arm": "review",
+      "commands": 1,
+      "first_s": 0.554162056999985,
+      "total_s": 0.7624538279999911,
+      "output_files": 19,
+      "transfers": 0,
+      "builds": 0
+    }
+  ],
+  "hashes": {
+    "evidence.html": "faab3b0e0a0d48346e3d5fcca689aeaf23beb3adc1d82043e5980bc216bae043",
+    "approved/numeric.h": "10824febf4ade9aad31ede6d951708044963c3c60bea91275aa65f0c376de3c4",
+    "approved/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "approved/decision.json": "4179be57fd24da6d70b4c8d0371fdfeeaa42e13afa2fc190cdb1a31abfaa3d95",
+    "approved/numeric_rc3.h": "ae003d04f32686e4f07ec585d094ce61f4c51b7045b6965644f2d6bdef89d42a",
+    "approved/fixed.h": "bfdd3f19b3a7e46cf6b1c76369dc7eea9cce1683c336a0222de860ec06f54a20",
+    "approved/cJSON/LICENSE": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c",
+    "approved/cJSON/cJSON.c": "cd979560a5a817a8fe61ab826ed6b05cf8e8d09d868c8acfd90c1eb780a2a06b",
+    "approved/cJSON/cJSON.h": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+    "approved/tomlc17/LICENSE": "f949d0976f85076c96fc5122f0632b5a1b806d8b2badbe968c42c97230e6e79e",
+    "approved/tomlc17/tomlc17.c": "febb676814aae3de650194e95ecf40d959d2a7e64de425a1cb6725c204d4bccc",
+    "approved/tomlc17/tomlc17.h": "29c0909092f4b23c7edce705167064f4a90548db5334b4aa2cd95d7ad801adb9",
+    "approved/parson/LICENSE": "ea4347d6cdbf46b37f436d02150fc7c4167280e8d0c3269b5d61ef1d0a002542",
+    "approved/parson/parson.c": "3fe185c9067011558f624233e03ecfa6428e9b52b4348414f7fbfa384141bfb4",
+    "approved/parson/parson.h": "1909de7cdfa3b4383f2779ea6677b48a8a916ef975ca20c303ec5943459bb0f8",
+    "approved/tomlc99/LICENSE": "65208711da5db7c659d3739062ea6ab9ab1322409e095fafa3b7de87d44ddcec",
+    "approved/tomlc99/toml.c": "5e48a7414e03f3cc5f6cdfb8a64658fafacebb6f36536a7127038899af9ced78",
+    "approved/tomlc99/toml.h": "54743ee323a09a99f53e409de0e14890db0bd5afcd5ac7f0b867e6e238eb594a",
+    "approved/tomlc99/toml_cat.c": "6479914840394118b5cea668ee3319c3a06d25130e5cb1a532ad660c193446f6"
+  }
+}

@@ -1,0 +1,6 @@
+drop required=5
+drop required=5
+send AX:17
+send B:0
+drop required=8
+send CELL:256

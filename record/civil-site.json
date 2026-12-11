@@ -1,0 +1,21 @@
+{
+  "sites": [
+    {
+      "api": "strptime",
+      "decision": "ADAPT",
+      "format": "%Y-%m-%d",
+      "function": "parse_civil",
+      "line": 14,
+      "reason": {
+        "calendar": true,
+        "expand": false,
+        "queries": [
+          1,
+          3
+        ],
+        "rollback": false
+      }
+    }
+  ],
+  "source_sha256": "41ba5f34e854d5decaa07795b23dcbc091c6617361713671fb955ad5d17a2f1c"
+}

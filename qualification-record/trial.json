@@ -1,0 +1,162 @@
+{
+  "builds": {
+    "linux-demonew": {
+      "bytes": 56264,
+      "sha256": "514643bad4ee916eefd2c103698707cdf093c468ccd52c9c0f0957e12b969a97"
+    },
+    "linux-demoold": {
+      "bytes": 56200,
+      "sha256": "6aff093bf344c99f04f32ed59d78a1c022b4d42a69a80c4fc8c46243a85e0a90"
+    },
+    "linux-edge": {
+      "bytes": 50000,
+      "sha256": "d10afaebb70972509e769960955fccca517da31d70f130a860dabbf21ef2174a"
+    },
+    "linux-mnew": {
+      "bytes": 56104,
+      "sha256": "8c3457cfe6e4b0f4a0a4b8e6803a54d4a7f2e48dbd121938220c09a3b2a71e6b"
+    },
+    "linux-mold": {
+      "bytes": 56040,
+      "sha256": "d1a02d2d92469c4e1127902e9d4e31f5085f3fada40fffe8517172162d71a749"
+    },
+    "linux-samplen": {
+      "bytes": 44384,
+      "sha256": "c06acfee1e921060b02970384e54f20c9e9726ff17c96ff0c237cefb19397b65"
+    },
+    "linux-sampleo": {
+      "bytes": 44216,
+      "sha256": "c39daece3273a249a6652df5a7945bc25b231dd6ccca8f6d7f3f7f79c104104b"
+    },
+    "linux-tbounded": {
+      "bytes": 48432,
+      "sha256": "eb49ddbc64fa744c928bf98f924121caa49354e99237108b5e42434e309abfcc"
+    },
+    "linux-tnew": {
+      "bytes": 48200,
+      "sha256": "f49c79247a8d198b8ac11d78f2ba8c43bef1259d92f2430cc8dbd838b1fecad2"
+    },
+    "linux-told": {
+      "bytes": 43944,
+      "sha256": "a7ab1e44b8e54afc3870347ffcdab4596caf72d556d9d70e0698f0dbc4c4cbd7"
+    },
+    "qnx-demonew": {
+      "bytes": 53504,
+      "sha256": "1c1c8967d7dd64b4a5a076876bdf8902ee54ad4c1d4d93be787d4bed38d876cf"
+    },
+    "qnx-demoold": {
+      "bytes": 49328,
+      "sha256": "597a3b05680f2daa5135dcafc5b09fa309f891b793877fceb87de988cd0d9a35"
+    },
+    "qnx-edge": {
+      "bytes": 59424,
+      "sha256": "448453138c3b5e14076e915862215043dc86fcc89ba627e7cc7172bc1f3d7e0f"
+    },
+    "qnx-mnew": {
+      "bytes": 57568,
+      "sha256": "260c16187c0a9ed2b5132be8e24b8fe3363f925945c10040baf2eae83da4a957"
+    },
+    "qnx-mold": {
+      "bytes": 53392,
+      "sha256": "26a8bb563ce04a7f8a03ba4d2ec600c56b94227fc4e8a617235ac5423f5bd22c"
+    },
+    "qnx-samplen": {
+      "bytes": 45272,
+      "sha256": "437d5b4a835622d5c303b1114198cb8bb7b31c71fab15d858dfa8d978414cf05"
+    },
+    "qnx-sampleo": {
+      "bytes": 41040,
+      "sha256": "18f3330397b6ac7fcf5053a77181ac5a536757a7d881b8ef969a609008d56693"
+    },
+    "qnx-tbounded": {
+      "bytes": 45328,
+      "sha256": "802876d1784efc02b209fc5cf87499a56f10479449741373cc4ac9056ece1db9"
+    },
+    "qnx-tnew": {
+      "bytes": 45192,
+      "sha256": "6f5eb90a13872e7caf7dacd12cd4ebf7598f5e39ba77113d3c263ba10a951c4c"
+    },
+    "qnx-told": {
+      "bytes": 45048,
+      "sha256": "f923c0033505999faa83c5325ef66d646d5b2a44ce4cf1d4f80eaf94fab7c6c7"
+    }
+  },
+  "engine": {
+    "decimal/numeric.h": "10824febf4ade9aad31ede6d951708044963c3c60bea91275aa65f0c376de3c4",
+    "portlab/numeric_trial.py": "30f0e600581f3d7d48c2b4123ff04c70aa5134870b3212cdde7ee253fec116e8",
+    "portlab/qualification.py": "3d2736d98a33bcb6336cae3ab8bcf19d6a4300093b5fdcf3ff1245d53351ee65",
+    "qualification/cases.py": "6b84f1de1d9768ef25f901391bb09d70cc1b5e10ac4832412e0ad359251d0d55",
+    "qualification/config.c": "9edc8ce8fa27870e7cb10fd9d7f76aa3c10fa5628202f43ed2f5327333de5e1f",
+    "qualification/edge.c": "e86a6682d4e0387d5c74594eb9c9f2698c13b89dbdaab77b5eb100a663873daa",
+    "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "qualification/ipc.c": "966819ac1ce3e40c594248c4b2aaa05d40e0fe04e9c15cd1a980e3c8dcb195fd",
+    "qualification/modern.c": "61b321998aa507f957e6bc2f2af653b09838fb62874e3a5e70ec291e22233d3f"
+  },
+  "pins": {
+    "tinyexpr": {
+      "commit": "ba2e32bbcc2d1e644a7e132d24c2f542821cabe0",
+      "files": {
+        "LICENSE": "aceec33bbb71b99e691681f24fb92f61de7ac6240ca81075863c58ad76d882c9",
+        "tinyexpr.c": "d98452135db9fbd7c233b23e66103450d785df5251067799ddf3cc6bbd96611a",
+        "tinyexpr.h": "6644032507c078167a7ec6e134b6f5bd2147f4d96d955923285dac8c6feb16d8"
+      }
+    },
+    "tomlc17": {
+      "commit": "93f6a3eedeaeba594cd6b8831222e1e036823142",
+      "files": {
+        "LICENSE": "f949d0976f85076c96fc5122f0632b5a1b806d8b2badbe968c42c97230e6e79e",
+        "simple/simple.c": "72e3c66b78622bbda3db512b6a48f7ed7f005b258becb5394d23e0f2fdf00e4e",
+        "simple/simple.toml": "75d33ecbe0397e3662a177624539b2fd47aebd37c989642b380d5e37514b81be",
+        "src/tomlc17.c": "41cedef3c1214a5bbfac750bd2017ac7ba2952429b436af50f2582decf6e29cf",
+        "src/tomlc17.h": "29c0909092f4b23c7edce705167064f4a90548db5334b4aa2cd95d7ad801adb9"
+      }
+    },
+    "tomlc99": {
+      "commit": "62ce93ceb713dc49909d0fef1411f9d37bef83f2",
+      "files": {
+        "LICENSE": "65208711da5db7c659d3739062ea6ab9ab1322409e095fafa3b7de87d44ddcec",
+        "sample.toml": "4838b295ac8465c084b8cc310df72a7a078af9fcbf0e799a3f82dded8510d92f",
+        "stdex/float1.toml": "56b2ed628a0bd622c4b6979aef9b5fa21c4184167b1e2984a48fa7a138abbab6",
+        "stdex/float5.toml": "732ef3b1c888a4d9196c92b79361c0669c8ee295d6723519699670e34c305721",
+        "toml.c": "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26",
+        "toml.h": "54743ee323a09a99f53e409de0e14890db0bd5afcd5ac7f0b867e6e238eb594a",
+        "toml_cat.c": "26541fad6c1263bc96a43bb006a25489bcfdce987a82e3be865b052fc80544d8",
+        "toml_json.c": "75bc78e228a578c099e75d70c2153c5ff89f7cf43b11b7800fbddaa751f7b20e",
+        "toml_sample.c": "310c2a72150b4ed4ceb76a9d1ffa39e454c3cf029a458146f92c62ff2de93734"
+      }
+    }
+  },
+  "seed": "rc4-fixed-release",
+  "selected": "exact",
+  "sites": {
+    "tinyexpr": {
+      "calls": 0,
+      "decision": "REVIEW",
+      "reason": "expected one unambiguous direct strtod call"
+    },
+    "tomlc17": {
+      "decision": "TRIAL",
+      "site": {
+        "caller": "scan_float",
+        "end": 76861,
+        "end_position_argument": true,
+        "line": 2746,
+        "offset": 76855,
+        "return": "double",
+        "source_sha256": "41cedef3c1214a5bbfac750bd2017ac7ba2952429b436af50f2582decf6e29cf"
+      }
+    },
+    "tomlc99": {
+      "decision": "TRIAL",
+      "site": {
+        "caller": "toml_rtod_ex",
+        "end": 51107,
+        "end_position_argument": true,
+        "line": 2201,
+        "offset": 51101,
+        "return": "double",
+        "source_sha256": "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26"
+      }
+    }
+  }
+}

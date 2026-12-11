@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVE · Inspect the QNX numeric trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3ee;color:#183235;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:36px clamp(18px,4vw,56px) 72px}header{border-top:5px solid #116351;padding-top:21px}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em;line-height:1.02;margin:0 0 18px}h2{font-size:23px;line-height:1.23}
+.intro{max-width:810px}section{margin-top:24px}fieldset{display:flex;gap:18px;flex-wrap:wrap;border:0;margin:0;padding:0}
+label{font-weight:600}select{display:block;min-width:145px;padding:9px 12px;margin:4px 0;font:inherit;color:inherit;border:1px solid #74867e;background:white;border-radius:5px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}.stat{background:#183638;color:#fffef5;border-radius:7px;padding:14px 19px;flex:1;min-width:165px}
+.stat span{display:block;font-weight:650;font-size:30px;color:#b2eacb}.scroll{max-height:450px;overflow:auto;border:1px solid #b9c7bf;background:white}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;text-align:left;border-bottom:1px solid #dce0d8}th{background:#dfeae2;position:sticky;top:0}
+code{font:14px Consolas,monospace}.bad{background:#ffecd0;color:#713d00}.long{overflow-wrap:anywhere;min-width:145px;max-width:245px}small{color:#405c59}
+
+:root{color-scheme:light}html{scroll-behavior:smooth}body{font-family:Inter,"Segoe UI",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid #aebcb7;gap:4px;margin:24px 0}nav button{background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 15px;color:#274a45;font-weight:600}
+nav button[aria-pressed=true]{border-color:#116351;color:#073b32;background:#e0e9e3}
+:focus-visible{outline:3px solid #92630a;outline-offset:2px}.controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:.8em 0}
+.controls input[type=search]{padding:8px;border:1px solid #74867e;border-radius:4px}pre{overflow:auto;max-height:22em;padding:18px;background:#153235;color:#eef7ed;font:14px/1.6 Consolas,monospace}
+details{margin:18px 0}summary{cursor:pointer;font-weight:650}h1{max-width:18ch}.scroll:focus-visible{outline-offset:0}
+@media(max-width:660px){main{padding:18px 12px 44px}nav button{padding:9px 7px;font-size:14px}.stat{min-width:100px;padding:12px}.stats{gap:6px}h2{font-size:21px}select{max-width:100%}.controls{align-items:flex-start}.scroll{max-width:100%}th,td{padding:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><main><header><h1>What changed on QNX?</h1><p class="intro">Inspect values returned by the original library and the approved C source. Every table is reconstructed from target captures.</p></header>
+<nav aria-label="Evidence views"><button data-view="config">TOML configuration</button><button data-view="json">JSON catalog</button><button data-view="bounds">Conversion limits</button><button data-view="message">QNX messaging</button><button data-view="fixed" hidden>Fixed output</button></nav>
+<section id="fixed" hidden><h2>Identical binary64, different fixed output</h2><p id="formatSummary"></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>System</th><th>Native %f for 5e+22</th><th>Native %e control</th><th>Native %g control</th></tr></thead><tbody id="formatRows"></tbody></table></div><p>Scope: two pinned caller sites, dot radix, up to 18 fractional digits in the helper and six at the actual calls. Scientific and general notation are controls.</p></section>
+<section id="config" hidden><h2>Configuration replay</h2><p id="configSummary" class="intro"></p><div class="controls"><label>Configuration library<select id="cfgLib"><option>tomlc17</option><option>tomlc99</option></select></label><label>Find a decimal <input type="search" id="lookup" autocomplete="off"></label><label><input type="checkbox" id="only" checked> Show differences only</label></div>
+<div class="scroll" tabindex="0" aria-label="Configuration results"><table><thead><tr><th>Input decimal</th><th>Exact reference</th><th>Original QNX</th><th>Adapted QNX</th></tr></thead><tbody id="configRows"></tbody></table></div><p id="configCount" aria-live="polite"></p><details><summary>Inspect the source change</summary><pre id="patch"></pre></details></section>
+<section id="bounds" hidden><h2>Decimal boundaries and native C behavior</h2><p id="boundSummary"></p><div class="scroll" tabindex="0"><table><thead><tr><th>Candidate</th><th>Selection differences</th><th>Held-out differences¹</th><th>End or errno changes</th><th>Raw flag differences across calls</th></tr></thead><tbody id="boundRows"></tbody></table></div><p>¹ Compared to the exact reference in the supported nearest mode and to native behavior on pass-through cases. Totals include each available rounding mode.</p><p id="localeEvidence"></p></section>
+<section id="message" hidden><h2>Synchronous requests between QNX processes</h2><p>Each timed trial transports 390 known values. One warm-up pair was excluded. Alternating batch order limits ordering bias. Elapsed throughput includes sender-side validation. RTT covers MsgSend through the reply.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Values per request</th><th>Timed exchanges</th><th>Median RTT µs</th><th>p95 µs</th><th>p99 µs</th><th>Values/s</th><th>Sender CPU ms/trial</th></tr></thead><tbody id="messageRows"></tbody></table></div><p id="timeoutEvidence"></p></section>
+<section id="json" hidden><h2>JSON library results</h2><fieldset><label>Library<select id="lib"><option>cJSON</option><option>parson</option></select></label>
+<label>Inputs<select id="group"><option value="catalog">USGS catalog</option><option value="holdout">Fresh holdout</option><option value="selection">Recipe selection</option><option value="all">All inputs</option></select></label>
+<label>Rows<select id="filter"><option value="changed">Different native result</option><option value="wide">Wider conversion differs</option><option value="all">Every row</option></select></label></fieldset>
+<section class="stats" id="stats" aria-live="polite"></section>
+<h2>Returned bits</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Input / provenance</th><th>Oracle</th><th>Linux</th><th>Native QNX</th><th>Wider float</th><th>Selected</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="count" aria-live="polite"></p><h2>Target verification</h2><p class="intro" id="ipc"></p><p><small>QNX OS 8.0.0 · x86-64 QEMU · C locale · round to nearest. Catalog numbers are inputs to a library test. Geophysical accuracy and operational deployment were outside the experiment.</small></p></section></main>
+<script>
+const evidence=/*EVIDENCE*/null;
+const get=id=>document.getElementById(id);
+function cell(parent,kind,value,cls){const element=document.createElement(kind);if(cls)element.className=cls;element.textContent=value;parent.appendChild(element);return element}
+function draw(){
+const lib=get("lib").value,g=get("group").value,f=get("filter").value;
+const rows=evidence.traces[lib].filter(r=>g==="all"||r[0]===g);
+const stats=get("stats");stats.replaceChildren();
+for(const [label,val] of [["Input numbers",rows.length],["Native differences",rows.filter(r=>r[3]!==r[5]).length],["Selected differences",rows.filter(r=>r[3]!==r[7]).length]]){
+const el=cell(stats,"div","","stat");cell(el,"span",val);cell(el,"div",label)}
+const shown=rows.filter(r=>f==="all"||(f==="wide"?r[6]:r[5])!==r[3]);const tbody=get("body");tbody.replaceChildren();
+for(const r of shown){const tr=cell(tbody,"tr","");const td=cell(tr,"td","","long");cell(td,"code",r[1]);cell(td,"div",r[2]);for(let i=3;i<8;i++){cell(cell(tr,"td","",r[i]!==r[3]?"bad":""),"code",r[i]);}}
+get("count").textContent=shown.length+" matching rows in this view.";
+const v=evidence.summary.libraries[lib].cand;
+get("ipc").textContent="The QNX coordinator checked "+v.ipc16.rows+" scalar results in "+v.ipc16.messages+" native request/reply messages. Single-result messages required "+v.ipc1.messages+" round trips. Both traversed a process boundary.";
+}
+for(const k of ["lib","group","filter"])get(k).addEventListener("change",draw);draw();
+const qual=evidence.qualified;
+const formatting=evidence.formatting;
+function tableRow(body,cols){const tr=cell(get(body),"tr","");for(const x of cols)cell(tr,"td",x);}
+function filterConfig(){let q=get("lookup").value.trim(),only=get("only").checked;get("configRows").replaceChildren();let n=0;
+const name=get("cfgLib").value,table=qual.tables[name],changed=table.rows.filter(r=>r[1]!==r[2]).length;
+get("configSummary").textContent=name+" returned a different binary64 value in "+changed+" of "+table.rows.length+" configuration documents. The approved source differed in "+table.rows.filter(r=>r[1]!==r[3]).length+". Each document was parsed through the public table API.";
+get("patch").textContent=table.diff;
+for(const r of table.rows){if(!r[0].includes(q)||(only&&r[1]===r[2]))continue;let tr=cell(get("configRows"),"tr","");r.forEach((v,i)=>cell(cell(tr,"td","",i===2&&r[1]!==v?"bad":""),"code",v));n++;}
+get("configCount").textContent=n+" matching rows.";}
+function showView(name){for(const btn of document.querySelectorAll("nav button")){const on=btn.dataset.view===name;btn.setAttribute("aria-pressed",String(on));get(btn.dataset.view).hidden=!on;}}
+for(const btn of document.querySelectorAll("nav button")){btn.addEventListener("click",()=>showView(btn.dataset.view));if(!qual&&btn.dataset.view!=="json")btn.hidden=true}
+if(qual){const r=qual.review,n=r.config_differences["qnx-told"].length;
+get("cfgLib").addEventListener("change",filterConfig);get("lookup").addEventListener("input",filterConfig);get("only").addEventListener("change",filterConfig);filterConfig();
+const b=r.boundary.qnx;get("boundSummary").textContent=b.held_inputs+" distinct holdout strings, "+b.rounding_modes.length+" available rounding modes. The bounded candidate is the earlier implementation. In "+b.paired_observations+" same-call observations, the integer postprocessing changed the native flags or errno in "+b.same_call_changes+". Separate native calls differed in raw flags "+b.native_repeat_flags_changed+" times.";
+["Native libc","Earlier bounded repair","Integer-ratio repair"].forEach((v,i)=>tableRow("boundRows",[v,b.selection_errors[i],b.held_errors[i],b.position_or_errno_changes[i],b.flag_changes[i]]));
+get("localeEvidence").textContent="Available guest locales in the probe: "+["C","de_DE.UTF-8","fr_FR.UTF-8","C.UTF-8"].filter((n,i)=>b.locales[i][0]==="1").join(", ")+".";
+for(const [k,v] of Object.entries(r.ipc.batches))tableRow("messageRows",[k,v.round_trips,v.median_us,v.p95_us,v.p99_us,v.median_values_s,v.median_sender_cpu_ms]);
+get("timeoutEvidence").textContent="A 20 ms receive timeout on an empty channel returned ETIMEDOUT after "+r.ipc.receive_timeout_ms+" ms in this guest. These QEMU distributions are not hardware deadlines.";}
+showView(qual?"config":"json");
+if(formatting){
+  document.querySelector('[data-view="fixed"]').hidden=false;
+  const r=formatting.results;
+  get("formatSummary").textContent=formatting.comparisons_per_system+" comparisons per operating system. Original QNX differed on "+r.qnx.native_errors+"; the exact wrapper differed on "+r.qnx.candidate_errors+".";
+  for(const platform of ["linux","qnx"]) tableRow("formatRows",[platform,...r[platform].fixed_e_g]);
+}
+</script></html>

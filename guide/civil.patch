@@ -1,0 +1,19 @@
+--- calendar/civil.c
++++ fixed.c
+@@ -23,6 +23,16 @@
+     if (parsed.tm_mday < 1 || parsed.tm_mday > month_days[parsed.tm_mon])
+         return 0;
+ 
++    /* 2000-01-01 was Saturday (6). Use civil days, independent of timezone. */
++    int ordinal = parsed.tm_mday - 1;
++    for (int month = 0; month < parsed.tm_mon; ++month)
++        ordinal += month_days[month];
++    int prior = year - 1;
++    const int leaps_before_2000 = 1999 / 4 - 1999 / 100 + 1999 / 400;
++    int leap_days = prior / 4 - prior / 100 + prior / 400 - leaps_before_2000;
++    parsed.tm_yday = ordinal;
++    parsed.tm_wday = (6 + 365 * (year - 2000) + leap_days + ordinal) % 7;
++
+     *result = parsed;
+     return 1;
+ }

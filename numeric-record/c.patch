@@ -1,0 +1,16 @@
+--- upstream/cJSON/cJSON.c
++++ candidate/cJSON/cJSON.c
+@@ -1,3 +1,4 @@
++#include "numeric_rc3.h"
+ /*
+   Copyright (c) 2009-2017 Dave Gamble and cJSON contributors
+ 
+@@ -375,7 +376,7 @@
+         }
+     }
+ 
+-    number = strtod((const char*)number_c_string, (char**)&after_end);
++    number = pve_nearest((const char*)number_c_string, (char**)&after_end);
+     if (number_c_string == after_end)
+     {
+         /* free the temporary buffer */

@@ -1,0 +1,1 @@
+for _,s in ipairs({"384.941","5e+22","-0.0","2.5","0.1","1e-308","9007199254740993.0","0x1.8p+2"}) do local n=assert(tonumber(s)); local bytes=string.pack(">d",n); local hex=bytes:gsub(".",function(c) return string.format("%02x",string.byte(c)) end); print(s,hex,string.format("%.6f",n)) end

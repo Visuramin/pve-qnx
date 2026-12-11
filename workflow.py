@@ -1,0 +1,157 @@
+"""Replay evidence, review a C source unit, or run the complete local QNX experiment."""
+import argparse
+import json
+import os
+import secrets
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from portlab.build import ROOT,probes
+from portlab.trial import measure,model_at,save
+from portlab.sites import adapt_unit
+from portlab.emit import header
+from portlab.verify import verify,display
+from portlab.numeric_trial import evaluate,display_numeric,publish_overlay
+from portlab.dashboard import write_page
+from portlab.qualification import evaluate_qualification, install_qualified, inspect_file, run_qualification
+from portlab.fixed_trial import evaluate as evaluate_format, qualify as qualify_format
+
+def review_bundle(record, destination):
+    """Publish the report and matching overlay together after a complete replay."""
+    if destination.exists() or any(p.is_symlink() for p in (destination, *destination.absolute().parents)):
+        raise ValueError("Choose a new review directory. Your existing files are preserved.")
+    numeric = record.parent / "numeric-record"
+    qualification = record.parent / "qualification-record"
+    formatting = record.parent / "format-record"
+    for folder in (record, numeric, qualification, formatting):
+        if not folder.is_dir():
+            raise ValueError(f"Missing evidence directory {folder.name}. Obtain the complete capture or run fresh measurements.")
+    calendar_result = verify(record)
+    display(calendar_result)
+    numbers = evaluate(numeric)
+    qualified = evaluate_qualification(qualification)
+    formatted = evaluate_format(formatting)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as scratch:
+        bundle = Path(scratch) / "review"
+        bundle.mkdir()
+        install_qualified(numeric, qualification, bundle / "approved", numbers, format_record=formatting)
+        write_page(bundle / "evidence.html", numeric, numbers, qualified, qualification, formatted)
+        bundle.rename(destination)
+    print("Verified recorded QNX results. Open", destination / "evidence.html")
+    print("Source overlay:", destination / "approved")
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    cmds=p.add_subparsers(dest="mode",required=True)
+    replay=cmds.add_parser("replay",help="check recorded outputs without a QNX SDK")
+    replay.add_argument("--record",type=Path,default=ROOT/"record")
+    replay.add_argument("--json",action="store_true")
+    review = cmds.add_parser("review", help="verify all recorded QNX results and export the matching report and sources together")
+    review.add_argument("--record", type=Path, default=ROOT/"record")
+    review.add_argument("--out", type=Path, required=True, help="a new directory under an existing parent")
+    check=cmds.add_parser("overlay",help="verify both evidence sets and materialize a qualified source overlay")
+    check.add_argument("--record",type=Path,default=ROOT/"record")
+    check.add_argument("--out",type=Path,required=True,help="new output directory")
+    check.add_argument("--try-wide",action="store_true",help="check the recorded wider-float alternative")
+    page=cmds.add_parser("report",help="write an offline interactive report from verified records")
+    page.add_argument("--record",type=Path,default=ROOT/"record")
+    page.add_argument("--out",type=Path,required=True)
+    plan=cmds.add_parser("plan",help="inspect direct calls and write a candidate for review")
+    plan.add_argument("--input",type=Path,required=True)
+    plan.add_argument("--contracts",type=Path,default=ROOT/"apps/contracts.json")
+    plan.add_argument("--key",required=True)
+    plan.add_argument("--out",type=Path,required=True,help="a new directory")
+    run=cmds.add_parser("run",help="build, transfer, run and check on a local QNX guest")
+    run.add_argument("--out",type=Path,required=True,help="a new directory on the Linux filesystem")
+    run.add_argument("--disk",type=Path,required=True,help="existing QNX x86-64 QEMU raw image")
+    run.add_argument("--seed",help="repeat a particular relay input set")
+    scan=cmds.add_parser("inspect",help="locate a direct decimal conversion or explain why source needs review")
+    scan.add_argument("--input",type=Path,required=True)
+    cmds.add_parser("doctor",help="show replay availability and local fresh-run prerequisites")
+    a=p.parse_args()
+    try:
+        if a.mode=="review":
+            review_bundle(a.record, a.out)
+        elif a.mode=="inspect":
+            if not shutil.which("clang-17"):raise ValueError("Clang 17 is required for source inspection. Use replay to inspect the bundled results.")
+            print(json.dumps(inspect_file(a.input),indent=2))
+        elif a.mode=="doctor":
+            print("Offline replay: Python",sys.version.split()[0])
+            for name in ("clang-17","qcc","qemu-img","qemu-system-x86_64","qemu-system-aarch64"):
+                print(name, "available" if shutil.which(name) else "unavailable")
+            print("Fresh run: licensed x86-64 QNX 8.0.0 image, Linux and the documented guest utilities.")
+        elif a.mode in ("replay","overlay","report"):
+            r=verify(a.record)
+            numeric=a.record.parent/"numeric-record"
+            nr=evaluate(numeric)
+            qrec=a.record.parent/"qualification-record"
+            qualified=evaluate_qualification(qrec) if qrec.is_dir() else None
+            frec=a.record.parent/"format-record"
+            formatted=evaluate_format(frec) if frec.is_dir() else None
+            if not qualified and a.mode=="overlay":raise ValueError("This older record lacks TOML qualification. Use replay or obtain a fresh run.")
+            if a.mode=="report":
+                write_page(a.out,numeric,nr,qualified,qrec,formatted)
+                print("Verified report:",a.out)
+            elif a.mode=="overlay":
+                install_qualified(numeric,qrec,a.out,nr,a.try_wide,frec if formatted else None)
+                print("ACCEPT | source overlay created")
+            elif a.json:
+                print(json.dumps(dict(r,decimal=nr,qualification=qualified,formatting=formatted),indent=2))
+            else:
+                display(r);display_numeric(nr)
+                if qualified:print('TOML configuration differences:', {k:len(v) for k,v in qualified['config_differences'].items()})
+                else:print('Earlier record: no extended qualification.')
+                if formatted:print("Fixed output:",formatted["comparisons_per_system"],"comparisons per OS,",formatted["results"]["qnx"]["candidate_errors"],"candidate differences on QNX")
+        elif a.mode=="plan":
+            m=model_at(ROOT/"record")
+            if a.input.is_symlink() or not a.input.is_file() or a.input.suffix.lower()!=".c":
+                raise ValueError("Select a regular C translation unit.")
+            if a.out.exists() or any(p.is_symlink() for p in (a.out,*a.out.absolute().parents)):
+                raise FileExistsError(a.out)
+            unit,report=adapt_unit(a.input.resolve(strict=True),json.loads(a.contracts.read_bytes())[a.key],m)
+            with tempfile.TemporaryDirectory(dir=a.out.parent) as temporary:
+                stage=Path(temporary)/"plan"
+                stage.mkdir()
+                (stage/"adapted.c").write_bytes(unit)
+                (stage/"generated.h").write_text(header(m))
+                save(stage/"sites.json",report)
+                stage.rename(a.out)
+            for s in report["sites"]:print(f"{s['decision']:5} {s['function']}:{s['line']} {s['api']} {s['format']}")
+        else:
+            if sys.platform!="linux":raise ValueError("Use Ubuntu or WSL for a fresh target run; replay works on Windows.")
+            missing=[n for n in ("qcc","clang-17","qemu-img","qemu-system-x86_64") if not shutil.which(n)]
+            if missing:raise ValueError("Missing "+", ".join(missing)+". Source qnxsdp-env.sh and check the codelab prerequisites.")
+            if not a.disk.is_file():raise ValueError("Supply an existing local QNX x86-64 raw disk.")
+            out=a.out.resolve()
+            if "," in str(out):raise ValueError("Choose a directory without commas.")
+            out.mkdir()
+            then=time.monotonic()
+            print("1/5  Building and measuring native Linux and QNX probes.",flush=True)
+            probes(out,a.disk)
+            print("2/5  Selecting recipes, compiling callers and running QNX checks.",flush=True)
+            measure(out,a.disk,a.seed)
+            print("3/5  Recalculating application and calendar references.",flush=True)
+            display(verify(out/"record"))
+            nr=evaluate(out/"numeric-record")
+            display_numeric(nr)
+            print("4/5  Qualifying TOML source, decimal boundaries and QNX message timings.",flush=True)
+            q=run_qualification(out,a.disk,a.seed)
+            print("QNX config discrepancies, native and candidate:",len(q["config_differences"]["qnx-told"]),len(q["config_differences"]["qnx-tnew"]))
+            print("QNX held-out boundary errors, native / bounded / exact:",q["boundary"]["qnx"]["held_errors"])
+            print("5/5  Qualifying fixed decimal output and upstream executables.",flush=True)
+            with tempfile.TemporaryDirectory(dir=out) as temporary:
+                stage=Path(temporary)/"overlay"
+                install_qualified(out/"numeric-record",out/"qualification-record",stage,nr)
+                f=qualify_format(out,a.disk,a.seed or secrets.token_hex(16),stage/"tomlc99")
+            print("Fixed output qualification:",f,flush=True)
+            install_qualified(out/"numeric-record",out/"qualification-record",out/"accepted",nr,format_record=out/"format-record")
+            print("ACCEPT | verified source written to accepted/")
+            print(f"Completed in {time.monotonic()-then:.1f} s. Evidence: {out/'record'}")
+        return 0
+    except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
+        print("REVIEW |",exc,file=sys.stderr)
+        return 2
+if __name__=="__main__":sys.exit(main())

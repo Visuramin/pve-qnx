@@ -1,0 +1,34 @@
+{
+  "tomlc99": {
+    "commit": "62ce93ceb713dc49909d0fef1411f9d37bef83f2",
+    "files": {
+      "toml.c": "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26",
+      "toml.h": "54743ee323a09a99f53e409de0e14890db0bd5afcd5ac7f0b867e6e238eb594a",
+      "toml_sample.c": "310c2a72150b4ed4ceb76a9d1ffa39e454c3cf029a458146f92c62ff2de93734",
+      "sample.toml": "4838b295ac8465c084b8cc310df72a7a078af9fcbf0e799a3f82dded8510d92f",
+      "LICENSE": "65208711da5db7c659d3739062ea6ab9ab1322409e095fafa3b7de87d44ddcec",
+      "toml_cat.c": "26541fad6c1263bc96a43bb006a25489bcfdce987a82e3be865b052fc80544d8",
+      "toml_json.c": "75bc78e228a578c099e75d70c2153c5ff89f7cf43b11b7800fbddaa751f7b20e",
+      "stdex/float1.toml": "56b2ed628a0bd622c4b6979aef9b5fa21c4184167b1e2984a48fa7a138abbab6",
+      "stdex/float5.toml": "732ef3b1c888a4d9196c92b79361c0669c8ee295d6723519699670e34c305721"
+    }
+  },
+  "tinyexpr": {
+    "commit": "ba2e32bbcc2d1e644a7e132d24c2f542821cabe0",
+    "files": {
+      "tinyexpr.c": "d98452135db9fbd7c233b23e66103450d785df5251067799ddf3cc6bbd96611a",
+      "tinyexpr.h": "6644032507c078167a7ec6e134b6f5bd2147f4d96d955923285dac8c6feb16d8",
+      "LICENSE": "aceec33bbb71b99e691681f24fb92f61de7ac6240ca81075863c58ad76d882c9"
+    }
+  },
+  "tomlc17": {
+    "commit": "93f6a3eedeaeba594cd6b8831222e1e036823142",
+    "files": {
+      "LICENSE": "f949d0976f85076c96fc5122f0632b5a1b806d8b2badbe968c42c97230e6e79e",
+      "src/tomlc17.c": "41cedef3c1214a5bbfac750bd2017ac7ba2952429b436af50f2582decf6e29cf",
+      "src/tomlc17.h": "29c0909092f4b23c7edce705167064f4a90548db5334b4aa2cd95d7ad801adb9",
+      "simple/simple.c": "72e3c66b78622bbda3db512b6a48f7ed7f005b258becb5394d23e0f2fdf00e4e",
+      "simple/simple.toml": "75d33ecbe0397e3662a177624539b2fd47aebd37c989642b380d5e37514b81be"
+    }
+  }
+}

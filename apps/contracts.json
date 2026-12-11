@@ -1,0 +1,41 @@
+{
+  "frame_log": {
+    "locale": "C",
+    "failure": "match measured source fields",
+    "unknown": "keep native and flag review",
+    "callers": {"packet": ["snprintf %s:%u"]}
+  },
+  "service_log": {
+    "locale": "C",
+    "failure": "match measured source fields",
+    "unknown": "keep native and flag review",
+    "callers": {
+      "classify": [
+        "strptime %D"
+      ]
+    }
+  },
+  "shift_window": {
+    "locale": "C",
+    "failure": "match measured source fields",
+    "unknown": "keep native and flag review",
+    "callers": {
+      "revise": [
+        "strptime %R",
+        "strptime %T"
+      ]
+    }
+  },
+  "export_log": {
+    "locale": "C",
+    "failure": "match measured source fields",
+    "unknown": "keep native and flag review",
+    "callers": {
+      "export_event": [
+        "strptime %F",
+        "strftime %F",
+        "strftime %H:%M:%S"
+      ]
+    }
+  }
+}

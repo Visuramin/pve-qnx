@@ -1,0 +1,20 @@
+{
+  "cJSON": {
+    "caller": "parse_number",
+    "end": 10258,
+    "end_position_argument": true,
+    "line": 378,
+    "offset": 10252,
+    "return": "double",
+    "source_sha256": "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d"
+  },
+  "parson": {
+    "caller": "parse_number_value",
+    "end": 36103,
+    "end_position_argument": true,
+    "line": 1111,
+    "offset": 36097,
+    "return": "double",
+    "source_sha256": "a61370722e98609342278591c755a1632bf52281b0a054f2ef8a550ef456e799"
+  }
+}

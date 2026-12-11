@@ -1,0 +1,17 @@
+--- upstream/tomlc17.c
++++ candidate/tomlc17.c
+@@ -1,3 +1,5 @@
++/* PVE adaptation: selected decimal conversion. */
++#include "exact.h"
+ /* Copyright (c) 2024-2026, CK Tan.
+  * https://github.com/cktan/tomlc17/blob/main/LICENSE
+  */
+@@ -2743,7 +2745,7 @@
+ 
+   errno = 0;
+   char *q;
+-  double fp64 = strtod(buffer, &q);
++  double fp64 = pve_exact(buffer, &q);
+   // glibc sets ERANGE on underflow even when strtod's result is correctly
+   // rounded, e.g. 5e-324; accept such results, but still reject a value that
+   // underflowed to zero or overflowed to infinity. Test the raw bits rather

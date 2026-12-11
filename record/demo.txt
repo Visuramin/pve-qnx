@@ -1,0 +1,8 @@
+qnx$ uname -srm
+QNX 8.0.0 x86pc
+qnx$ ./old 2024-02-29
+2024-02-29 ON_CALL 0 0
+qnx$ ./civil 2024-02-29
+2024-02-29 DESK 4 59
+qnx$ ./civil 2024-03-02
+2024-03-02 ON_CALL 6 61

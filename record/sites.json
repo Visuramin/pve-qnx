@@ -1,0 +1,151 @@
+{
+  "export_log": {
+    "sites": [
+      {
+        "api": "strptime",
+        "decision": "ADAPT",
+        "format": "%F",
+        "function": "export_event",
+        "line": 8,
+        "reason": {
+          "calendar": true,
+          "expand": true,
+          "queries": [
+            0,
+            2
+          ],
+          "rollback": true
+        }
+      },
+      {
+        "api": "strftime",
+        "decision": "KEEP",
+        "format": "%F",
+        "function": "export_event",
+        "line": 10,
+        "reason": {
+          "measured_output_format": "%F"
+        }
+      },
+      {
+        "api": "strftime",
+        "decision": "KEEP",
+        "format": "%H:%M:%S",
+        "function": "export_event",
+        "line": 11,
+        "reason": {
+          "measured_output_format": "%H:%M:%S"
+        }
+      }
+    ],
+    "source_sha256": "d085d09b1dee8422f9b1e7e53ecc4e8a932b58525c1ce141c135a5211ac15d4f"
+  },
+  "frame_log": {
+    "sites": [
+      {
+        "api": "snprintf",
+        "decision": "KEEP",
+        "format": "%s:%u",
+        "function": "packet",
+        "line": 7,
+        "reason": {
+          "measured_output_format": "%s:%u"
+        }
+      }
+    ],
+    "source_sha256": "23c276138add56e7a94e085410e345d1edf4a1e402276219816a5bb96dca166c"
+  },
+  "relay": {
+    "sites": [
+      {
+        "api": "strptime",
+        "decision": "ADAPT",
+        "format": "%m/%d/%y",
+        "function": "relay_69530ff92b",
+        "line": 6,
+        "reason": {
+          "calendar": true,
+          "expand": false,
+          "queries": [
+            11,
+            13
+          ],
+          "rollback": false
+        }
+      },
+      {
+        "api": "strptime",
+        "decision": "ADAPT",
+        "format": "%T",
+        "function": "relay_69530ff92b",
+        "line": 7,
+        "reason": {
+          "calendar": false,
+          "expand": false,
+          "queries": [
+            36
+          ],
+          "rollback": true
+        }
+      }
+    ],
+    "source_sha256": "84fa1daa7f40596691ca23c1718186d41f25697595938067b4b857e284eefcdd"
+  },
+  "service_log": {
+    "sites": [
+      {
+        "api": "strptime",
+        "decision": "ADAPT",
+        "format": "%D",
+        "function": "classify",
+        "line": 10,
+        "reason": {
+          "calendar": true,
+          "expand": false,
+          "queries": [
+            10,
+            12,
+            16
+          ],
+          "rollback": true
+        }
+      }
+    ],
+    "source_sha256": "c9fb423b7ec74e8e822b9c54056de2f3b201b095f2ed76d975c4aea434a9d668"
+  },
+  "shift_window": {
+    "sites": [
+      {
+        "api": "strptime",
+        "decision": "ADAPT",
+        "format": "%R",
+        "function": "revise",
+        "line": 8,
+        "reason": {
+          "calendar": false,
+          "expand": false,
+          "queries": [
+            26
+          ],
+          "rollback": true
+        }
+      },
+      {
+        "api": "strptime",
+        "decision": "ADAPT",
+        "format": "%T",
+        "function": "revise",
+        "line": 9,
+        "reason": {
+          "calendar": false,
+          "expand": false,
+          "queries": [
+            36
+          ],
+          "rollback": true
+        }
+      }
+    ],
+    "source_sha256": "8e5dd8de7cf5799371eb92afd14d0750e5d395293fea77b9ea7baefd3e644765"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "engine": {
+    "portlab/buffer.py": "19400d0cfefe1f6028c86ad5ebd3afd9e31c4bfa8537eb07b2feff75a7562240",
+    "portlab/calendar.inc": "14321597efc927a4afcea90037641b9f241db83648a3dbbfdc62072b3d4c3a42",
+    "portlab/emit.py": "762ac384ed64979a70540d88d2aef608ec582758cc418a0225a8c8e86e171571",
+    "portlab/model.py": "30b7eb7813dac07f55bae3705933d84c06fea5bcdc9a026260c8df727faacc0c",
+    "portlab/sites.py": "843a1cb824577206724335f1b21c4a0aeddd8a883b12412cfdb4abdfada279e8"
+  },
+  "seed": "rc4-fixed-release",
+  "source_sha256": "84fa1daa7f40596691ca23c1718186d41f25697595938067b4b857e284eefcdd"
+}

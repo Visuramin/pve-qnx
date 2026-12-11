@@ -1,27 +1,33 @@
-# PVE · Date portability on QNX 8
+# PVE Â· Verify C library behavior on QNX 8
 
-A date parser can compile on QNX and return a different weekday from the same call on Linux. PVE is a command-line tool for porting engineers. It compares the return position, error number and nine calendar fields from fixed `strptime` probes, then lists each input that needs review.
+The decimal `384.941` looks the same on screen even when two parsers store adjacent binary64 values. PVE lets a developer trace the difference to a C call, compare repairs on QNX, and collect the sources that passed. The bundled experiment covers JSON event replay, TOML configuration and calendar parsing.
 
-## Try the recorded QNX experiment
+![Explore the captured TOML configuration results](guide/config-replay.png)
 
-Run this from the repository root using Python 3.11 or later. The command verifies the SHA-256 digests of the included observations and recomputes the report offline.
+## Reproduce the decision
 
-```sh
-python -B pve.py
-```
-
-The measured QEMU guest ran **QNX OS 8.0.0 on x86-64**. Of 40 cases tested with two initial error values each, **11 differed** from Linux. For `2024-02-29`, Linux consumed ten characters with `%F`. The guest returned a null pointer. Expanding the format to `%Y-%m-%d` consumed all ten characters on both platforms. Linux set the weekday and day of year to 4 and 59, while QNX left both fields at zero.
-
-## Measure another build
-
-Use the [English codelab](CODELAB_EN.md) to cross-build the probes, run them in your QNX guest, and collect a matching Linux reference. Pass those two directories to the same command. Each directory holds `facts.stdout` and `observer.stdout`.
+Extract the package and run these commands from the directory containing `workflow.py` with Python 3.11 or newer. Open `first-review/evidence.html`. The verified sources and decision receipt are in `first-review/approved/`. Replay requires no network, compiler or QNX license.
 
 ```sh
-python -B pve.py --source path/to/linux --target path/to/qnx
-python -B pve.py --source path/to/linux --target path/to/qnx --json
-python -B -m unittest discover -s tests -v
+python -B workflow.py doctor
+python -B workflow.py review --out first-review
 ```
 
-`REVIEW` means at least one case differs. Use the printed query, error seed and field values to reproduce it. `MATCHED_OBSERVATIONS` means every included row agreed. Both are completed comparisons and exit 0. Invalid or incomplete captures exit 2. A SHA-256 digest identifies the input bytes. The capture's origin depends on the operator's build and target session.
+Switch between the current and earlier TOML parsers to see the exact input, reference word, original and adapted QNX words and the changed source. In **JSON catalog**, inspect depth **384.941**. In **Conversion limits** and **QNX messaging**, inspect edge-case behavior and the cost distribution measured in a real QNX OS 8.0.0 x86-64 QEMU guest. The host checks evidence from four disposable guest boots before creating the four-library overlay.
 
-The comparison covers the C locale and little-endian x86-64 Linux/QNX 8.0 captures from the included probes. The public component measures and explains behavior. The repository contains its complete source, the query set, recorded measurements and tests.
+| Workload | Observable result |
+|---|---|
+| A historical USGS document in cJSON and Parson | 34 of 128 stored fields differed in each original library, zero in either adapted build |
+| TOML configuration | 69 documents per version, two compiled parsers, upstream programs checked before and after on both systems |
+| Calendar | 11 of 40 native cases differed, zero after adaptation under two errno seeds. Five applications matched 53/53 output lines |
+| Scheduled maintenance workload | 148,800 generated records and 17 boundary cases matched |
+| QNX messaging | A receiver validated actual parsed words. A separate timing experiment measured 3,900 single and 250 grouped round trips after warm-up |
+| Fixed output | The same binary64 word printed a different integer digit through native QNX `%f`. Two reviewed calls in tomlc99's `toml_cat` now use exact fixed output. |
+
+The fixed helper supports the dot radix, 0â€“18 fractional digits, signed zero and four standard rounding modes. The two admitted caller sites use six places. Parson uses a shorter exact midpoint calculation when its operands fit and keeps a multiprecision path for other inputs. cJSON uses its RC3 correction after the comparison found no consistent benefit from applying the new path to both libraries. All three paths use the same target evidence and overlay workflow.
+
+Fresh measurement needs a licensed QNX SDP 8 and raw x86-64 system image on a Linux host with Clang 17 and QEMU. The tutorial includes the guest utilities and command line. Conversion scope and performance depend on the selected helper and the target. The experiment has no field deployment or hardware latency bound.
+
+[Start the English codelab](CODELAB_EN.md) Â· [Sources and notices](THIRD_PARTY.md) Â· [PVE MIT license](LICENSE)
+
+[Unmodified Lua 5.4.8 on QNX](guide/lua/README.md) · [Fresh maintenance comparison](guide/maintenance-impact.md)

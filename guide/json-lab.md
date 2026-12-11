@@ -1,0 +1,82 @@
+# Repair a one-ULP rounding difference in two JSON libraries on QNX
+
+A replay pipeline compares stored binary64 words. It reads the same historical GeoJSON response on Linux and QNX. Both parsers succeed and display familiar decimal values. Will their stored words agree? In this lab you will inspect an actual catalog field, evaluate candidate implementations, build the libraries, run them in a QNX guest and see a plausible alternative rejected.
+
+![How a measured source change reaches an approved overlay](numeric-workflow.png)
+
+## 1 · Read a real document
+
+Unzip the source package and open a shell in the directory containing `workflow.py`. Windows and Linux can replay the results with Python 3.11 or newer. Use a new filename for each report.
+
+```sh
+python -B workflow.py replay
+python -B workflow.py report --out evidence.html
+```
+
+Open `evidence.html` in your browser. Open **JSON catalog**. Select **cJSON → USGS catalog → Different native result**. The 32 events contribute longitude, latitude, depth and magnitude. Find event **us6000m0w6**, depth **384.941**. The Linux and exact-rational reference word ends in **1893**, the measured native QNX word in **1894**. One unit in the last place matters to a bitwise snapshot check. It does not establish a meaningful change in the physical depth.
+
+Repeat with Parson. The harness parses the entire 23,061-byte upstream response through each library's public API and extracts the fields by event ID. A second path constructs individual JSON objects to test parsing and preserve the following field. Compare the complete-document outputs in `numeric-record/cnative-catalog.txt` and `numeric-record/ccand-catalog.txt`. The source response and extraction order are included. [USGS catalog API](https://earthquake.usgs.gov/fdsnws/event/1/) · [Source data](../decimal/catalog.geojson)
+
+## 2 · Decide what to change
+
+Read the measured recipe selection in the console. It measures 110 calibration inputs. Each record includes the returned binary64 word, consumed length and errno. The reference uses Python fractions and integer division, with ties rounded to even. A second calculation checks its result against Python's binary64 conversion.
+
+| Candidate | Errors on these 110 QNX inputs | Interpretation |
+|---|---:|---|
+| Native conversion | 41 | The port builds, yet some returned words disagree. |
+| Wider intermediate, then cast | 8 | It resolves many inputs but can round twice near a midpoint. |
+| Bounded nearest conversion | 0 | Selected for application tests. |
+
+Clang finds the direct libc conversion in cJSON's `parse_number` and Parson's `parse_number_value`. Open `numeric-record/c.patch` and `numeric-record/p.patch`. PVE binds each edit to the original bytes and the resolved call. The fix first calls libc for lexical consumption and errno. For small exact operands it uses one rounded operation. Otherwise it tests exact integer midpoints around the returned binary64 value. Outside its bounded normal-number domain the wrapper uses the native result. It checks the rounding mode and the decimal separator. Very long input, extreme exponents, special values, other locales and floating-point exception flags do not carry a general parity guarantee.
+
+## 3 · Reject the tempting alternative
+
+```sh
+python -B workflow.py overlay --try-wide --out rejected-wide
+python -B workflow.py overlay --out approved
+```
+
+The first command should exit 2 without installing an overlay. The wider alternative matched the catalog but failed midpoint cases. Inspect `approved/decision.json`, `approved/cJSON/cJSON.c`, `approved/parson/parson.c` and their notices. The original source snapshots remain under `decimal/upstream/`. The JSON portion of each overlay contains both libraries, their public headers, their licenses and the common header one directory above them. The output directory must be new. The recorded-data route uses no compiler.
+
+## 4 · Prepare a fresh Linux host run
+
+The tested host was Ubuntu 24.04 under WSL2 with Clang 17.0.6, libc development headers, QEMU 8.2.2 and QNX SDP 8 qcc/GCC 12.2. Install the licensed SDK using QNX Software Center. Obtain a local raw x86-64 QNX 8.0.0 image. The supplied runner expects a serial shell after `Startup complete`, writable `/data`, the DOS filesystem driver, `mount`, `chmod`, `cp`, `wc`, `base64` and `openssl`. The guest must allow local channels and child processes. The SDK and image are supplied by the reader. Installation from an empty SDK account was outside the test. [QNX host setup](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html)
+
+On Ubuntu, obtain `python3`, `clang-17`, `libc6-dev`, `qemu-system-x86` and `qemu-utils` from the distribution. In the source root, adjust the SDK and image paths to your installation.
+
+```sh
+source "$HOME/qnx800/qnxsdp-env.sh"
+clang-17 --version
+qcc --version
+qemu-system-x86_64 --version
+DISK="$HOME/cci-qnx-target/output/disk-qemu"
+RUN="$(mktemp -d)/run"
+python3 -B workflow.py run --disk "$DISK" --out "$RUN" --seed lab-independent-2
+python3 -B workflow.py replay --record "$RUN/record"
+python3 -B workflow.py report --record "$RUN/record" --out "$RUN/evidence.html"
+python3 -B -m unittest discover -s tests -v
+```
+
+Four disposable boot overlays protect the original disk. The runner verifies binary transfers on a read-only input drive, checks returned captures, and collects output over a local serial console. The seed changes the held-out numbers and the earlier relay workload. Omitting it selects a fresh seed after the numerical recipe is chosen. The fixed catalog and calibration counts remain comparable; the native errors on the random holdout may vary.
+
+## 5 · Follow a value across the QNX process boundary
+
+Open `$RUN/numeric-record/ccand-ipc.txt`. The candidate executable sends its parsed values to a separate QNX coordinator. Each reply acknowledges one validated message. The coordinator checks the sending process, sequence, message sizes and the exact returned words. It retains the received stream. The host rechecks that stream against its own oracle. Compare the last line with `ccand-single.txt`. For the same 390 documents, groups of up to 16 use **25 request/reply exchanges**. One result per message uses **390**. The byte counts cover application payloads. Time includes process startup and parsing in this experiment. [QNX synchronous messaging](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html)
+
+For each library compare its seven batch timings in the native and candidate `*-bench.txt` files. Each batch parses eight passes over the same mixed workload. Guest cycles use the measured system-page frequency. The candidate can be slower. Neither guest timing nor ELF size measures worst-case latency or process peak memory.
+
+## 6 · Revisit the earlier calendar problem
+
+Run `python -B pve.py`. Eleven of forty native cases differ. In the integrated run, the complete generated repair leaves zero under two errno seeds. The five applications still match 53/53 lines. The generated maintenance caller matches 148,800/148,800 and all 17 edge cases. To inspect the original C change and run the date-only exercises, use the [calendar codelab](calendar-lab.md).
+
+## Troubleshooting
+
+| Symptom | What to inspect |
+|---|---|
+| qcc or Clang is missing | Source the SDK environment in the same Linux shell and check executable versions. |
+| A cJSON build reports a missing math symbol | Use the documented workflow. It links the math library after the sources. |
+| A target times out or the DOS mount fails | Check the image architecture, serial shell, startup marker and guest utilities. Run logs stay in the output directory. |
+| An unsupported site or changed source gets REVIEW | Inspect the pinned source version, declared caller, exact diff and artifact hashes. Preserve the original. |
+| A candidate fails only on the held-out rows | Open the report and compare the first differing word with the exact oracle. Keep the full returned traces. |
+| An IPC record disagrees or the worker exits early | Inspect the received per-value stream and summary. Only complete, matching candidate runs can materialize an overlay. |
+| An output already exists | Pick a new output path. Replay can inspect the earlier record in place. |

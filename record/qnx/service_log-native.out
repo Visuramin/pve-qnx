@@ -1,0 +1,7 @@
+bus-7 on-call ordinal=0
+bus-8 on-call ordinal=0
+archive on-call ordinal=0
+legacy on-call ordinal=0
+reject month=1
+reject month=0
+reject month=2

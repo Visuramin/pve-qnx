@@ -1,0 +1,36 @@
+{
+  "engine": {
+    "decimal/catalog_file.c": "685e7f920b5982d3e34e3a6b5f73be0c045c2cec561e80cf3ce82826b9d52d5c",
+    "decimal/consumer.c": "1a23773f8b26d5c16476367c436ee05bdd98c8292c6019b349458f3bd237039b",
+    "decimal/guard.c": "c03314be118f9757cf481c5c6a382192f03e9b483ff38d262b85150a488753bf",
+    "decimal/numeric.h": "10824febf4ade9aad31ede6d951708044963c3c60bea91275aa65f0c376de3c4",
+    "decimal/numeric_rc3.h": "ae003d04f32686e4f07ec585d094ce61f4c51b7045b6965644f2d6bdef89d42a",
+    "decimal/probe.c": "3d1bdc740f82c63c68e4a27640ad33b5171c9a3bed76eeaca8b53b73fa636e9c",
+    "decimal/supervisor.c": "b5b4c5961cb833e5fbfa0f9008027dacfc995b8e9743e013f16be40f64968e0b",
+    "decimal/wire.h": "ffaabe850244084def635658b5993432b60e6c19c68f46f798deccffe4d9da0d",
+    "portlab/numeric_cases.py": "d1d3803d0c72ed2f2da48df912354e2779149a0cde39f1f6628705fe3cea59d4",
+    "portlab/numeric_trial.py": "30f0e600581f3d7d48c2b4123ff04c70aa5134870b3212cdde7ee253fec116e8"
+  },
+  "seed": "rc4-fixed-release",
+  "selected": "nearest",
+  "upstream": {
+    "cJSON": {
+      "commit": "c859b25da02955fef659d658b8f324b5cde87be3",
+      "files": {
+        "LICENSE": "a36dda207c36db5818729c54e7ad4e8b0c6fba847491ba64f372c1a2037b6d5c",
+        "cJSON.c": "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d",
+        "cJSON.h": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee"
+      },
+      "repository": "https://github.com/DaveGamble/cJSON"
+    },
+    "parson": {
+      "commit": "ec53fb6528b45811df9db0db22cab96a94a96a11",
+      "files": {
+        "LICENSE": "ea4347d6cdbf46b37f436d02150fc7c4167280e8d0c3269b5d61ef1d0a002542",
+        "parson.c": "a61370722e98609342278591c755a1632bf52281b0a054f2ef8a550ef456e799",
+        "parson.h": "1909de7cdfa3b4383f2779ea6677b48a8a916ef975ca20c303ec5943459bb0f8"
+      },
+      "repository": "https://github.com/kgabis/parson"
+    }
+  }
+}

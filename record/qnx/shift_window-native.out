@@ -1,0 +1,4 @@
+start-reject stop-reject start=09:45 stop=09:03:00
+start-ok stop-ok start=06:30 stop=18:45:20
+start-reject stop-reject start=07:45 stop=17:30:00
+start-reject stop-reject start=07:45 stop=17:30:00

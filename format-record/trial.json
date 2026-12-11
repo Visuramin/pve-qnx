@@ -1,0 +1,9 @@
+{
+  "engine": {
+    "portlab/fixed_trial.py": "2b1fc47917d9bff52b881ac0eefa1545bead1db3d238db3afaf0ab5f9326abf3",
+    "qualification/fixed.h": "bfdd3f19b3a7e46cf6b1c76369dc7eea9cce1683c336a0222de860ec06f54a20",
+    "qualification/format_probe.c": "f3e61cbc91b0b514c4c8aa507d13d6504f7fa7f9fcdf53d557f7855275d30111"
+  },
+  "seed": "rc4-fixed-release",
+  "source": "6479914840394118b5cea668ee3319c3a06d25130e5cb1a532ad660c193446f6"
+}

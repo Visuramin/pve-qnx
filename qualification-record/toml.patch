@@ -1,0 +1,17 @@
+--- upstream/toml.c
++++ candidate/toml.c
+@@ -1,3 +1,5 @@
++/* PVE adaptation: selected decimal conversion. */
++#include "exact.h"
+ /*
+ 
+   MIT License
+@@ -2198,7 +2200,7 @@
+   /* Run strtod on buf to get the value */
+   char *endp;
+   errno = 0;
+-  *ret = strtod(buf, &endp);
++  *ret = pve_exact(buf, &endp);
+   return (errno || *endp) ? -1 : 0;
+ }
+ 
