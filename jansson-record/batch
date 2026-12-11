@@ -1,0 +1,19 @@
+set -eu
+export LC_ALL=C TZ=UTC0 JSON_REAL_PRECISION=17 HASHSEED=1
+unset STRIP JSON_INDENT JSON_COMPACT JSON_ENSURE_ASCII JSON_PRESERVE_ORDER JSON_SORT_KEYS || :
+i=0
+while IFS= read -r doc; do
+    printf '%s\n' "$doc" > sample
+    for exe in appn appc bitsn bitsc; do
+            case "$exe" in app*) args='--env';; *) args='sample';; esac
+            rc=0
+            ./"$exe" $args < sample > stdout 2> stderr || rc=$?
+            printf '@@RUN %d %s %d\n' "$i" "$exe" "$rc"
+            cat stdout
+            printf '\n@@ERR\n'
+            cat stderr
+            printf '\n@@END\n'
+    done
+    i=$((i+1))
+done < docs
+test "$i" -eq 52

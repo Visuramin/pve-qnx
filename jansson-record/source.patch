@@ -1,0 +1,17 @@
+--- upstream/src/strconv.c
++++ qualified/src/strconv.c
+@@ -1,3 +1,5 @@
++/* PVE adaptation: selected decimal conversion. */
++#include "exact.h"
+ #include "jansson_private.h"
+ #include "strbuffer.h"
+ #include <assert.h>
+@@ -64,7 +66,7 @@
+ #endif
+ 
+     errno = 0;
+-    value = strtod(strbuffer->value, &end);
++    value = pve_exact(strbuffer->value, &end);
+     assert(end == strbuffer->value + strbuffer->length);
+ 
+     if ((value == HUGE_VAL || value == -HUGE_VAL) && errno == ERANGE) {

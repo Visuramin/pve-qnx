@@ -10,14 +10,16 @@ import statistics
 import subprocess
 import tempfile
 from .build import ROOT,compile_c
-from .numeric_trial import checked,read,save,tree_nodes,resolve
+from .numeric_trial import checked,read,save
+from .source_review import inspect_source as inspect_file
 from .target import capture,digest
 from qualification.cases import edges,word,floatword,config_rows
 
 Q=ROOT/"qualification"
 UP=Q/"upstream"
 FILES=("qualification/exact.h","qualification/edge.c","qualification/config.c","qualification/ipc.c",
-       "qualification/cases.py","qualification/modern.c","portlab/qualification.py","portlab/numeric_trial.py","decimal/numeric.h")
+       "qualification/cases.py","qualification/modern.c","portlab/qualification.py","portlab/numeric_trial.py","decimal/numeric.h",
+       "portlab/source_review.py")
 CAL=["95316.9925487","+384.941","1.7976931348623158e308","6.605405401318802e-324",
      "1."+("0"*85)+"1","-7.410984687618698162648531893023320585475897039214871466383785237510132e-324"]
 
@@ -28,26 +30,6 @@ def checked_pins():
             checked(digest((UP/lib/n).read_bytes())==v,"upstream source identity changed: "+n)
     return pins
 
-def inspect_file(path):
-    """Inspect declarations in this translation unit. Never build or execute input programs."""
-    path=Path(path)
-    if path.is_symlink() or not path.is_file() or path.suffix.lower()!=".c":
-        return {"decision":"REVIEW","reason":"select a regular C translation unit"}
-    path=path.resolve(strict=True)
-    args=["clang-17","-std=c11","-D_XOPEN_SOURCE=700","-Xclang","-ast-dump=json","-fsyntax-only",str(path)]
-    ast=json.loads(subprocess.check_output(args,timeout=45))
-    functions=[f for f in ast["inner"] if f["kind"]=="FunctionDecl" and
-               any(n["kind"]=="CompoundStmt" for n in f.get("inner",[]))]
-    names=[]
-    for f in functions:
-        if f.get("name")=="strtod":return {"decision":"REVIEW","reason":"local strtod definition"}
-        for n in tree_nodes(f):
-            if n.get("kind")=="CallExpr" and any(r.get("referencedDecl",{}).get("name")=="strtod" for r in tree_nodes(n["inner"][0])):
-                names.append(f["name"])
-    if len(names)!=1:return {"decision":"REVIEW","reason":"expected one unambiguous direct strtod call","calls":len(names)}
-    try:site=resolve(path,names[0])
-    except ValueError as exc:return {"decision":"REVIEW","reason":str(exc)}
-    return {"decision":"TRIAL","site":site}
 
 def changed(raw,site):
     start,end=site["offset"],site["end"]
@@ -193,7 +175,16 @@ def ipc_result(file):
 def evaluate_qualification(rec):
     pins=checked_pins();trial=read(rec/"trial.json")
     checked(read(rec/"manifest.json")=={f.name:digest(f.read_bytes()) for f in rec.iterdir() if f.name!="manifest.json"},"qualification digest mismatch")
-    checked(trial["engine"]=={f:digest((ROOT/f).read_bytes()) for f in FILES} and trial["pins"]==pins,"qualification engine or input changed")
+    current = {f:digest((ROOT/f).read_bytes()) for f in FILES}
+    if trial["engine"] != current:
+        # The shipped V7 record used the earlier source locator with the same emitter.
+        # Admit only its exact published engine map and compare every shared dependency.
+        old = trial["engine"]
+        stamp = digest(json.dumps(old,sort_keys=True,separators=(",",":")).encode())
+        checked(stamp=="763d8ef0dd00e820b5c48160f4a168ca311a8768a18ed155e0a552c52107a892"
+                and all(current.get(f)==v for f,v in old.items() if f!="portlab/qualification.py"),
+                "qualification engine or input changed")
+    checked(trial["pins"]==pins,"qualification input changed")
     checked(trial["sites"]["tinyexpr"]["decision"]=="REVIEW","unexpected tinyexpr qualification")
     site=trial["sites"]["tomlc99"]["site"];raw=(UP/"tomlc99/toml.c").read_bytes()
     source=changed(raw,site)

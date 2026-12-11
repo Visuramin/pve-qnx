@@ -1,0 +1,1900 @@
+@@RUN 0 appn 0
+{"v": 1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 0 appc 0
+{"v": 1.7976931348623155e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 0 bitsn 0
+LOAD file OK 7fefffffffffffff
+STRING file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK 7fefffffffffffff
+STRING string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK 7fefffffffffffff
+STRING buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 0 bitsc 0
+LOAD file OK 7feffffffffffffe
+STRING file {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE file {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+LOAD string OK 7feffffffffffffe
+STRING string {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE string {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+LOAD buffer OK 7feffffffffffffe
+STRING buffer {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 1 appn 0
+{"v": 1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 1 appc 0
+{"v": 1.7976931348623155e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 1 bitsn 0
+LOAD file OK 7fefffffffffffff
+STRING file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK 7fefffffffffffff
+STRING string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK 7fefffffffffffff
+STRING buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 1 bitsc 0
+LOAD file OK 7feffffffffffffe
+STRING file {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE file {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+LOAD string OK 7feffffffffffffe
+STRING string {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE string {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+LOAD buffer OK 7feffffffffffffe
+STRING buffer {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623155e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 2 appn 1
+
+@@ERR
+1 27 27
+real number overflow
+
+@@END
+@@RUN 2 appc 0
+{"v": 1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 2 bitsn 0
+LOAD file ERROR OVERFLOW 27 real number overflow
+LOAD string ERROR OVERFLOW 27 real number overflow
+LOAD buffer OK 7fefffffffffffff
+STRING buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 2 bitsc 0
+LOAD file OK 7fefffffffffffff
+STRING file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK 7fefffffffffffff
+STRING string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK 7fefffffffffffff
+STRING buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 3 appn 1
+
+@@ERR
+1 27 27
+real number overflow
+
+@@END
+@@RUN 3 appc 0
+{"v": 1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 3 bitsn 0
+LOAD file ERROR OVERFLOW 27 real number overflow
+LOAD string ERROR OVERFLOW 27 real number overflow
+LOAD buffer ERROR OVERFLOW 27 real number overflow
+
+@@ERR
+
+@@END
+@@RUN 3 bitsc 0
+LOAD file OK 7fefffffffffffff
+STRING file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK 7fefffffffffffff
+STRING string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK 7fefffffffffffff
+STRING buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 4 appn 0
+{"v": -1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 4 appc 0
+{"v": -1.7976931348623155e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 4 bitsn 0
+LOAD file OK ffefffffffffffff
+STRING file {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK ffefffffffffffff
+STRING string {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK ffefffffffffffff
+STRING buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 4 bitsc 0
+LOAD file OK ffeffffffffffffe
+STRING file {"v":-1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE file {"v":-1.7976931348623155e308,"tail":["end",17,true,null]}
+LOAD string OK ffeffffffffffffe
+STRING string {"v":-1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE string {"v":-1.7976931348623155e308,"tail":["end",17,true,null]}
+LOAD buffer OK ffeffffffffffffe
+STRING buffer {"v":-1.7976931348623155e308,"tail":["end",17,true,null]}
+FILE buffer {"v":-1.7976931348623155e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 5 appn 1
+
+@@ERR
+1 28 28
+real number overflow
+
+@@END
+@@RUN 5 appc 0
+{"v": -1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 5 bitsn 0
+LOAD file ERROR OVERFLOW 28 real number overflow
+LOAD string ERROR OVERFLOW 28 real number overflow
+LOAD buffer OK ffefffffffffffff
+STRING buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 5 bitsc 0
+LOAD file OK ffefffffffffffff
+STRING file {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK ffefffffffffffff
+STRING string {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK ffefffffffffffff
+STRING buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 6 appn 1
+
+@@ERR
+1 28 28
+real number overflow
+
+@@END
+@@RUN 6 appc 0
+{"v": -1.7976931348623157e308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 6 bitsn 0
+LOAD file ERROR OVERFLOW 28 real number overflow
+LOAD string ERROR OVERFLOW 28 real number overflow
+LOAD buffer ERROR OVERFLOW 28 real number overflow
+
+@@ERR
+
+@@END
+@@RUN 6 bitsc 0
+LOAD file OK ffefffffffffffff
+STRING file {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE file {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD string OK ffefffffffffffff
+STRING string {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE string {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+LOAD buffer OK ffefffffffffffff
+STRING buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+FILE buffer {"v":-1.7976931348623157e308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 7 appn 0
+{"v": 0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 7 appc 0
+{"v": 0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 7 bitsn 0
+LOAD file OK 0000000000000000
+STRING file {"v":0.0,"tail":["end",17,true,null]}
+FILE file {"v":0.0,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000000
+STRING string {"v":0.0,"tail":["end",17,true,null]}
+FILE string {"v":0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000000
+STRING buffer {"v":0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 7 bitsc 0
+LOAD file OK 0000000000000000
+STRING file {"v":0.0,"tail":["end",17,true,null]}
+FILE file {"v":0.0,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000000
+STRING string {"v":0.0,"tail":["end",17,true,null]}
+FILE string {"v":0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000000
+STRING buffer {"v":0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 8 appn 0
+{"v": -0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 8 appc 0
+{"v": -0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 8 bitsn 0
+LOAD file OK 8000000000000000
+STRING file {"v":-0.0,"tail":["end",17,true,null]}
+FILE file {"v":-0.0,"tail":["end",17,true,null]}
+LOAD string OK 8000000000000000
+STRING string {"v":-0.0,"tail":["end",17,true,null]}
+FILE string {"v":-0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 8000000000000000
+STRING buffer {"v":-0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":-0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 8 bitsc 0
+LOAD file OK 8000000000000000
+STRING file {"v":-0.0,"tail":["end",17,true,null]}
+FILE file {"v":-0.0,"tail":["end",17,true,null]}
+LOAD string OK 8000000000000000
+STRING string {"v":-0.0,"tail":["end",17,true,null]}
+FILE string {"v":-0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 8000000000000000
+STRING buffer {"v":-0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":-0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 9 appn 0
+{"v": 0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 9 appc 0
+{"v": 0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 9 bitsn 0
+LOAD file OK 0000000000000000
+STRING file {"v":0.0,"tail":["end",17,true,null]}
+FILE file {"v":0.0,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000000
+STRING string {"v":0.0,"tail":["end",17,true,null]}
+FILE string {"v":0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000000
+STRING buffer {"v":0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 9 bitsc 0
+LOAD file OK 0000000000000000
+STRING file {"v":0.0,"tail":["end",17,true,null]}
+FILE file {"v":0.0,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000000
+STRING string {"v":0.0,"tail":["end",17,true,null]}
+FILE string {"v":0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000000
+STRING buffer {"v":0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 10 appn 0
+{"v": 0.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 10 appc 0
+{"v": 4.9406564584124654e-324, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 10 bitsn 0
+LOAD file OK 0000000000000000
+STRING file {"v":0.0,"tail":["end",17,true,null]}
+FILE file {"v":0.0,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000000
+STRING string {"v":0.0,"tail":["end",17,true,null]}
+FILE string {"v":0.0,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000000
+STRING buffer {"v":0.0,"tail":["end",17,true,null]}
+FILE buffer {"v":0.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 10 bitsc 0
+LOAD file OK 0000000000000001
+STRING file {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE file {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000001
+STRING string {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE string {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000001
+STRING buffer {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE buffer {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 11 appn 0
+{"v": 4.9406564584124654e-324, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 11 appc 0
+{"v": 4.9406564584124654e-324, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 11 bitsn 0
+LOAD file OK 0000000000000001
+STRING file {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE file {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000001
+STRING string {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE string {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000001
+STRING buffer {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE buffer {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 11 bitsc 0
+LOAD file OK 0000000000000001
+STRING file {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE file {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD string OK 0000000000000001
+STRING string {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE string {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD buffer OK 0000000000000001
+STRING buffer {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE buffer {"v":4.9406564584124654e-324,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 12 appn 0
+{"v": -4.9406564584124654e-324, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 12 appc 0
+{"v": -4.9406564584124654e-324, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 12 bitsn 0
+LOAD file OK 8000000000000001
+STRING file {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE file {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD string OK 8000000000000001
+STRING string {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE string {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD buffer OK 8000000000000001
+STRING buffer {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE buffer {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 12 bitsc 0
+LOAD file OK 8000000000000001
+STRING file {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE file {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD string OK 8000000000000001
+STRING string {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE string {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+LOAD buffer OK 8000000000000001
+STRING buffer {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+FILE buffer {"v":-4.9406564584124654e-324,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 13 appn 0
+{"v": 2.2250738585072004e-308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 13 appc 0
+{"v": 2.2250738585072009e-308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 13 bitsn 0
+LOAD file OK 000ffffffffffffe
+STRING file {"v":2.2250738585072004e-308,"tail":["end",17,true,null]}
+FILE file {"v":2.2250738585072004e-308,"tail":["end",17,true,null]}
+LOAD string OK 000ffffffffffffe
+STRING string {"v":2.2250738585072004e-308,"tail":["end",17,true,null]}
+FILE string {"v":2.2250738585072004e-308,"tail":["end",17,true,null]}
+LOAD buffer OK 000ffffffffffffe
+STRING buffer {"v":2.2250738585072004e-308,"tail":["end",17,true,null]}
+FILE buffer {"v":2.2250738585072004e-308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 13 bitsc 0
+LOAD file OK 000fffffffffffff
+STRING file {"v":2.2250738585072009e-308,"tail":["end",17,true,null]}
+FILE file {"v":2.2250738585072009e-308,"tail":["end",17,true,null]}
+LOAD string OK 000fffffffffffff
+STRING string {"v":2.2250738585072009e-308,"tail":["end",17,true,null]}
+FILE string {"v":2.2250738585072009e-308,"tail":["end",17,true,null]}
+LOAD buffer OK 000fffffffffffff
+STRING buffer {"v":2.2250738585072009e-308,"tail":["end",17,true,null]}
+FILE buffer {"v":2.2250738585072009e-308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 14 appn 0
+{"v": 2.2250738585072014e-308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 14 appc 0
+{"v": 2.2250738585072014e-308, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 14 bitsn 0
+LOAD file OK 0010000000000000
+STRING file {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+FILE file {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+LOAD string OK 0010000000000000
+STRING string {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+FILE string {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+LOAD buffer OK 0010000000000000
+STRING buffer {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+FILE buffer {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 14 bitsc 0
+LOAD file OK 0010000000000000
+STRING file {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+FILE file {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+LOAD string OK 0010000000000000
+STRING string {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+FILE string {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+LOAD buffer OK 0010000000000000
+STRING buffer {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+FILE buffer {"v":2.2250738585072014e-308,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 15 appn 0
+{"v": 384.94100000000003, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 15 appc 0
+{"v": 384.94099999999997, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 15 bitsn 0
+LOAD file OK 40780f0e56041894
+STRING file {"v":384.94100000000003,"tail":["end",17,true,null]}
+FILE file {"v":384.94100000000003,"tail":["end",17,true,null]}
+LOAD string OK 40780f0e56041894
+STRING string {"v":384.94100000000003,"tail":["end",17,true,null]}
+FILE string {"v":384.94100000000003,"tail":["end",17,true,null]}
+LOAD buffer OK 40780f0e56041894
+STRING buffer {"v":384.94100000000003,"tail":["end",17,true,null]}
+FILE buffer {"v":384.94100000000003,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 15 bitsc 0
+LOAD file OK 40780f0e56041893
+STRING file {"v":384.94099999999997,"tail":["end",17,true,null]}
+FILE file {"v":384.94099999999997,"tail":["end",17,true,null]}
+LOAD string OK 40780f0e56041893
+STRING string {"v":384.94099999999997,"tail":["end",17,true,null]}
+FILE string {"v":384.94099999999997,"tail":["end",17,true,null]}
+LOAD buffer OK 40780f0e56041893
+STRING buffer {"v":384.94099999999997,"tail":["end",17,true,null]}
+FILE buffer {"v":384.94099999999997,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 16 appn 0
+{"v": -384.94100000000003, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 16 appc 0
+{"v": -384.94099999999997, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 16 bitsn 0
+LOAD file OK c0780f0e56041894
+STRING file {"v":-384.94100000000003,"tail":["end",17,true,null]}
+FILE file {"v":-384.94100000000003,"tail":["end",17,true,null]}
+LOAD string OK c0780f0e56041894
+STRING string {"v":-384.94100000000003,"tail":["end",17,true,null]}
+FILE string {"v":-384.94100000000003,"tail":["end",17,true,null]}
+LOAD buffer OK c0780f0e56041894
+STRING buffer {"v":-384.94100000000003,"tail":["end",17,true,null]}
+FILE buffer {"v":-384.94100000000003,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 16 bitsc 0
+LOAD file OK c0780f0e56041893
+STRING file {"v":-384.94099999999997,"tail":["end",17,true,null]}
+FILE file {"v":-384.94099999999997,"tail":["end",17,true,null]}
+LOAD string OK c0780f0e56041893
+STRING string {"v":-384.94099999999997,"tail":["end",17,true,null]}
+FILE string {"v":-384.94099999999997,"tail":["end",17,true,null]}
+LOAD buffer OK c0780f0e56041893
+STRING buffer {"v":-384.94099999999997,"tail":["end",17,true,null]}
+FILE buffer {"v":-384.94099999999997,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 17 appn 0
+{"v": 0.99999999999999989, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 17 appc 0
+{"v": 1.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 17 bitsn 0
+LOAD file OK 3fefffffffffffff
+STRING file {"v":0.99999999999999989,"tail":["end",17,true,null]}
+FILE file {"v":0.99999999999999989,"tail":["end",17,true,null]}
+LOAD string OK 3fefffffffffffff
+STRING string {"v":0.99999999999999989,"tail":["end",17,true,null]}
+FILE string {"v":0.99999999999999989,"tail":["end",17,true,null]}
+LOAD buffer OK 3fefffffffffffff
+STRING buffer {"v":0.99999999999999989,"tail":["end",17,true,null]}
+FILE buffer {"v":0.99999999999999989,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 17 bitsc 0
+LOAD file OK 3ff0000000000000
+STRING file {"v":1.0,"tail":["end",17,true,null]}
+FILE file {"v":1.0,"tail":["end",17,true,null]}
+LOAD string OK 3ff0000000000000
+STRING string {"v":1.0,"tail":["end",17,true,null]}
+FILE string {"v":1.0,"tail":["end",17,true,null]}
+LOAD buffer OK 3ff0000000000000
+STRING buffer {"v":1.0,"tail":["end",17,true,null]}
+FILE buffer {"v":1.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 18 appn 0
+{"v": 9007199254740992.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 18 appc 0
+{"v": 9007199254740992.0, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 18 bitsn 0
+LOAD file OK 4340000000000000
+STRING file {"v":9007199254740992.0,"tail":["end",17,true,null]}
+FILE file {"v":9007199254740992.0,"tail":["end",17,true,null]}
+LOAD string OK 4340000000000000
+STRING string {"v":9007199254740992.0,"tail":["end",17,true,null]}
+FILE string {"v":9007199254740992.0,"tail":["end",17,true,null]}
+LOAD buffer OK 4340000000000000
+STRING buffer {"v":9007199254740992.0,"tail":["end",17,true,null]}
+FILE buffer {"v":9007199254740992.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 18 bitsc 0
+LOAD file OK 4340000000000000
+STRING file {"v":9007199254740992.0,"tail":["end",17,true,null]}
+FILE file {"v":9007199254740992.0,"tail":["end",17,true,null]}
+LOAD string OK 4340000000000000
+STRING string {"v":9007199254740992.0,"tail":["end",17,true,null]}
+FILE string {"v":9007199254740992.0,"tail":["end",17,true,null]}
+LOAD buffer OK 4340000000000000
+STRING buffer {"v":9007199254740992.0,"tail":["end",17,true,null]}
+FILE buffer {"v":9007199254740992.0,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 19 appn 0
+{"v": 42.5, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 19 appc 0
+{"v": 42.5, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 19 bitsn 0
+LOAD file OK 4045400000000000
+STRING file {"v":42.5,"tail":["end",17,true,null]}
+FILE file {"v":42.5,"tail":["end",17,true,null]}
+LOAD string OK 4045400000000000
+STRING string {"v":42.5,"tail":["end",17,true,null]}
+FILE string {"v":42.5,"tail":["end",17,true,null]}
+LOAD buffer OK 4045400000000000
+STRING buffer {"v":42.5,"tail":["end",17,true,null]}
+FILE buffer {"v":42.5,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 19 bitsc 0
+LOAD file OK 4045400000000000
+STRING file {"v":42.5,"tail":["end",17,true,null]}
+FILE file {"v":42.5,"tail":["end",17,true,null]}
+LOAD string OK 4045400000000000
+STRING string {"v":42.5,"tail":["end",17,true,null]}
+FILE string {"v":42.5,"tail":["end",17,true,null]}
+LOAD buffer OK 4045400000000000
+STRING buffer {"v":42.5,"tail":["end",17,true,null]}
+FILE buffer {"v":42.5,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 20 appn 0
+{"v": 5401587.8296606997, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 20 appc 0
+{"v": 5401587.8296606997, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 20 bitsn 0
+LOAD file OK 41549afcf5192931
+STRING file {"v":5401587.8296606997,"tail":["end",17,true,null]}
+FILE file {"v":5401587.8296606997,"tail":["end",17,true,null]}
+LOAD string OK 41549afcf5192931
+STRING string {"v":5401587.8296606997,"tail":["end",17,true,null]}
+FILE string {"v":5401587.8296606997,"tail":["end",17,true,null]}
+LOAD buffer OK 41549afcf5192931
+STRING buffer {"v":5401587.8296606997,"tail":["end",17,true,null]}
+FILE buffer {"v":5401587.8296606997,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 20 bitsc 0
+LOAD file OK 41549afcf5192931
+STRING file {"v":5401587.8296606997,"tail":["end",17,true,null]}
+FILE file {"v":5401587.8296606997,"tail":["end",17,true,null]}
+LOAD string OK 41549afcf5192931
+STRING string {"v":5401587.8296606997,"tail":["end",17,true,null]}
+FILE string {"v":5401587.8296606997,"tail":["end",17,true,null]}
+LOAD buffer OK 41549afcf5192931
+STRING buffer {"v":5401587.8296606997,"tail":["end",17,true,null]}
+FILE buffer {"v":5401587.8296606997,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 21 appn 0
+{"v": -1383196.5553673999, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 21 appc 0
+{"v": -1383196.5553673999, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 21 bitsn 0
+LOAD file OK c1351b1c8e2c8ed4
+STRING file {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+FILE file {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+LOAD string OK c1351b1c8e2c8ed4
+STRING string {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+FILE string {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+LOAD buffer OK c1351b1c8e2c8ed4
+STRING buffer {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+FILE buffer {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 21 bitsc 0
+LOAD file OK c1351b1c8e2c8ed4
+STRING file {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+FILE file {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+LOAD string OK c1351b1c8e2c8ed4
+STRING string {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+FILE string {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+LOAD buffer OK c1351b1c8e2c8ed4
+STRING buffer {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+FILE buffer {"v":-1383196.5553673999,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 22 appn 0
+{"v": 5738822.2811709, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 22 appc 0
+{"v": 5738822.2811709, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 22 bitsn 0
+LOAD file OK 4155e45191feb43b
+STRING file {"v":5738822.2811709,"tail":["end",17,true,null]}
+FILE file {"v":5738822.2811709,"tail":["end",17,true,null]}
+LOAD string OK 4155e45191feb43b
+STRING string {"v":5738822.2811709,"tail":["end",17,true,null]}
+FILE string {"v":5738822.2811709,"tail":["end",17,true,null]}
+LOAD buffer OK 4155e45191feb43b
+STRING buffer {"v":5738822.2811709,"tail":["end",17,true,null]}
+FILE buffer {"v":5738822.2811709,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 22 bitsc 0
+LOAD file OK 4155e45191feb43b
+STRING file {"v":5738822.2811709,"tail":["end",17,true,null]}
+FILE file {"v":5738822.2811709,"tail":["end",17,true,null]}
+LOAD string OK 4155e45191feb43b
+STRING string {"v":5738822.2811709,"tail":["end",17,true,null]}
+FILE string {"v":5738822.2811709,"tail":["end",17,true,null]}
+LOAD buffer OK 4155e45191feb43b
+STRING buffer {"v":5738822.2811709,"tail":["end",17,true,null]}
+FILE buffer {"v":5738822.2811709,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 23 appn 0
+{"v": -8010089.2927591, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 23 appc 0
+{"v": -8010089.2927591, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 23 bitsn 0
+LOAD file OK c15e8e5a52bc90aa
+STRING file {"v":-8010089.2927591,"tail":["end",17,true,null]}
+FILE file {"v":-8010089.2927591,"tail":["end",17,true,null]}
+LOAD string OK c15e8e5a52bc90aa
+STRING string {"v":-8010089.2927591,"tail":["end",17,true,null]}
+FILE string {"v":-8010089.2927591,"tail":["end",17,true,null]}
+LOAD buffer OK c15e8e5a52bc90aa
+STRING buffer {"v":-8010089.2927591,"tail":["end",17,true,null]}
+FILE buffer {"v":-8010089.2927591,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 23 bitsc 0
+LOAD file OK c15e8e5a52bc90aa
+STRING file {"v":-8010089.2927591,"tail":["end",17,true,null]}
+FILE file {"v":-8010089.2927591,"tail":["end",17,true,null]}
+LOAD string OK c15e8e5a52bc90aa
+STRING string {"v":-8010089.2927591,"tail":["end",17,true,null]}
+FILE string {"v":-8010089.2927591,"tail":["end",17,true,null]}
+LOAD buffer OK c15e8e5a52bc90aa
+STRING buffer {"v":-8010089.2927591,"tail":["end",17,true,null]}
+FILE buffer {"v":-8010089.2927591,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 24 appn 0
+{"v": 8129625.8654215001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 24 appc 0
+{"v": 8129625.8654215001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 24 bitsn 0
+LOAD file OK 415f0316776310dc
+STRING file {"v":8129625.8654215001,"tail":["end",17,true,null]}
+FILE file {"v":8129625.8654215001,"tail":["end",17,true,null]}
+LOAD string OK 415f0316776310dc
+STRING string {"v":8129625.8654215001,"tail":["end",17,true,null]}
+FILE string {"v":8129625.8654215001,"tail":["end",17,true,null]}
+LOAD buffer OK 415f0316776310dc
+STRING buffer {"v":8129625.8654215001,"tail":["end",17,true,null]}
+FILE buffer {"v":8129625.8654215001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 24 bitsc 0
+LOAD file OK 415f0316776310dc
+STRING file {"v":8129625.8654215001,"tail":["end",17,true,null]}
+FILE file {"v":8129625.8654215001,"tail":["end",17,true,null]}
+LOAD string OK 415f0316776310dc
+STRING string {"v":8129625.8654215001,"tail":["end",17,true,null]}
+FILE string {"v":8129625.8654215001,"tail":["end",17,true,null]}
+LOAD buffer OK 415f0316776310dc
+STRING buffer {"v":8129625.8654215001,"tail":["end",17,true,null]}
+FILE buffer {"v":8129625.8654215001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 25 appn 0
+{"v": -5437527.4066281002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 25 appc 0
+{"v": -5437527.4066281002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 25 bitsn 0
+LOAD file OK c154be15da0631de
+STRING file {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+FILE file {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+LOAD string OK c154be15da0631de
+STRING string {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+FILE string {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+LOAD buffer OK c154be15da0631de
+STRING buffer {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+FILE buffer {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 25 bitsc 0
+LOAD file OK c154be15da0631de
+STRING file {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+FILE file {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+LOAD string OK c154be15da0631de
+STRING string {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+FILE string {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+LOAD buffer OK c154be15da0631de
+STRING buffer {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+FILE buffer {"v":-5437527.4066281002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 26 appn 0
+{"v": 5984524.8287461, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 26 appc 0
+{"v": 5984524.8287461, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 26 bitsn 0
+LOAD file OK 4156d443350a2d15
+STRING file {"v":5984524.8287461,"tail":["end",17,true,null]}
+FILE file {"v":5984524.8287461,"tail":["end",17,true,null]}
+LOAD string OK 4156d443350a2d15
+STRING string {"v":5984524.8287461,"tail":["end",17,true,null]}
+FILE string {"v":5984524.8287461,"tail":["end",17,true,null]}
+LOAD buffer OK 4156d443350a2d15
+STRING buffer {"v":5984524.8287461,"tail":["end",17,true,null]}
+FILE buffer {"v":5984524.8287461,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 26 bitsc 0
+LOAD file OK 4156d443350a2d15
+STRING file {"v":5984524.8287461,"tail":["end",17,true,null]}
+FILE file {"v":5984524.8287461,"tail":["end",17,true,null]}
+LOAD string OK 4156d443350a2d15
+STRING string {"v":5984524.8287461,"tail":["end",17,true,null]}
+FILE string {"v":5984524.8287461,"tail":["end",17,true,null]}
+LOAD buffer OK 4156d443350a2d15
+STRING buffer {"v":5984524.8287461,"tail":["end",17,true,null]}
+FILE buffer {"v":5984524.8287461,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 27 appn 0
+{"v": -3126441.2228345, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 27 appc 0
+{"v": -3126441.2228345, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 27 bitsn 0
+LOAD file OK c147da549c85d745
+STRING file {"v":-3126441.2228345,"tail":["end",17,true,null]}
+FILE file {"v":-3126441.2228345,"tail":["end",17,true,null]}
+LOAD string OK c147da549c85d745
+STRING string {"v":-3126441.2228345,"tail":["end",17,true,null]}
+FILE string {"v":-3126441.2228345,"tail":["end",17,true,null]}
+LOAD buffer OK c147da549c85d745
+STRING buffer {"v":-3126441.2228345,"tail":["end",17,true,null]}
+FILE buffer {"v":-3126441.2228345,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 27 bitsc 0
+LOAD file OK c147da549c85d745
+STRING file {"v":-3126441.2228345,"tail":["end",17,true,null]}
+FILE file {"v":-3126441.2228345,"tail":["end",17,true,null]}
+LOAD string OK c147da549c85d745
+STRING string {"v":-3126441.2228345,"tail":["end",17,true,null]}
+FILE string {"v":-3126441.2228345,"tail":["end",17,true,null]}
+LOAD buffer OK c147da549c85d745
+STRING buffer {"v":-3126441.2228345,"tail":["end",17,true,null]}
+FILE buffer {"v":-3126441.2228345,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 28 appn 0
+{"v": 2466791.1074330001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 28 appc 0
+{"v": 2466791.1074330001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 28 bitsn 0
+LOAD file OK 4142d1f38dc05d53
+STRING file {"v":2466791.1074330001,"tail":["end",17,true,null]}
+FILE file {"v":2466791.1074330001,"tail":["end",17,true,null]}
+LOAD string OK 4142d1f38dc05d53
+STRING string {"v":2466791.1074330001,"tail":["end",17,true,null]}
+FILE string {"v":2466791.1074330001,"tail":["end",17,true,null]}
+LOAD buffer OK 4142d1f38dc05d53
+STRING buffer {"v":2466791.1074330001,"tail":["end",17,true,null]}
+FILE buffer {"v":2466791.1074330001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 28 bitsc 0
+LOAD file OK 4142d1f38dc05d53
+STRING file {"v":2466791.1074330001,"tail":["end",17,true,null]}
+FILE file {"v":2466791.1074330001,"tail":["end",17,true,null]}
+LOAD string OK 4142d1f38dc05d53
+STRING string {"v":2466791.1074330001,"tail":["end",17,true,null]}
+FILE string {"v":2466791.1074330001,"tail":["end",17,true,null]}
+LOAD buffer OK 4142d1f38dc05d53
+STRING buffer {"v":2466791.1074330001,"tail":["end",17,true,null]}
+FILE buffer {"v":2466791.1074330001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 29 appn 0
+{"v": -3668450.0722221998, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 29 appc 0
+{"v": -3668450.0722222002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 29 bitsn 0
+LOAD file OK c14bfcf1093e93b9
+STRING file {"v":-3668450.0722221998,"tail":["end",17,true,null]}
+FILE file {"v":-3668450.0722221998,"tail":["end",17,true,null]}
+LOAD string OK c14bfcf1093e93b9
+STRING string {"v":-3668450.0722221998,"tail":["end",17,true,null]}
+FILE string {"v":-3668450.0722221998,"tail":["end",17,true,null]}
+LOAD buffer OK c14bfcf1093e93b9
+STRING buffer {"v":-3668450.0722221998,"tail":["end",17,true,null]}
+FILE buffer {"v":-3668450.0722221998,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 29 bitsc 0
+LOAD file OK c14bfcf1093e93ba
+STRING file {"v":-3668450.0722222002,"tail":["end",17,true,null]}
+FILE file {"v":-3668450.0722222002,"tail":["end",17,true,null]}
+LOAD string OK c14bfcf1093e93ba
+STRING string {"v":-3668450.0722222002,"tail":["end",17,true,null]}
+FILE string {"v":-3668450.0722222002,"tail":["end",17,true,null]}
+LOAD buffer OK c14bfcf1093e93ba
+STRING buffer {"v":-3668450.0722222002,"tail":["end",17,true,null]}
+FILE buffer {"v":-3668450.0722222002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 30 appn 0
+{"v": 6553019.5685700001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 30 appc 0
+{"v": 6553019.5685700001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 30 bitsn 0
+LOAD file OK 4158ff6ee463736d
+STRING file {"v":6553019.5685700001,"tail":["end",17,true,null]}
+FILE file {"v":6553019.5685700001,"tail":["end",17,true,null]}
+LOAD string OK 4158ff6ee463736d
+STRING string {"v":6553019.5685700001,"tail":["end",17,true,null]}
+FILE string {"v":6553019.5685700001,"tail":["end",17,true,null]}
+LOAD buffer OK 4158ff6ee463736d
+STRING buffer {"v":6553019.5685700001,"tail":["end",17,true,null]}
+FILE buffer {"v":6553019.5685700001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 30 bitsc 0
+LOAD file OK 4158ff6ee463736d
+STRING file {"v":6553019.5685700001,"tail":["end",17,true,null]}
+FILE file {"v":6553019.5685700001,"tail":["end",17,true,null]}
+LOAD string OK 4158ff6ee463736d
+STRING string {"v":6553019.5685700001,"tail":["end",17,true,null]}
+FILE string {"v":6553019.5685700001,"tail":["end",17,true,null]}
+LOAD buffer OK 4158ff6ee463736d
+STRING buffer {"v":6553019.5685700001,"tail":["end",17,true,null]}
+FILE buffer {"v":6553019.5685700001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 31 appn 0
+{"v": -7761867.9283195995, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 31 appc 0
+{"v": -7761867.9283196004, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 31 bitsn 0
+LOAD file OK c15d9bf2fb69969c
+STRING file {"v":-7761867.9283195995,"tail":["end",17,true,null]}
+FILE file {"v":-7761867.9283195995,"tail":["end",17,true,null]}
+LOAD string OK c15d9bf2fb69969c
+STRING string {"v":-7761867.9283195995,"tail":["end",17,true,null]}
+FILE string {"v":-7761867.9283195995,"tail":["end",17,true,null]}
+LOAD buffer OK c15d9bf2fb69969c
+STRING buffer {"v":-7761867.9283195995,"tail":["end",17,true,null]}
+FILE buffer {"v":-7761867.9283195995,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 31 bitsc 0
+LOAD file OK c15d9bf2fb69969d
+STRING file {"v":-7761867.9283196004,"tail":["end",17,true,null]}
+FILE file {"v":-7761867.9283196004,"tail":["end",17,true,null]}
+LOAD string OK c15d9bf2fb69969d
+STRING string {"v":-7761867.9283196004,"tail":["end",17,true,null]}
+FILE string {"v":-7761867.9283196004,"tail":["end",17,true,null]}
+LOAD buffer OK c15d9bf2fb69969d
+STRING buffer {"v":-7761867.9283196004,"tail":["end",17,true,null]}
+FILE buffer {"v":-7761867.9283196004,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 32 appn 0
+{"v": 4815575.3886954002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 32 appc 0
+{"v": 4815575.3886954002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 32 bitsn 0
+LOAD file OK 41525eb5d8e062ac
+STRING file {"v":4815575.3886954002,"tail":["end",17,true,null]}
+FILE file {"v":4815575.3886954002,"tail":["end",17,true,null]}
+LOAD string OK 41525eb5d8e062ac
+STRING string {"v":4815575.3886954002,"tail":["end",17,true,null]}
+FILE string {"v":4815575.3886954002,"tail":["end",17,true,null]}
+LOAD buffer OK 41525eb5d8e062ac
+STRING buffer {"v":4815575.3886954002,"tail":["end",17,true,null]}
+FILE buffer {"v":4815575.3886954002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 32 bitsc 0
+LOAD file OK 41525eb5d8e062ac
+STRING file {"v":4815575.3886954002,"tail":["end",17,true,null]}
+FILE file {"v":4815575.3886954002,"tail":["end",17,true,null]}
+LOAD string OK 41525eb5d8e062ac
+STRING string {"v":4815575.3886954002,"tail":["end",17,true,null]}
+FILE string {"v":4815575.3886954002,"tail":["end",17,true,null]}
+LOAD buffer OK 41525eb5d8e062ac
+STRING buffer {"v":4815575.3886954002,"tail":["end",17,true,null]}
+FILE buffer {"v":4815575.3886954002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 33 appn 0
+{"v": -1984029.4114215998, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 33 appc 0
+{"v": -1984029.4114216, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 33 bitsn 0
+LOAD file OK c13e461d6952ed0c
+STRING file {"v":-1984029.4114215998,"tail":["end",17,true,null]}
+FILE file {"v":-1984029.4114215998,"tail":["end",17,true,null]}
+LOAD string OK c13e461d6952ed0c
+STRING string {"v":-1984029.4114215998,"tail":["end",17,true,null]}
+FILE string {"v":-1984029.4114215998,"tail":["end",17,true,null]}
+LOAD buffer OK c13e461d6952ed0c
+STRING buffer {"v":-1984029.4114215998,"tail":["end",17,true,null]}
+FILE buffer {"v":-1984029.4114215998,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 33 bitsc 0
+LOAD file OK c13e461d6952ed0d
+STRING file {"v":-1984029.4114216,"tail":["end",17,true,null]}
+FILE file {"v":-1984029.4114216,"tail":["end",17,true,null]}
+LOAD string OK c13e461d6952ed0d
+STRING string {"v":-1984029.4114216,"tail":["end",17,true,null]}
+FILE string {"v":-1984029.4114216,"tail":["end",17,true,null]}
+LOAD buffer OK c13e461d6952ed0d
+STRING buffer {"v":-1984029.4114216,"tail":["end",17,true,null]}
+FILE buffer {"v":-1984029.4114216,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 34 appn 0
+{"v": 2205337.7865383001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 34 appc 0
+{"v": 2205337.7865383001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 34 bitsn 0
+LOAD file OK 4140d34ce4ad497a
+STRING file {"v":2205337.7865383001,"tail":["end",17,true,null]}
+FILE file {"v":2205337.7865383001,"tail":["end",17,true,null]}
+LOAD string OK 4140d34ce4ad497a
+STRING string {"v":2205337.7865383001,"tail":["end",17,true,null]}
+FILE string {"v":2205337.7865383001,"tail":["end",17,true,null]}
+LOAD buffer OK 4140d34ce4ad497a
+STRING buffer {"v":2205337.7865383001,"tail":["end",17,true,null]}
+FILE buffer {"v":2205337.7865383001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 34 bitsc 0
+LOAD file OK 4140d34ce4ad497a
+STRING file {"v":2205337.7865383001,"tail":["end",17,true,null]}
+FILE file {"v":2205337.7865383001,"tail":["end",17,true,null]}
+LOAD string OK 4140d34ce4ad497a
+STRING string {"v":2205337.7865383001,"tail":["end",17,true,null]}
+FILE string {"v":2205337.7865383001,"tail":["end",17,true,null]}
+LOAD buffer OK 4140d34ce4ad497a
+STRING buffer {"v":2205337.7865383001,"tail":["end",17,true,null]}
+FILE buffer {"v":2205337.7865383001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 35 appn 0
+{"v": -9863970.5323389992, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 35 appc 0
+{"v": -9863970.5323389992, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 35 bitsn 0
+LOAD file OK c162d0645108ebcc
+STRING file {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+FILE file {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+LOAD string OK c162d0645108ebcc
+STRING string {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+FILE string {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+LOAD buffer OK c162d0645108ebcc
+STRING buffer {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+FILE buffer {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 35 bitsc 0
+LOAD file OK c162d0645108ebcc
+STRING file {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+FILE file {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+LOAD string OK c162d0645108ebcc
+STRING string {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+FILE string {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+LOAD buffer OK c162d0645108ebcc
+STRING buffer {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+FILE buffer {"v":-9863970.5323389992,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 36 appn 0
+{"v": 3819415.2862947998, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 36 appc 0
+{"v": 3819415.2862948002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 36 bitsn 0
+LOAD file OK 414d23cba4a54ed9
+STRING file {"v":3819415.2862947998,"tail":["end",17,true,null]}
+FILE file {"v":3819415.2862947998,"tail":["end",17,true,null]}
+LOAD string OK 414d23cba4a54ed9
+STRING string {"v":3819415.2862947998,"tail":["end",17,true,null]}
+FILE string {"v":3819415.2862947998,"tail":["end",17,true,null]}
+LOAD buffer OK 414d23cba4a54ed9
+STRING buffer {"v":3819415.2862947998,"tail":["end",17,true,null]}
+FILE buffer {"v":3819415.2862947998,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 36 bitsc 0
+LOAD file OK 414d23cba4a54eda
+STRING file {"v":3819415.2862948002,"tail":["end",17,true,null]}
+FILE file {"v":3819415.2862948002,"tail":["end",17,true,null]}
+LOAD string OK 414d23cba4a54eda
+STRING string {"v":3819415.2862948002,"tail":["end",17,true,null]}
+FILE string {"v":3819415.2862948002,"tail":["end",17,true,null]}
+LOAD buffer OK 414d23cba4a54eda
+STRING buffer {"v":3819415.2862948002,"tail":["end",17,true,null]}
+FILE buffer {"v":3819415.2862948002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 37 appn 0
+{"v": -456577.35594439995, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 37 appc 0
+{"v": -456577.35594440001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 37 bitsn 0
+LOAD file OK c11bde056c7cb054
+STRING file {"v":-456577.35594439995,"tail":["end",17,true,null]}
+FILE file {"v":-456577.35594439995,"tail":["end",17,true,null]}
+LOAD string OK c11bde056c7cb054
+STRING string {"v":-456577.35594439995,"tail":["end",17,true,null]}
+FILE string {"v":-456577.35594439995,"tail":["end",17,true,null]}
+LOAD buffer OK c11bde056c7cb054
+STRING buffer {"v":-456577.35594439995,"tail":["end",17,true,null]}
+FILE buffer {"v":-456577.35594439995,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 37 bitsc 0
+LOAD file OK c11bde056c7cb055
+STRING file {"v":-456577.35594440001,"tail":["end",17,true,null]}
+FILE file {"v":-456577.35594440001,"tail":["end",17,true,null]}
+LOAD string OK c11bde056c7cb055
+STRING string {"v":-456577.35594440001,"tail":["end",17,true,null]}
+FILE string {"v":-456577.35594440001,"tail":["end",17,true,null]}
+LOAD buffer OK c11bde056c7cb055
+STRING buffer {"v":-456577.35594440001,"tail":["end",17,true,null]}
+FILE buffer {"v":-456577.35594440001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 38 appn 0
+{"v": 8285177.2134866994, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 38 appc 0
+{"v": 8285177.2134867003, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 38 bitsn 0
+LOAD file OK 415f9afe4da9c41e
+STRING file {"v":8285177.2134866994,"tail":["end",17,true,null]}
+FILE file {"v":8285177.2134866994,"tail":["end",17,true,null]}
+LOAD string OK 415f9afe4da9c41e
+STRING string {"v":8285177.2134866994,"tail":["end",17,true,null]}
+FILE string {"v":8285177.2134866994,"tail":["end",17,true,null]}
+LOAD buffer OK 415f9afe4da9c41e
+STRING buffer {"v":8285177.2134866994,"tail":["end",17,true,null]}
+FILE buffer {"v":8285177.2134866994,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 38 bitsc 0
+LOAD file OK 415f9afe4da9c41f
+STRING file {"v":8285177.2134867003,"tail":["end",17,true,null]}
+FILE file {"v":8285177.2134867003,"tail":["end",17,true,null]}
+LOAD string OK 415f9afe4da9c41f
+STRING string {"v":8285177.2134867003,"tail":["end",17,true,null]}
+FILE string {"v":8285177.2134867003,"tail":["end",17,true,null]}
+LOAD buffer OK 415f9afe4da9c41f
+STRING buffer {"v":8285177.2134867003,"tail":["end",17,true,null]}
+FILE buffer {"v":8285177.2134867003,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 39 appn 0
+{"v": -3220162.8615100002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 39 appc 0
+{"v": -3220162.8615100002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 39 bitsn 0
+LOAD file OK c14891616e45f5ae
+STRING file {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+FILE file {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+LOAD string OK c14891616e45f5ae
+STRING string {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+FILE string {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+LOAD buffer OK c14891616e45f5ae
+STRING buffer {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+FILE buffer {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 39 bitsc 0
+LOAD file OK c14891616e45f5ae
+STRING file {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+FILE file {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+LOAD string OK c14891616e45f5ae
+STRING string {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+FILE string {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+LOAD buffer OK c14891616e45f5ae
+STRING buffer {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+FILE buffer {"v":-3220162.8615100002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 40 appn 0
+{"v": 315700.38747149997, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 40 appc 0
+{"v": 315700.38747150003, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 40 bitsn 0
+LOAD file OK 411344d18cc55432
+STRING file {"v":315700.38747149997,"tail":["end",17,true,null]}
+FILE file {"v":315700.38747149997,"tail":["end",17,true,null]}
+LOAD string OK 411344d18cc55432
+STRING string {"v":315700.38747149997,"tail":["end",17,true,null]}
+FILE string {"v":315700.38747149997,"tail":["end",17,true,null]}
+LOAD buffer OK 411344d18cc55432
+STRING buffer {"v":315700.38747149997,"tail":["end",17,true,null]}
+FILE buffer {"v":315700.38747149997,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 40 bitsc 0
+LOAD file OK 411344d18cc55433
+STRING file {"v":315700.38747150003,"tail":["end",17,true,null]}
+FILE file {"v":315700.38747150003,"tail":["end",17,true,null]}
+LOAD string OK 411344d18cc55433
+STRING string {"v":315700.38747150003,"tail":["end",17,true,null]}
+FILE string {"v":315700.38747150003,"tail":["end",17,true,null]}
+LOAD buffer OK 411344d18cc55433
+STRING buffer {"v":315700.38747150003,"tail":["end",17,true,null]}
+FILE buffer {"v":315700.38747150003,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 41 appn 0
+{"v": -3221132.3405180997, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 41 appc 0
+{"v": -3221132.3405181002, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 41 bitsn 0
+LOAD file OK c14893462b9618db
+STRING file {"v":-3221132.3405180997,"tail":["end",17,true,null]}
+FILE file {"v":-3221132.3405180997,"tail":["end",17,true,null]}
+LOAD string OK c14893462b9618db
+STRING string {"v":-3221132.3405180997,"tail":["end",17,true,null]}
+FILE string {"v":-3221132.3405180997,"tail":["end",17,true,null]}
+LOAD buffer OK c14893462b9618db
+STRING buffer {"v":-3221132.3405180997,"tail":["end",17,true,null]}
+FILE buffer {"v":-3221132.3405180997,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 41 bitsc 0
+LOAD file OK c14893462b9618dc
+STRING file {"v":-3221132.3405181002,"tail":["end",17,true,null]}
+FILE file {"v":-3221132.3405181002,"tail":["end",17,true,null]}
+LOAD string OK c14893462b9618dc
+STRING string {"v":-3221132.3405181002,"tail":["end",17,true,null]}
+FILE string {"v":-3221132.3405181002,"tail":["end",17,true,null]}
+LOAD buffer OK c14893462b9618dc
+STRING buffer {"v":-3221132.3405181002,"tail":["end",17,true,null]}
+FILE buffer {"v":-3221132.3405181002,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 42 appn 0
+{"v": 5154942.3025490995, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 42 appc 0
+{"v": 5154942.3025490995, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 42 bitsn 0
+LOAD file OK 4153aa1f935cf6e6
+STRING file {"v":5154942.3025490995,"tail":["end",17,true,null]}
+FILE file {"v":5154942.3025490995,"tail":["end",17,true,null]}
+LOAD string OK 4153aa1f935cf6e6
+STRING string {"v":5154942.3025490995,"tail":["end",17,true,null]}
+FILE string {"v":5154942.3025490995,"tail":["end",17,true,null]}
+LOAD buffer OK 4153aa1f935cf6e6
+STRING buffer {"v":5154942.3025490995,"tail":["end",17,true,null]}
+FILE buffer {"v":5154942.3025490995,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 42 bitsc 0
+LOAD file OK 4153aa1f935cf6e6
+STRING file {"v":5154942.3025490995,"tail":["end",17,true,null]}
+FILE file {"v":5154942.3025490995,"tail":["end",17,true,null]}
+LOAD string OK 4153aa1f935cf6e6
+STRING string {"v":5154942.3025490995,"tail":["end",17,true,null]}
+FILE string {"v":5154942.3025490995,"tail":["end",17,true,null]}
+LOAD buffer OK 4153aa1f935cf6e6
+STRING buffer {"v":5154942.3025490995,"tail":["end",17,true,null]}
+FILE buffer {"v":5154942.3025490995,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 43 appn 0
+{"v": -7832949.0445002001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 43 appc 0
+{"v": -7832949.0445002001, "tail": ["end", 17, true, null]}
+@@ERR
+
+@@END
+@@RUN 43 bitsn 0
+LOAD file OK c15de15d42d9175e
+STRING file {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+FILE file {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+LOAD string OK c15de15d42d9175e
+STRING string {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+FILE string {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+LOAD buffer OK c15de15d42d9175e
+STRING buffer {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+FILE buffer {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 43 bitsc 0
+LOAD file OK c15de15d42d9175e
+STRING file {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+FILE file {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+LOAD string OK c15de15d42d9175e
+STRING string {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+FILE string {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+LOAD buffer OK c15de15d42d9175e
+STRING buffer {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+FILE buffer {"v":-7832949.0445002001,"tail":["end",17,true,null]}
+
+@@ERR
+
+@@END
+@@RUN 44 appn 1
+
+@@ERR
+1 27 27
+real number overflow
+
+@@END
+@@RUN 44 appc 1
+
+@@ERR
+1 27 27
+real number overflow
+
+@@END
+@@RUN 44 bitsn 0
+LOAD file ERROR OVERFLOW 27 real number overflow
+LOAD string ERROR OVERFLOW 27 real number overflow
+LOAD buffer ERROR OVERFLOW 27 real number overflow
+
+@@ERR
+
+@@END
+@@RUN 44 bitsc 0
+LOAD file ERROR OVERFLOW 27 real number overflow
+LOAD string ERROR OVERFLOW 27 real number overflow
+LOAD buffer ERROR OVERFLOW 27 real number overflow
+
+@@ERR
+
+@@END
+@@RUN 45 appn 1
+
+@@ERR
+1 28 28
+real number overflow
+
+@@END
+@@RUN 45 appc 1
+
+@@ERR
+1 28 28
+real number overflow
+
+@@END
+@@RUN 45 bitsn 0
+LOAD file ERROR OVERFLOW 28 real number overflow
+LOAD string ERROR OVERFLOW 28 real number overflow
+LOAD buffer ERROR OVERFLOW 28 real number overflow
+
+@@ERR
+
+@@END
+@@RUN 45 bitsc 0
+LOAD file ERROR OVERFLOW 28 real number overflow
+LOAD string ERROR OVERFLOW 28 real number overflow
+LOAD buffer ERROR OVERFLOW 28 real number overflow
+
+@@ERR
+
+@@END
+@@RUN 46 appn 1
+
+@@ERR
+1 10 10
+real number overflow near '1e309'
+
+@@END
+@@RUN 46 appc 1
+
+@@ERR
+1 10 10
+real number overflow near '1e309'
+
+@@END
+@@RUN 46 bitsn 0
+LOAD file ERROR OVERFLOW 10 real number overflow near '1e309'
+LOAD string ERROR OVERFLOW 10 real number overflow near '1e309'
+LOAD buffer ERROR OVERFLOW 10 real number overflow near '1e309'
+
+@@ERR
+
+@@END
+@@RUN 46 bitsc 0
+LOAD file ERROR OVERFLOW 10 real number overflow near '1e309'
+LOAD string ERROR OVERFLOW 10 real number overflow near '1e309'
+LOAD buffer ERROR OVERFLOW 10 real number overflow near '1e309'
+
+@@ERR
+
+@@END
+@@RUN 47 appn 1
+
+@@ERR
+1 11 11
+real number overflow near '-1e309'
+
+@@END
+@@RUN 47 appc 1
+
+@@ERR
+1 11 11
+real number overflow near '-1e309'
+
+@@END
+@@RUN 47 bitsn 0
+LOAD file ERROR OVERFLOW 11 real number overflow near '-1e309'
+LOAD string ERROR OVERFLOW 11 real number overflow near '-1e309'
+LOAD buffer ERROR OVERFLOW 11 real number overflow near '-1e309'
+
+@@ERR
+
+@@END
+@@RUN 47 bitsc 0
+LOAD file ERROR OVERFLOW 11 real number overflow near '-1e309'
+LOAD string ERROR OVERFLOW 11 real number overflow near '-1e309'
+LOAD buffer ERROR OVERFLOW 11 real number overflow near '-1e309'
+
+@@ERR
+
+@@END
+@@RUN 48 appn 1
+
+@@ERR
+1 4 4
+unexpected token near ']'
+
+@@END
+@@RUN 48 appc 1
+
+@@ERR
+1 4 4
+unexpected token near ']'
+
+@@END
+@@RUN 48 bitsn 0
+LOAD file ERROR SYNTAX 4 unexpected token near ']'
+LOAD string ERROR SYNTAX 4 unexpected token near ']'
+LOAD buffer ERROR SYNTAX 4 unexpected token near ']'
+
+@@ERR
+
+@@END
+@@RUN 48 bitsc 0
+LOAD file ERROR SYNTAX 4 unexpected token near ']'
+LOAD string ERROR SYNTAX 4 unexpected token near ']'
+LOAD buffer ERROR SYNTAX 4 unexpected token near ']'
+
+@@ERR
+
+@@END
+@@RUN 49 appn 1
+
+@@ERR
+1 2 2
+invalid token near '0'
+
+@@END
+@@RUN 49 appc 1
+
+@@ERR
+1 2 2
+invalid token near '0'
+
+@@END
+@@RUN 49 bitsn 0
+LOAD file ERROR SYNTAX 2 invalid token near '0'
+LOAD string ERROR SYNTAX 2 invalid token near '0'
+LOAD buffer ERROR SYNTAX 2 invalid token near '0'
+
+@@ERR
+
+@@END
+@@RUN 49 bitsc 0
+LOAD file ERROR SYNTAX 2 invalid token near '0'
+LOAD string ERROR SYNTAX 2 invalid token near '0'
+LOAD buffer ERROR SYNTAX 2 invalid token near '0'
+
+@@ERR
+
+@@END
+@@RUN 50 appn 1
+
+@@ERR
+1 3 3
+invalid token near '1e'
+
+@@END
+@@RUN 50 appc 1
+
+@@ERR
+1 3 3
+invalid token near '1e'
+
+@@END
+@@RUN 50 bitsn 0
+LOAD file ERROR SYNTAX 3 invalid token near '1e'
+LOAD string ERROR SYNTAX 3 invalid token near '1e'
+LOAD buffer ERROR SYNTAX 3 invalid token near '1e'
+
+@@ERR
+
+@@END
+@@RUN 50 bitsc 0
+LOAD file ERROR SYNTAX 3 invalid token near '1e'
+LOAD string ERROR SYNTAX 3 invalid token near '1e'
+LOAD buffer ERROR SYNTAX 3 invalid token near '1e'
+
+@@ERR
+
+@@END
+@@RUN 51 appn 1
+
+@@ERR
+1 4 4
+invalid token near 'NaN'
+
+@@END
+@@RUN 51 appc 1
+
+@@ERR
+1 4 4
+invalid token near 'NaN'
+
+@@END
+@@RUN 51 bitsn 0
+LOAD file ERROR SYNTAX 4 invalid token near 'NaN'
+LOAD string ERROR SYNTAX 4 invalid token near 'NaN'
+LOAD buffer ERROR SYNTAX 4 invalid token near 'NaN'
+
+@@ERR
+
+@@END
+@@RUN 51 bitsc 0
+LOAD file ERROR SYNTAX 4 invalid token near 'NaN'
+LOAD string ERROR SYNTAX 4 invalid token near 'NaN'
+LOAD buffer ERROR SYNTAX 4 invalid token near 'NaN'
+
+@@ERR
+
+@@END

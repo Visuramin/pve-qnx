@@ -24,3 +24,5 @@ The LLVM/Clang compiler, QNX SDK, QNX guest and QEMU are external prerequisites 
 The tomlc99 snapshot also includes its unmodified `toml_cat.c`, `toml_json.c` and two original `stdex` inputs under the same MIT notice. The generated `toml_cat.c` identifies its PVE edits. The exact fixed-point helper is original PVE source.
 
 The optional Lua exercise uses the separately acquired MIT-licensed Lua 5.4.8 interpreter. Its source and binaries remain external. The exercise distributes PVE's input, host runner and measured output. [Lua license](https://www.lua.org/license.html).
+
+The Jansson exercise includes the unmodified conversion source in its evidence record and a patch for that file. Both the record and generated overlay carry the upstream MIT license, copyright 2009–2020 Petri Lehtinen. Other Jansson sources come from the separately acquired, pinned archive. [Jansson 2.14 snapshot](https://github.com/akheron/jansson/tree/684e18c927e89615c2d501737e90018f4930d6c5) · [Original Jansson notice](jansson-record/JANSSON-LICENSE)

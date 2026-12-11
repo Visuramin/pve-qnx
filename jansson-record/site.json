@@ -1,0 +1,12 @@
+{
+  "decision": "TRIAL",
+  "site": {
+    "caller": "jsonp_strtod",
+    "end": 1440,
+    "end_position_argument": true,
+    "line": 67,
+    "offset": 1434,
+    "return": "double",
+    "source_sha256": "ac6aa840fa809651f198a50a836cbd88180cca2b9bcf4ca485afda06e85c5cea"
+  }
+}

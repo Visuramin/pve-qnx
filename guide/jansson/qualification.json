@@ -1,0 +1,58 @@
+{
+  "experiment": "Jansson individual-document qualification V8.0",
+  "frozen_before_new_target_runs": true,
+  "baseline": "192981c446fa9c6c3e27dfc222865329bfaccd7f",
+  "previous_experiment": {
+    "commit": "64babea46f738330f3bad3d8a4589bda76b5c87a",
+    "decision": "REVIEW"
+  },
+  "upstream_commit": "684e18c927e89615c2d501737e90018f4930d6c5",
+  "archive_sha256": "3c4fce59bd814a9e63b4a98b4d4d031d4689a994afb87cbe9e5a22c7ff846c7c",
+  "rounding": "FE_TONEAREST, C locale for exact numerical acceptance. A separate direct-conversion study runs all four rounding modes. The native end pointer and errno must be retained. Non-nearest corrections must return the same native word from the same call.",
+  "valid_numbers": [
+    "1.7976931348623155e308",
+    "1.7976931348623156e308",
+    "1.7976931348623157e308",
+    "1.7976931348623158e308",
+    "-1.7976931348623155e308",
+    "-1.7976931348623157e308",
+    "-1.7976931348623158e308",
+    "0.0",
+    "-0.0",
+    "2.4703282292062327e-324",
+    "2.4703282292062328e-324",
+    "4.9406564584124654e-324",
+    "-4.9406564584124654e-324",
+    "2.225073858507201e-308",
+    "2.2250738585072014e-308",
+    "384.941",
+    "-384.941",
+    "1.00000000000000011102230246251565404236316680908203125",
+    "9007199254740993.0",
+    "42.5"
+  ],
+  "independent_series": "24 decimal coefficients. SHA256 ASCII(pve-jansson-v8-qualification/<i>), first 64 bits unsigned big endian % 99999999999999 + 1, appended exponent e-7, alternating sign, i=0..23. One complete JSON object per case, v is real, tail contains a string, integer, boolean and null.",
+  "overflow": [
+    "1.7976931348623159e308",
+    "-1.7976931348623159e308",
+    "1e309",
+    "-1e309"
+  ],
+  "syntax": [
+    "[1,]",
+    "[01]",
+    "[1e]",
+    "[NaN]"
+  ],
+  "oracle": "Independent exact-rational integer nearest-even including signed zero, subnormal and infinity. Cross-check with CPython native binary64 conversion. Decode emitted JSON decimals separately; require a JSON real plus unchanged tail.",
+  "paths": "Fresh separately linked native and adapted upstream CLI with --env and 17-digit precision; instrumented linked driver exercises json_loadf, json_loads, json_loadb, json_dumps, json_dumpf, and retained words. Native/candidate on Linux and QNX.",
+  "admission": [
+    "All expected cases and paths must be present exactly once. On both systems each candidate valid case must parse, produce the correct stored word, preserve the control fields and round-trip both serializers. The unmodified CLI executable linked to the candidate must exit zero and round-trip every valid document.",
+    "All eight invalid or out-of-range documents must be rejected by all candidate paths and native controls. Overflows must be identified as numeric overflow. Syntax errors must have a parse diagnostic distinct from numeric overflow. Process crashes, transport failures, unparseable diagnostics, or missing captures cannot be treated as expected rejection.",
+    "Linux native serves as a control for the case corpus and must agree with the oracle. Native QNX is an observed comparator. A wrong finite word, or explicit numeric overflow while reading an oracle-finite token, counts as an observed divergence. Record valid-document rejection separately from unequal numbers. Require at least one observed native QNX divergence and no regressions on cases which previously passed.",
+    "Never change the V7 receipt. The new independent comparison is per document. Do not fabricate numbers when an upstream baseline rejects a document. Run twice from clean directories before recommending publication.",
+    "The targeted change is one direct strtod spelling in original source. Preserve both arguments, end pointer, original tree and upstream notices. A rejected case, bad capture or wrong source must produce REVIEW and no approved overlay."
+  ],
+  "diagnosis": "Retain segregated observations of native vs exact strtod in process, errno, ERANGE, endptr, DBL_MAX, HUGE_VAL, floating environment, startup vs setlocale and reseeding. Re-run original complete document for process-context differences. Link or interpose diagnostic components only in separately identified diagnostic executables; ordinary application binaries remain the acceptance target.",
+  "perf": "QNX cJSON native, submitted selected helper and alternate helper. Identical workload/flags. Six balanced permutations per block, seven measured batches per invocation after warm-up, 3 independent blocks; require correctness on 390 documents plus 128 catalog fields, median new/old <=0.95 in every block and at least 15/18 paired wins. Otherwise retain submitted implementation. No worst-case guarantee."
+}

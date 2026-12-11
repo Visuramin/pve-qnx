@@ -1,0 +1,34 @@
+{
+  "adapted_sha256": "e9ae7587994d3877e96baec7981d8398301bfe7caebbaa06a75101be20e6ea0b",
+  "archive_sha256": "3c4fce59bd814a9e63b4a98b4d4d031d4689a994afb87cbe9e5a22c7ff846c7c",
+  "cli_sha256": "37e61cbff242e5b2e73038aa02fa4261f552cdef632a0109f4b4a1a1fe07c813",
+  "engine": {
+    "guide/jansson/qualification.json": "29e3c0c7bacb4bb03aa255c4c064ea2edf127dc27ab2992ed4322cdcb6b859d2",
+    "guide/jansson/routes.c": "4f5e7ca94fb9a9c2c3aeaa4f59478e8be54a7ad035cf7c40338bb2c81bc2bebd",
+    "portlab/jansson.py": "a60b47817437303b1f0c6154bdd1bf8b33e8ded2173fd2c549589d0eacdd7e5d",
+    "portlab/jansson_evidence.py": "94cecfaca90cfe5ec1f0267bc0fb0dc6e9eb119983679eb24adb5f32ab275750",
+    "portlab/numeric_trial.py": "30f0e600581f3d7d48c2b4123ff04c70aa5134870b3212cdde7ee253fec116e8",
+    "portlab/qualification.py": "bd457bb3de80aafdeb1c2f04402765d20c689594eaa5f6fa9e990ee11ae294a4",
+    "portlab/source_review.py": "d4db531a4df237eb0cb03e7c9e60334d8fafd1b844d86087e1ce74de630bdeb2",
+    "portlab/target.py": "72abea6027f343662bff50a50e9ef52c6d8665913819df664b4a1a2facc66648",
+    "qualification/cases.py": "6b84f1de1d9768ef25f901391bb09d70cc1b5e10ac4832412e0ad359251d0d55",
+    "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "workflow.py": "070bbe0e1e9db6d110c113655670bdc2ada7475e3e6cc09b0f8afa0aae6bc651"
+  },
+  "files": {
+    "JANSSON-LICENSE": "1fff7d37d22157bcd81ab53b6c54da755d7c2f868f15807d9bde920f10730da0",
+    "batch": "32630aab50e53524df9e1f20bf4cc50bc1c61efc916f7f0c82ec1c9d1a56c83d",
+    "build.json": "a7d46dea388bf6796ddd8a3fb41ff34789f3af15418b281171514ec15f3744be",
+    "docs": "3b401f11e03a756701a17e2a4f3fb4db08477be68d5ae3c992783d897e41e375",
+    "identity.txt": "943e51f9e69610216f67d998a023e6169d9d8f4305f5ee8767c3eea5c97ef012",
+    "jansson_config.h": "3fbee9af15d0707d4aba19e14397f8657b02b91898a8d3f03da41539798e5d1b",
+    "jansson_private_config.h": "eda0e1cae906be1cede1c11a0f14e5b9ec1c7f54a2bc10e5a6a579b401c0257d",
+    "linux.txt": "348218ceac384e5e74737c37773224cc08d82c03f52fce81dd14261b2cfb21e8",
+    "qnx.txt": "076197502e806305be94b19505e7c0b05c029723bfcd2d936a3e1f9e0010364e",
+    "site.json": "c29c44cea4f9349ad32cc7b11f5da93ff95856216dd167d1293f87c239e9f595",
+    "source.patch": "97f70656ea192b7fe1cf3443f7b84ba1cde76542d70874656ec5774f23c7bda8",
+    "strconv.c": "ac6aa840fa809651f198a50a836cbd88180cca2b9bcf4ca485afda06e85c5cea"
+  },
+  "source_sha256": "ac6aa840fa809651f198a50a836cbd88180cca2b9bcf4ca485afda06e85c5cea",
+  "upstream": "684e18c927e89615c2d501737e90018f4930d6c5"
+}

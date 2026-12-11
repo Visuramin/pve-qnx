@@ -16,7 +16,8 @@ from portlab.emit import header
 from portlab.verify import verify,display
 from portlab.numeric_trial import evaluate,display_numeric,publish_overlay
 from portlab.dashboard import write_page
-from portlab.qualification import evaluate_qualification, install_qualified, inspect_file, run_qualification
+from portlab.qualification import evaluate_qualification, install_qualified, run_qualification
+from portlab.source_review import inspect_source
 from portlab.fixed_trial import evaluate as evaluate_format, qualify as qualify_format
 
 def review_bundle(record, destination):
@@ -70,14 +71,33 @@ def main():
     run.add_argument("--seed",help="repeat a particular relay input set")
     scan=cmds.add_parser("inspect",help="locate a direct decimal conversion or explain why source needs review")
     scan.add_argument("--input",type=Path,required=True)
+    scan.add_argument("-I", "--include-dir", action="append", default=[], help="include directory used by the build")
+    scan.add_argument("-D", "--define", action="append", default=[], help="build macro, optionally NAME=value")
+    jansson = cmds.add_parser("jansson", help="qualify the pinned Jansson 2.14 CLI on Linux and QNX")
+    source = jansson.add_mutually_exclusive_group(required=True)
+    source.add_argument("--archive", type=Path, help="pinned upstream archive for a fresh target run (Python 3.12+)")
+    source.add_argument("--record", type=Path, help="verify a complete Jansson capture offline")
+    jansson.add_argument("--disk", type=Path, help="existing x86-64 QNX 8 raw image for a fresh run")
+    jansson.add_argument("--out", type=Path, help="new output directory for a fresh run")
     cmds.add_parser("doctor",help="show replay availability and local fresh-run prerequisites")
     a=p.parse_args()
     try:
-        if a.mode=="review":
+        if a.mode=="jansson":
+            from portlab.jansson import print_result, qualify, replay
+            if a.record:
+                if a.out or a.disk:
+                    raise ValueError("Offline Jansson review only needs --record.")
+                decision = replay(a.record)
+                print_result(decision)
+                return 0 if decision["decision"] == "ACCEPT" else 2
+            if not a.disk or not a.out or sys.platform != "linux" or sys.version_info < (3,12):
+                raise ValueError("Fresh Jansson qualification needs Linux, Python 3.12+, --archive, --disk and --out.")
+            qualify(a.archive, a.disk, a.out)
+        elif a.mode=="review":
             review_bundle(a.record, a.out)
         elif a.mode=="inspect":
             if not shutil.which("clang-17"):raise ValueError("Clang 17 is required for source inspection. Use replay to inspect the bundled results.")
-            print(json.dumps(inspect_file(a.input),indent=2))
+            print(json.dumps(inspect_source(a.input, includes=a.include_dir, defines=a.define),indent=2))
         elif a.mode=="doctor":
             print("Offline replay: Python",sys.version.split()[0])
             for name in ("clang-17","qcc","qemu-img","qemu-system-x86_64","qemu-system-aarch64"):

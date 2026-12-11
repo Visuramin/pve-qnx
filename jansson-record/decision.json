@@ -1,0 +1,994 @@
+{
+  "decision": "ACCEPT",
+  "manifest_sha256": "d321477affb069673e96fee26fd2e4a3265b5a7d9c118a0a107750581ec3a4d2",
+  "os": {
+    "linux": {
+      "arms": {
+        "candidate": {
+          "counts": {
+            "buffer_dumpf_equal": 44,
+            "buffer_dumps_equal": 44,
+            "buffer_overflow_rejected": 4,
+            "buffer_stored_equal": 44,
+            "buffer_syntax_rejected": 4,
+            "cli_overflow_rejected": 4,
+            "cli_roundtrip_equal": 44,
+            "cli_syntax_rejected": 4,
+            "file_dumpf_equal": 44,
+            "file_dumps_equal": 44,
+            "file_overflow_rejected": 4,
+            "file_stored_equal": 44,
+            "file_syntax_rejected": 4,
+            "string_dumpf_equal": 44,
+            "string_dumps_equal": 44,
+            "string_overflow_rejected": 4,
+            "string_stored_equal": 44,
+            "string_syntax_rejected": 4
+          },
+          "divergences": []
+        },
+        "native": {
+          "counts": {
+            "buffer_dumpf_equal": 44,
+            "buffer_dumps_equal": 44,
+            "buffer_overflow_rejected": 4,
+            "buffer_stored_equal": 44,
+            "buffer_syntax_rejected": 4,
+            "cli_overflow_rejected": 4,
+            "cli_roundtrip_equal": 44,
+            "cli_syntax_rejected": 4,
+            "file_dumpf_equal": 44,
+            "file_dumps_equal": 44,
+            "file_overflow_rejected": 4,
+            "file_stored_equal": 44,
+            "file_syntax_rejected": 4,
+            "string_dumpf_equal": 44,
+            "string_dumps_equal": 44,
+            "string_overflow_rejected": 4,
+            "string_stored_equal": 44,
+            "string_syntax_rejected": 4
+          },
+          "divergences": []
+        }
+      },
+      "failures": []
+    },
+    "qnx": {
+      "arms": {
+        "candidate": {
+          "counts": {
+            "buffer_dumpf_equal": 44,
+            "buffer_dumps_equal": 44,
+            "buffer_overflow_rejected": 4,
+            "buffer_stored_equal": 44,
+            "buffer_syntax_rejected": 4,
+            "cli_overflow_rejected": 4,
+            "cli_roundtrip_equal": 44,
+            "cli_syntax_rejected": 4,
+            "file_dumpf_equal": 44,
+            "file_dumps_equal": 44,
+            "file_overflow_rejected": 4,
+            "file_stored_equal": 44,
+            "file_syntax_rejected": 4,
+            "string_dumpf_equal": 44,
+            "string_dumps_equal": 44,
+            "string_overflow_rejected": 4,
+            "string_stored_equal": 44,
+            "string_syntax_rejected": 4
+          },
+          "divergences": []
+        },
+        "native": {
+          "counts": {
+            "buffer_dumpf_equal": 26,
+            "buffer_dumpf_unequal": 16,
+            "buffer_dumps_equal": 26,
+            "buffer_dumps_unequal": 16,
+            "buffer_finite_reject": 2,
+            "buffer_overflow_rejected": 4,
+            "buffer_stored_equal": 26,
+            "buffer_stored_unequal": 16,
+            "buffer_syntax_rejected": 4,
+            "cli_finite_reject": 4,
+            "cli_overflow_rejected": 4,
+            "cli_roundtrip_equal": 24,
+            "cli_roundtrip_unequal": 16,
+            "cli_syntax_rejected": 4,
+            "file_dumpf_equal": 24,
+            "file_dumpf_unequal": 16,
+            "file_dumps_equal": 24,
+            "file_dumps_unequal": 16,
+            "file_finite_reject": 4,
+            "file_overflow_rejected": 4,
+            "file_stored_equal": 24,
+            "file_stored_unequal": 16,
+            "file_syntax_rejected": 4,
+            "string_dumpf_equal": 24,
+            "string_dumpf_unequal": 16,
+            "string_dumps_equal": 24,
+            "string_dumps_unequal": 16,
+            "string_finite_reject": 4,
+            "string_overflow_rejected": 4,
+            "string_stored_equal": 24,
+            "string_stored_unequal": 16,
+            "string_syntax_rejected": 4
+          },
+          "divergences": [
+            [
+              0,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              0,
+              "file",
+              "stored"
+            ],
+            [
+              0,
+              "file",
+              "dumps"
+            ],
+            [
+              0,
+              "file",
+              "dumpf"
+            ],
+            [
+              0,
+              "string",
+              "stored"
+            ],
+            [
+              0,
+              "string",
+              "dumps"
+            ],
+            [
+              0,
+              "string",
+              "dumpf"
+            ],
+            [
+              0,
+              "buffer",
+              "stored"
+            ],
+            [
+              0,
+              "buffer",
+              "dumps"
+            ],
+            [
+              0,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              1,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              1,
+              "file",
+              "stored"
+            ],
+            [
+              1,
+              "file",
+              "dumps"
+            ],
+            [
+              1,
+              "file",
+              "dumpf"
+            ],
+            [
+              1,
+              "string",
+              "stored"
+            ],
+            [
+              1,
+              "string",
+              "dumps"
+            ],
+            [
+              1,
+              "string",
+              "dumpf"
+            ],
+            [
+              1,
+              "buffer",
+              "stored"
+            ],
+            [
+              1,
+              "buffer",
+              "dumps"
+            ],
+            [
+              1,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              2,
+              "cli",
+              "finite_rejected"
+            ],
+            [
+              2,
+              "file",
+              "finite_rejected"
+            ],
+            [
+              2,
+              "string",
+              "finite_rejected"
+            ],
+            [
+              3,
+              "cli",
+              "finite_rejected"
+            ],
+            [
+              3,
+              "file",
+              "finite_rejected"
+            ],
+            [
+              3,
+              "string",
+              "finite_rejected"
+            ],
+            [
+              3,
+              "buffer",
+              "finite_rejected"
+            ],
+            [
+              4,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              4,
+              "file",
+              "stored"
+            ],
+            [
+              4,
+              "file",
+              "dumps"
+            ],
+            [
+              4,
+              "file",
+              "dumpf"
+            ],
+            [
+              4,
+              "string",
+              "stored"
+            ],
+            [
+              4,
+              "string",
+              "dumps"
+            ],
+            [
+              4,
+              "string",
+              "dumpf"
+            ],
+            [
+              4,
+              "buffer",
+              "stored"
+            ],
+            [
+              4,
+              "buffer",
+              "dumps"
+            ],
+            [
+              4,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              5,
+              "cli",
+              "finite_rejected"
+            ],
+            [
+              5,
+              "file",
+              "finite_rejected"
+            ],
+            [
+              5,
+              "string",
+              "finite_rejected"
+            ],
+            [
+              6,
+              "cli",
+              "finite_rejected"
+            ],
+            [
+              6,
+              "file",
+              "finite_rejected"
+            ],
+            [
+              6,
+              "string",
+              "finite_rejected"
+            ],
+            [
+              6,
+              "buffer",
+              "finite_rejected"
+            ],
+            [
+              10,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              10,
+              "file",
+              "stored"
+            ],
+            [
+              10,
+              "file",
+              "dumps"
+            ],
+            [
+              10,
+              "file",
+              "dumpf"
+            ],
+            [
+              10,
+              "string",
+              "stored"
+            ],
+            [
+              10,
+              "string",
+              "dumps"
+            ],
+            [
+              10,
+              "string",
+              "dumpf"
+            ],
+            [
+              10,
+              "buffer",
+              "stored"
+            ],
+            [
+              10,
+              "buffer",
+              "dumps"
+            ],
+            [
+              10,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              13,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              13,
+              "file",
+              "stored"
+            ],
+            [
+              13,
+              "file",
+              "dumps"
+            ],
+            [
+              13,
+              "file",
+              "dumpf"
+            ],
+            [
+              13,
+              "string",
+              "stored"
+            ],
+            [
+              13,
+              "string",
+              "dumps"
+            ],
+            [
+              13,
+              "string",
+              "dumpf"
+            ],
+            [
+              13,
+              "buffer",
+              "stored"
+            ],
+            [
+              13,
+              "buffer",
+              "dumps"
+            ],
+            [
+              13,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              15,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              15,
+              "file",
+              "stored"
+            ],
+            [
+              15,
+              "file",
+              "dumps"
+            ],
+            [
+              15,
+              "file",
+              "dumpf"
+            ],
+            [
+              15,
+              "string",
+              "stored"
+            ],
+            [
+              15,
+              "string",
+              "dumps"
+            ],
+            [
+              15,
+              "string",
+              "dumpf"
+            ],
+            [
+              15,
+              "buffer",
+              "stored"
+            ],
+            [
+              15,
+              "buffer",
+              "dumps"
+            ],
+            [
+              15,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              16,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              16,
+              "file",
+              "stored"
+            ],
+            [
+              16,
+              "file",
+              "dumps"
+            ],
+            [
+              16,
+              "file",
+              "dumpf"
+            ],
+            [
+              16,
+              "string",
+              "stored"
+            ],
+            [
+              16,
+              "string",
+              "dumps"
+            ],
+            [
+              16,
+              "string",
+              "dumpf"
+            ],
+            [
+              16,
+              "buffer",
+              "stored"
+            ],
+            [
+              16,
+              "buffer",
+              "dumps"
+            ],
+            [
+              16,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              17,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              17,
+              "file",
+              "stored"
+            ],
+            [
+              17,
+              "file",
+              "dumps"
+            ],
+            [
+              17,
+              "file",
+              "dumpf"
+            ],
+            [
+              17,
+              "string",
+              "stored"
+            ],
+            [
+              17,
+              "string",
+              "dumps"
+            ],
+            [
+              17,
+              "string",
+              "dumpf"
+            ],
+            [
+              17,
+              "buffer",
+              "stored"
+            ],
+            [
+              17,
+              "buffer",
+              "dumps"
+            ],
+            [
+              17,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              29,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              29,
+              "file",
+              "stored"
+            ],
+            [
+              29,
+              "file",
+              "dumps"
+            ],
+            [
+              29,
+              "file",
+              "dumpf"
+            ],
+            [
+              29,
+              "string",
+              "stored"
+            ],
+            [
+              29,
+              "string",
+              "dumps"
+            ],
+            [
+              29,
+              "string",
+              "dumpf"
+            ],
+            [
+              29,
+              "buffer",
+              "stored"
+            ],
+            [
+              29,
+              "buffer",
+              "dumps"
+            ],
+            [
+              29,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              31,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              31,
+              "file",
+              "stored"
+            ],
+            [
+              31,
+              "file",
+              "dumps"
+            ],
+            [
+              31,
+              "file",
+              "dumpf"
+            ],
+            [
+              31,
+              "string",
+              "stored"
+            ],
+            [
+              31,
+              "string",
+              "dumps"
+            ],
+            [
+              31,
+              "string",
+              "dumpf"
+            ],
+            [
+              31,
+              "buffer",
+              "stored"
+            ],
+            [
+              31,
+              "buffer",
+              "dumps"
+            ],
+            [
+              31,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              33,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              33,
+              "file",
+              "stored"
+            ],
+            [
+              33,
+              "file",
+              "dumps"
+            ],
+            [
+              33,
+              "file",
+              "dumpf"
+            ],
+            [
+              33,
+              "string",
+              "stored"
+            ],
+            [
+              33,
+              "string",
+              "dumps"
+            ],
+            [
+              33,
+              "string",
+              "dumpf"
+            ],
+            [
+              33,
+              "buffer",
+              "stored"
+            ],
+            [
+              33,
+              "buffer",
+              "dumps"
+            ],
+            [
+              33,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              36,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              36,
+              "file",
+              "stored"
+            ],
+            [
+              36,
+              "file",
+              "dumps"
+            ],
+            [
+              36,
+              "file",
+              "dumpf"
+            ],
+            [
+              36,
+              "string",
+              "stored"
+            ],
+            [
+              36,
+              "string",
+              "dumps"
+            ],
+            [
+              36,
+              "string",
+              "dumpf"
+            ],
+            [
+              36,
+              "buffer",
+              "stored"
+            ],
+            [
+              36,
+              "buffer",
+              "dumps"
+            ],
+            [
+              36,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              37,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              37,
+              "file",
+              "stored"
+            ],
+            [
+              37,
+              "file",
+              "dumps"
+            ],
+            [
+              37,
+              "file",
+              "dumpf"
+            ],
+            [
+              37,
+              "string",
+              "stored"
+            ],
+            [
+              37,
+              "string",
+              "dumps"
+            ],
+            [
+              37,
+              "string",
+              "dumpf"
+            ],
+            [
+              37,
+              "buffer",
+              "stored"
+            ],
+            [
+              37,
+              "buffer",
+              "dumps"
+            ],
+            [
+              37,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              38,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              38,
+              "file",
+              "stored"
+            ],
+            [
+              38,
+              "file",
+              "dumps"
+            ],
+            [
+              38,
+              "file",
+              "dumpf"
+            ],
+            [
+              38,
+              "string",
+              "stored"
+            ],
+            [
+              38,
+              "string",
+              "dumps"
+            ],
+            [
+              38,
+              "string",
+              "dumpf"
+            ],
+            [
+              38,
+              "buffer",
+              "stored"
+            ],
+            [
+              38,
+              "buffer",
+              "dumps"
+            ],
+            [
+              38,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              40,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              40,
+              "file",
+              "stored"
+            ],
+            [
+              40,
+              "file",
+              "dumps"
+            ],
+            [
+              40,
+              "file",
+              "dumpf"
+            ],
+            [
+              40,
+              "string",
+              "stored"
+            ],
+            [
+              40,
+              "string",
+              "dumps"
+            ],
+            [
+              40,
+              "string",
+              "dumpf"
+            ],
+            [
+              40,
+              "buffer",
+              "stored"
+            ],
+            [
+              40,
+              "buffer",
+              "dumps"
+            ],
+            [
+              40,
+              "buffer",
+              "dumpf"
+            ],
+            [
+              41,
+              "cli",
+              "roundtrip"
+            ],
+            [
+              41,
+              "file",
+              "stored"
+            ],
+            [
+              41,
+              "file",
+              "dumps"
+            ],
+            [
+              41,
+              "file",
+              "dumpf"
+            ],
+            [
+              41,
+              "string",
+              "stored"
+            ],
+            [
+              41,
+              "string",
+              "dumps"
+            ],
+            [
+              41,
+              "string",
+              "dumpf"
+            ],
+            [
+              41,
+              "buffer",
+              "stored"
+            ],
+            [
+              41,
+              "buffer",
+              "dumps"
+            ],
+            [
+              41,
+              "buffer",
+              "dumpf"
+            ]
+          ]
+        }
+      },
+      "failures": []
+    }
+  },
+  "upstream": "684e18c927e89615c2d501737e90018f4930d6c5"
+}

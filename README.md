@@ -18,6 +18,7 @@ Switch between the current and earlier TOML parsers to see the exact input, refe
 | Workload | Observable result |
 |---|---|
 | A historical USGS document in cJSON and Parson | 34 of 128 stored fields differed in each original library, zero in either adapted build |
+| Jansson 2.14 JSON documents | The upstream CLI correctly reproduced 24 of 44 finite documents on QNX. It wrote a different value for 16 and rejected four as overflow. With the qualified conversion it reproduced all 44 and rejected all eight negative controls. |
 | TOML configuration | 69 documents per version, two compiled parsers, upstream programs checked before and after on both systems |
 | Calendar | 11 of 40 native cases differed, zero after adaptation under two errno seeds. Five applications matched 53/53 output lines |
 | Scheduled maintenance workload | 148,800 generated records and 17 boundary cases matched |
@@ -31,3 +32,5 @@ Fresh measurement needs a licensed QNX SDP 8 and raw x86-64 system image on a Li
 [Start the English codelab](CODELAB_EN.md) · [Sources and notices](THIRD_PARTY.md) · [PVE MIT license](LICENSE)
 
 [Unmodified Lua 5.4.8 on QNX](guide/lua/README.md) · [Fresh maintenance comparison](guide/maintenance-impact.md)
+
+Jansson is the fifth qualified library alongside cJSON, Parson, tomlc99 and tomlc17. Two clean builds and runs on QNX OS 8.0.0 in x86-64 QEMU produced identical program hashes and outputs. Replay the Jansson result with `python -B workflow.py jansson --record jansson-record`. The original demo illustrates the earlier catalog, calendar and formatting measurements. [Follow the Jansson lab](guide/jansson/README.md) · [Inspect the per-document decision](jansson-record/decision.json)
