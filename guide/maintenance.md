@@ -82,7 +82,7 @@ char *end = strptime(input, "%Y-%m-%d", &parsed);
 
 The generated source retains native parsing and the validation. Before storing the result, it sums the lengths of completed months, sets the zero-based ordinal and calculates weekday from Saturday, 2000-01-01. It accounts for Gregorian century leap rules. For the reviewed spelling `%F`, it also expands the format. Both input spellings generate the same C bytes.
 
-The change applies to this reviewed parsing function: complete ten-character dates in 2000â€“2399, C locale, fields read only on success. The generator checks the source unit, platform facts and both platforms' normalized probe observations. A changed source contract, target version or behavior profile yields `REVIEW` and no candidate. The generator does not run submitted C code.
+The change applies to this reviewed parsing function: complete ten-character dates in 2000–2399, C locale, fields read only on success. The generator checks the source unit, platform facts and both platforms' normalized probe observations. A changed source contract, target version or behavior profile yields `REVIEW` and no candidate. The generator does not run submitted C code.
 
 ## 5. Run the original, generated and manual implementations
 
@@ -112,7 +112,7 @@ Return the four `*.all` and four `*.edges` files to `$RUN/qnx/`. The filenames s
 bash calendar/lab.sh check "$RUN"
 ```
 
-The verifier walks the same Gregorian cycle independently with Python's `datetime.date`. It checks each full line, including the input, queue, C weekday and zero-based ordinal. The sweep includes 400 years Ã— 12 months Ã— 31 slots = **148,800 rows**, including impossible days. Seventeen additional inputs exercise bounds, malformed dates, trailing characters and leap centuries. Counts describe one finite experiment on one target. The eight regression tests cover measurement validation and refusal behavior.
+The verifier walks the same Gregorian cycle independently with Python's `datetime.date`. It checks each full line, including the input, queue, C weekday and zero-based ordinal. The sweep includes 400 years × 12 months × 31 slots = **148,800 rows**, including impossible days. Seventeen additional inputs exercise bounds, malformed dates, trailing characters and leap centuries. Counts describe one finite experiment on one target. The eight regression tests cover measurement validation and refusal behavior.
 
 Compare your results with [the recorded verification](../measured/checks.txt) and [QNX edge-case outputs](../measured/qnx-after.edges). For an extra check, find `2100-02-29` and explain its rejection. Then find `2024-03-02`: before and after both choose ON_CALL, but only the adapted output agrees with the calendar fields. Correct routing alone can conceal a remaining field error.
 

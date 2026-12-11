@@ -1,6 +1,6 @@
 # Trace a configuration value from text to QNX memory
 
-**Audience** Â· A C developer porting a parser or comparing serialized results. **Time** Â· Allow 10â€“15 minutes for replay. Fresh execution additionally requires a configured Linux/QNX host. **Outcome** Â· Read a binary64 mismatch, reject a failed candidate and produce a source overlay you can inspect.
+**Audience** · A C developer porting a parser or comparing serialized results. **Time** · Allow 10–15 minutes for replay. Fresh execution additionally requires a configured Linux/QNX host. **Outcome** · Read a binary64 mismatch, reject a failed candidate and produce a source overlay you can inspect.
 
 ## 1. Read the same value on two systems
 
@@ -65,11 +65,11 @@ The runner builds for both systems and boots four disposable overlays. It decide
 
 Open **QNX messaging**. Compare median, p95 and p99 round-trip latency with throughput in values per second. Batching 390 values requires 25 exchanges at up to 16 per message. This is 93.6% fewer exchanges. The timing experiment alternates batch order, discards the first pair, validates payloads in another process, and tests an empty-channel timeout. The guest scheduler and host affect the tails.
 
-**Knowledge check** Â· Why can a candidate match the whole catalog and still fail? The catalog does not span the midpoint cases. Why does a successful Clang discovery say TRIAL? Only execution and independent comparisons can admit the resulting source. How would you test safety on a different architecture? Rebuild both variants, run the same target and application controls, then compare the actual records.
+**Knowledge check** · Why can a candidate match the whole catalog and still fail? The catalog does not span the midpoint cases. Why does a successful Clang discovery say TRIAL? Only execution and independent comparisons can admit the resulting source. How would you test safety on a different architecture? Rebuild both variants, run the same target and application controls, then compare the actual records.
 
 ## 7. Return to the original and clean up
 
-If you compiled a separate application with the overlay, select the original upstream source and include paths in its build configuration and rebuild. PVE leaves those originals in the package. Before reclaiming space, keep the run's `record/`, `numeric-record/` and `qualification-record/` together if you want to replay it. The run directory contains generated builds and captures. Once you have checked its path and retained the evidence you need, you can remove that experiment's directory and the offline report you created. The licensed SDK and original QNX disk are separate.
+If you compiled a separate application with the overlay, select the original upstream source and include paths in its build configuration and rebuild. PVE leaves those originals in the package. Before reclaiming space, keep the run's four evidence directories together: `record/`, `numeric-record/`, `qualification-record/` and `format-record/`. To check the saved copy, run `python3 -B workflow.py review --record /path/to/saved/record --out restored-review` from the project root. Open `restored-review/evidence.html` before removing any original captures. The run directory contains generated builds and captures. Once you have checked its path and retained the evidence you need, you can remove that experiment's directory and the offline report you created. The licensed SDK and original QNX disk are separate.
 
 The calendar rollback rule comes from the scheduling caller. A rejected update must retain its previously accepted shift. In that test the expected times are 07:45 and 17:30:00. A different caller can have a different contract. The QNX and Linux observations alone do not establish a C or POSIX standards violation.
 
@@ -93,7 +93,7 @@ The line for `flt4` should contain `49999999999999995805696.000000`. The fourth 
 | Serial boot times out | Check image architecture, startup marker and guest utilities in the calendar lab. Retain the serial log. |
 | No row appears | Clear the text search or differences-only checkbox. Use the fixed USGS document for a deterministic example. |
 
-[JSON and source exercises](guide/json-lab.md) Â· [Calendar exercises and guest prerequisites](guide/calendar-lab.md) Â· [Upstream licenses](THIRD_PARTY.md)
+[JSON and source exercises](guide/json-lab.md) · [Calendar exercises and guest prerequisites](guide/calendar-lab.md) · [Upstream licenses](THIRD_PARTY.md)
 
 
 ## Read a fresh target result and know when to stop

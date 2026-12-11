@@ -68,17 +68,24 @@ def target(disk, payload, log):
                 def execute(command):return serial(d,"cd /data/pve && export LC_ALL=C TZ=UTC0 && "+command)
                 yield execute
             finally:
-                if (d/"console").exists():log.with_suffix(".serial").write_bytes((d/"console").read_bytes())
+                # Stop the guest before copying its final serial output. Archiving can fail.
                 if proc.poll() is None:
                     try:
-                        with socket.socket(socket.AF_UNIX) as m:
-                            m.settimeout(5);m.connect(str(d/"monitor"));m.recv(4096);m.sendall(b"quit\n")
-                            try:
-                                while m.recv(4096):pass
-                            except ConnectionResetError:pass
+                        with socket.socket(socket.AF_UNIX) as monitor:
+                            monitor.settimeout(5)
+                            monitor.connect(str(d / "monitor"))
+                            monitor.sendall(b"quit\n")
                         proc.wait(timeout=8)
-                    except (OSError,subprocess.TimeoutExpired):
-                        proc.terminate();proc.wait(timeout=8)
+                    except (OSError, subprocess.TimeoutExpired):
+                        proc.terminate()
+                        try:
+                            proc.wait(timeout=8)
+                        except subprocess.TimeoutExpired:
+                            proc.kill()
+                            proc.wait()
+                console = d / "console"
+                if console.exists():
+                    log.with_suffix(".serial").write_bytes(console.read_bytes())
 
 def capture(execute,cmd):
     execute(cmd+" > result")
