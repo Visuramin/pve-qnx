@@ -34,7 +34,7 @@ The protocol accepts no arguments or `-m`. Inputs must be reviewed and bounded. 
 
 ## 3. Select without touching the source
 
-Use an activated QNX SDP 8 environment, QEMU tools, your own authorized QNX OS 8 x86-64 raw disk and the same exclusive guest lock as other local PVE runs. Check the guest utilities in [step 2 of the calendar lab](../calendar-lab.md). In the same Bash session, enter absolute paths for the disk and lock file. Use an existing parent directory for the lock outside the project tree. Review all source files and both case contracts before granting execution. Keep the outputs on a native Linux filesystem. Each guest uses a temporary overlay and no network interface.
+Use an activated QNX SDP 8 environment, QEMU tools, your own authorized QNX OS 8 x86-64 raw disk and the same exclusive guest lock as other local PVE runs. Check the [guest identity, transfer device and working directories](../calendar-lab.md#guest-compatibility) before starting QEMU. In the same Bash session, enter absolute paths for the disk and lock file. Use an existing parent directory for the lock outside the project tree. Review all source files and both case contracts before granting execution. Keep the outputs on a native Linux filesystem. Each guest uses a temporary overlay and no network interface.
 
 ~~~sh
 read -r -p "QNX raw disk path: " DISK

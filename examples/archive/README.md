@@ -4,16 +4,16 @@ The program reads two JSON numbers and one serial reading, then compares all thr
 
 ## Check the decision offline
 
-Start beside `workflow.py` with Python 3.11+. Each destination must be new. Run each line separately, especially the deliberate rejection.
+Start beside `workflow.py` with Python 3.11 or newer. On Windows, use `py -3` in place of `python3` for the offline steps. Each destination must be new. Run each line separately, especially the deliberate rejection.
 
 ```sh
-python -B workflow.py project replay --record examples/archive/record --out project-review
-python -B examples/archive/restore.py variants
-python -B workflow.py project replay --record variants/partial --out two-readers
-python -B workflow.py project replay --record variants/controls --out controls-only
+python3 -B workflow.py project replay --record examples/archive/record --out project-review
+python3 -B examples/archive/restore.py variants
+python3 -B workflow.py project replay --record variants/partial --out two-readers
+python3 -B workflow.py project replay --record variants/controls --out controls-only
 ```
 
-Open `project-review/evidence.html` locally. Search for `481.38859531109` and inspect case 82. The three words each moved by one representable step. Compare the last digits, the label and the expected line. In **Source & diff**, find the calls in [the combined patch](record/project.patch). In **Receipt**, compare the executable identities with [the build record](record/build.json). Restore reconstructs two captures using shared bytes and verifies their hashes. No program runs during replay.
+Open `project-review/evidence.html` locally or [view the recorded comparison for case 82](../../guide/archive-comparison.png). Search for `481.38859531109` and inspect case 82. The three words each moved by one representable step. Compare the last digits, the label and the expected line. In **Source & diff**, find the calls in [the combined patch](record/project.patch). In **Receipt**, compare the executable identities with [the build record](record/build.json). Restore reconstructs two captures using shared bytes and verifies their hashes. Replay checks the recordings without running the C programs.
 
 | Report | Original → trial on QNX | What to do |
 |---|---|---|
@@ -66,7 +66,7 @@ A successful repair writes `archive-measured/approved`, `archive-measured/record
 An offline replay exports nothing by default. If you independently trust this release and its recorded manifest digest, try the pinned export below. For your own measurements, store the trusted digest separately at capture time. Recomputing a digest from untrusted files cannot establish provenance.
 
 ```sh
-python -B workflow.py project replay --record examples/archive/record --expect-sha256 3416f6a884621a46d04e47d7b2e2a7ab1e639ac2e461bbd94cd4057df884a7e8 --out verified-project
+python3 -B workflow.py project replay --record examples/archive/record --expect-sha256 3416f6a884621a46d04e47d7b2e2a7ab1e639ac2e461bbd94cd4057df884a7e8 --out verified-project
 ```
 
 **Self-check** · Which file was untouched? `src/archive.c`. Would changing the two vendor files suffice? See the remaining twenty failures in the partial report. Can you approve a changed configuration from the old record? Capture it again.

@@ -22,7 +22,7 @@ In **Results**, select **QNX original differs**. Search for `8106275` and choose
 | QNX with site 1 only | DOWN | `415eec48eee3fc29` | `411fe7f5838a4f79` |
 | QNX with sites 1 and 2 | DOWN | `415eec48eee3fc29` | `411fe7f5838a4f7a` |
 
-Each original number is one representable step from its reference. Editing only the first call leaves the second error intact. The first-site-only result comes from the separate `partial` capture below.
+[View row 13 in the recorded report](../../guide/paired-readings.png). Each original number is one representable step from its reference. Editing only the first call leaves the second error intact. The first-site-only result comes from the separate `partial` capture below.
 
 Open **Source changes** to locate both replacements in [pairs.c](pairs.c). In **Receipt**, compare the source hash and selected IDs with [sites.json](record/sites.json). The report is self-contained. Store sensitive inputs, source and reports privately.
 

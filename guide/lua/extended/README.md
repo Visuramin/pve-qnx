@@ -7,7 +7,7 @@ The [first fixed-output change](../fixed/README.md) covered plain `%f` and canon
 Run from the PVE root with Python 3.11+.
 
 ```sh
-python -B guide/lua/extended/qualify.py --record guide/lua/extended/record
+python3 -B guide/lua/extended/qualify.py --record guide/lua/extended/record
 ```
 
 Look for `ACCEPT_RESTRICTED_LUA_DECIMAL_FORMATS`. Open lines 180 and 181 in the [QNX reference](record/qnx-fixed.txt) and the [QNX trial](record/qnx-extended.txt). These lines use `tonumber` on the original input strings. They show the row number, captured word, format, operand evaluations, byte count and output in brackets. The brackets are delimiters. Lua returns a string. Its byte count is measured with `#text`.

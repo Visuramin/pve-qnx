@@ -1,6 +1,6 @@
 # Application support and evidence
 
-All target results here are QNX OS 8.0.0 x86pc on a local x86-64 QEMU guest. No physical-device, real-time latency, customer or human usability result is implied. Run commands from the extracted root. The source distribution is offline first.
+All target results here are QNX OS 8.0.0 x86pc on a local x86-64 QEMU guest. No physical-device, real-time latency, customer or human usability result is implied. Run commands from the extracted root. You can start offline. [See how PVE checks a source edit](qualification-path.png) before trying the exercises below.
 
 | Route | What is measured | Scope and files |
 |---|---|---|

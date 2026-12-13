@@ -14,7 +14,7 @@ The second input is halfway between two representable numbers. Nearest-even roun
 From the PVE root with Python 3.11 or newer, run
 
 ```sh
-python -B guide/lua/fixed/qualify.py --record guide/lua/fixed/record
+python3 -B guide/lua/fixed/qualify.py --record guide/lua/fixed/record
 ```
 
 Expect `ACCEPT_LUA_RESTRICTED_FIXED`. Compare lines 2 and 7 in [the baseline](record/qnx-decimal.txt) and [the candidate](record/qnx-fixed.txt). The first 50 lines replay the earlier decimal workload. The next 129 lines restart numbering at 1. Each records a binary64 word read back from Lua, a format and a result enclosed in brackets, or an error.

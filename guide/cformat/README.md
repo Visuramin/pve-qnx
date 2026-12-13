@@ -3,7 +3,7 @@
 Run the focused checks from the source root with Python 3.11 or newer.
 
 ```sh
-python -B -m unittest discover -s tests -p test_cformat12.py -v
+python3 -B -m unittest discover -s tests -p test_cformat12.py -v
 ```
 
 The tests compare an integer-ratio oracle with Python formatting on 804 decimal requests. A Linux test needs Clang 17 and reports a skip elsewhere. No target runs in this step.

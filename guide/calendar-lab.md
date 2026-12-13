@@ -30,7 +30,7 @@ The first command reads the original 40 cases. The second verifies the supplied 
 
 ## 2 · Prepare a host for fresh measurements
 
-The tested configuration was Ubuntu 24.04 under WSL2, Clang 17.0.6 with the libc development headers, QEMU 8.2.2, QNX SDP 8 with qcc/GCC 12.2, and a QNX OS 8.0.0 x86-64 guest. Use QNX Software Center under your own license to install the SDK and its x86-64 toolchain. The AArch64 toolchain adds optional cross-link checks. Obtain or build your own raw x86 QEMU disk. The automatic runner expects the QNX image to reach an interactive serial shell after `Startup complete`, a writable `/data`, the DOS filesystem driver and the guest utilities `mount`, `cp`, `chmod`, `base64`, `wc` and `openssl`. This lab was validated with an already installed SDK and image. [QNX host installation](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) · [QNX porting guide](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/about.html)
+The tested configuration was Ubuntu 24.04 under WSL2, Clang 17.0.6 with the libc development headers, QEMU 8.2.2, QNX SDP 8 with qcc/GCC 12.2, and a QNX OS 8.0.0 x86-64 guest. Use QNX Software Center under your own license to install the SDK and its x86-64 toolchain. The AArch64 toolchain adds optional cross-link checks. Supply your own raw x86-64 QEMU disk. The source package includes neither the SDK nor the guest image. [QNX host installation](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) · [QNX porting guide](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/about.html)
 
 On a new Ubuntu host, obtain `python3`, `clang-17`, `libc6-dev`, `qemu-system-x86` and `qemu-utils` from your distribution. Start a Bash shell and use the SDK location from your installation. Set the two paths for your machine:
 
@@ -44,6 +44,20 @@ RUN="$(mktemp -d)/run"
 ```
 
 The disk path above is an example. The guest boots from a temporary overlay, receives binaries on a read-only transfer drive and has no network adapter. KVM was tested. QEMU can select software emulation if KVM is unavailable. That path may take longer.
+
+### Guest compatibility
+
+Before a live run, compare your image with the [target runner](../portlab/target.py). These requirements apply to the runner used in this project. You can skip them for offline replay.
+
+| Check | What the runner expects |
+|---|---|
+| Startup | The serial console prints `Startup complete` and provides an interactive shell. |
+| Identity | `uname -srm` prints exactly `QNX 8.0.0 x86pc`. A different identity stops the run before transfer. |
+| Transfer | QEMU attaches a second IDE drive. The guest needs a DOS filesystem driver and permission to mount `/dev/hd1t6` read-only at `/tmp/pve-in`. |
+| Workspace | The runner creates `/tmp/pve-in` and `/data/pve`. Both must be new. Their parent directories must be writable. Programs run from `/data/pve`. |
+| Utilities | Provide `uname`, `mkdir`, `mount`, `cp`, `chmod`, `base64`, `wc` and `openssl` with SHA-256 support. |
+
+If either directory already exists, preserve its contents and use a clean compatible guest image. The runner creates the directories and mounts the drive itself.
 
 ## 3 · Ask for a source candidate
 

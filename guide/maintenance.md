@@ -11,7 +11,7 @@ In this lab you will capture the fields returned by the target C library, genera
 From the root of this source checkout, with Python 3.11 or later:
 
 ```sh
-python -B pve.py
+python3 -B pve.py
 ```
 
 Look for `REVIEW | 11/40 cases differ (80 target rows)`. Query 1 uses `%Y-%m-%d`. Both systems consume ten characters. Linux returns `tm_wday=4` and `tm_yday=59`; QNX returns zero for both. In C, Sunday is 0 and January 1 is day 0. Read the weekend branch in `calendar/dispatch.c` and predict which queue it will select.

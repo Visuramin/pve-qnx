@@ -192,7 +192,7 @@ This path starts from the original diagnostic program. The tool compares source 
 
 Use a native Linux working directory. The host exercises were checked with Ubuntu 24.04, Python 3.12.3, Clang 17.0.6 and C development headers. Use Python 3.11+ with the `tarfile` data filter available. Supply your own [YAJL 2.1.0 tag tarball](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and retain the [ISC notice](guide/console/YAJL-COPYING.txt). The lab links the upstream diagnostic and library C files directly with C11, `-O2` and libm.
 
-In the same Bash shell, enter the absolute archive path when prompted. After `sha256sum`, pause and compare the digest with the [pinned archive identity](THIRD_PARTY.md). Stop if it differs. The preparation tool refuses a different archive.
+Keep this Bash shell open. Run each `read` line separately and answer its prompt before pasting the next command. Start with the absolute path to the archive. After `sha256sum`, pause and compare the digest with the [pinned archive identity](THIRD_PARTY.md). Stop if it differs. The preparation tool refuses a different archive.
 
 ~~~sh
 read -r -p "YAJL 2.1.0 archive path: " YAJL_ARCHIVE
@@ -229,7 +229,7 @@ This profile recognizes direct standard `strtod` calls and standalone literal `%
 
 ### Select on 24 arrays
 
-Activate your licensed QNX SDP 8 environment with `qcc`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Check the [guest prerequisites](guide/calendar-lab.md) including serial shell, FAT transfer and guest utilities. Use a single agreed lock path for all runs sharing the guest. Keep the lock outside the project. Each guest uses a temporary disk overlay with networking disabled.
+Activate your licensed QNX SDP 8 environment with `qcc`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Check [guest compatibility](guide/calendar-lab.md#guest-compatibility) first. The runner expects `uname -srm` to print `QNX 8.0.0 x86pc` and the transfer partition to appear as `/dev/hd1t6`. Use a single agreed lock path for all runs sharing the guest. Keep the lock outside the project. Each guest uses a temporary disk overlay with networking disabled.
 
 **Stop and inspect the sources, build and both case files.** Only use `--execute-reviewed` after review. Keep the same shell for the remaining steps.
 
@@ -299,7 +299,8 @@ Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that 
 
 - [JSON conversions](guide/json-lab.md) · See why a wider intermediate can still round twice. [Jansson document checks](guide/jansson/README.md) distinguish a wrong value from a rejected document.
 - [Calendar](guide/calendar-lab.md) · See how a date can parse successfully and route a request to the wrong queue.
-- [Paired readings](examples/telemetry/README.md) · Trace more than one conversion in an application.
+- [Paired readings](examples/telemetry/README.md) · Trace two conversions that preserve the same trend label while changing the stored values.
+- [Archive checker](examples/archive/README.md) · Find the third conversion behind 20 false alarms that remain after two JSON readers are fixed.
 - [Discovery](guide/discovery.md) · Explore measured subsets and a separate confirmation. The [mixed-document exercise](guide/mixed/README.md) checks Jansson successes and refusals together.
 - [Shared sources](guide/linked-build.md) · Build two programs with Make or CMake and preserve the neighboring target.
 - [Support matrix](guide/support.md) · Check which examples share inputs, where the limits lie and which tests apply to your project.

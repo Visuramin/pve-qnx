@@ -4,7 +4,7 @@ Suppose a parser port compiles and returns the expected date. Can the caller als
 
 ## Read a measured result
 
-From the repository root, run `python -B pve.py`. Find the two lines for query 1, input `2024-02-29`, format `%Y-%m-%d`. Each line represents one initial value of `errno`. The consumed offset agrees. The returned `tm_wday` and `tm_yday` differ on both seeds. Query 26 shows another failure mode. For `09:x` and `%R`, both parsers reject the input, but only the QNX measurement leaves 9 in `tm_hour`.
+From the repository root, run `python3 -B pve.py`. Find the two lines for query 1, input `2024-02-29`, format `%Y-%m-%d`. Each line represents one initial value of `errno`. The consumed offset agrees. The returned `tm_wday` and `tm_yday` differ on both seeds. Query 26 shows another failure mode. For `09:x` and `%R`, both parsers reject the input, but only the QNX measurement leaves 9 in `tm_hour`.
 
 ## Build a fresh Linux reference
 

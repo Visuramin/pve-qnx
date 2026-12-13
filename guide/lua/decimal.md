@@ -9,7 +9,7 @@ The [unchanged interpreter exercise](README.md) found three discrepancies in eig
 From the PVE source root, use Python 3.11 or newer.
 
 ```sh
-python -B guide/lua/qualify_decimal.py --record guide/lua/decimal-record
+python3 -B guide/lua/qualify_decimal.py --record guide/lua/decimal-record
 ```
 
 The command verifies file hashes and rechecks 50 rows per interpreter against the [registered plan](decimal-plan.json). Each row contains an input index, a big-endian binary64 word or `nil`, and a six-place output for the first eight cases. The [Lua probe](decimal-record/inputs) calls `tonumber`, packs the result and prints the bytes. The host computes decimal expectations with integer ratios and nearest-even rounding, then cross-checks with Python's binary64 conversion.
