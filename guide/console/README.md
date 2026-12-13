@@ -6,7 +6,14 @@ Use a reviewed C11 source project, not an arbitrary build script. The terminal t
 
 ## 1. Prepare a real parser
 
-Use Python 3.11+ with the tarfile data filter, Linux, Clang 17 and writable Linux storage. Work from the source root. Bring the [YAJL 2.1.0 source archive](https://github.com/lloyd/yajl/tree/2.1.0) at the exact digest in [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
+Use Python 3.11+ with the tarfile data filter, Linux, Clang 17 and writable Linux storage. Work from the source root. Bring the [YAJL 2.1.0 tag tarball](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) at the exact digest in [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
+
+In Bash, set the archive path and compare its digest with the [pinned value](../../THIRD_PARTY.md). Continue only if they match.
+
+~~~sh
+read -r -p "YAJL 2.1.0 archive path: " YAJL_ARCHIVE
+sha256sum "$YAJL_ARCHIVE"
+~~~
 
 ~~~sh
 T=$(mktemp -d)

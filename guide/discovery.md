@@ -27,7 +27,16 @@ Use distinct printable ASCII lines of 1–2,048 characters, up to 4,096 rows in 
 
 The default is stdin to stdout with no arguments. For `--input file` read `sample`. For `--output file` write `answer`. Supply one literal `--arg` per argument, for example `--arg=--env`. Set `exit` and `stderr` for expected errors. Defaults are 0 and empty. File output can also specify exact `stdout`. The program must produce the configured output channel. Reserved frame delimiters and NUL are excluded.
 
-For nested round trips, [prepare a JSON Lines draft](../portlab/roundtrip.py) using the [README example](../README.md). A draft assumes the output must preserve typed input. Validate this assumption before use. `--generate` varies real fields while retaining document shape. Inspect ranges, stored random seed and every batch. `--compare-to` checks a previous draft for overlap. `--check` validates the ordered cases and their field manifests. A passing batch covers only its own cases.
+For nested round trips, [prepare a JSON Lines draft](../portlab/roundtrip.py). Try one document from the repository root in Bash.
+
+~~~sh
+D=$(mktemp -d)
+printf '%s\n' '{"reading":384.941}' > "$D/input.jsonl"
+python3 -B -m portlab.roundtrip "$D/input.jsonl" --out "$D/draft"
+python3 -B -m portlab.roundtrip "$D/draft" --check
+~~~
+
+Expect `DRAFT verified`. No application runs in this exercise. A draft assumes the output must preserve typed input. Validate this assumption before use. `--generate` varies real fields while retaining document shape. Inspect ranges, stored random seed and every batch. `--compare-to` checks a previous draft for overlap. `--check` validates the ordered cases and their field manifests. A passing batch covers only its own cases.
 
 No tolerance is inferred. A Linux match alone cannot establish the expected result. Review reference calculations and keep a new independent set outside search. The confirmation check rejects common input strings, real spellings, exact rational values and binary64 words across sets. JSON integers count as structural metadata. The numeric check recognizes valid JSON real fields, bare decimal text and decimal fields followed by a pipe-separated hexadecimal snapshot. Other inputs can yield partial coverage, which blocks approval. Inputs that overflow the finite binary64 domain require a different contract.
 

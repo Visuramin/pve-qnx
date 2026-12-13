@@ -58,7 +58,7 @@ For an interactive view, choose an unused file name, run the optional command be
 python3 -B replay/view.py --out walkthrough.html
 ~~~
 
-Choose **Original**, select **1** and **Second value**, then choose **Show bits**. Switch between **Reader only**, **Display only** and **Both edits**. Keep the selected array fixed while you watch the two checks change.
+Choose **Original**, select **1** and **Second value**, then choose **Show bits**. Switch between **Reader only**, **Display only** and **Both edits**. Keep the selected array fixed while you watch the two checks change. The grid scores both numbers together. The message below the table describes just the selected number. In **Original**, choose array **11** and **Second value**. The message reports a correct value with different text. The cell shows **×** because the first number also has a word error.
 
 ## 2. Decide which edits matter
 
@@ -137,7 +137,7 @@ Expect `PLAN`. Locate this proposed change.
 +    double value = pve_exact(line, &end);
 ~~~
 
-The second argument still points to `end`. The program needs it to distinguish the unit suffix from the number. The final command checks that the original and snapshot still match their saved digests. This exercise measures no target behavior.
+The second argument still points to `end`. The program needs it to distinguish the unit suffix from the number. The final command checks that the original and snapshot still match their saved digests. This exercise measures no target behavior. Expect `Partial numeric coverage` in the preview. The ` mm` suffix makes this input useful for inspecting `end`, but the approval check cannot establish numeric separation for that input form. Stop here for this example. Step 4 uses a different project and data.
 
 **Try your own file.** Start with a reviewed, standalone C11 program that takes one line from standard input. Use a fresh `WORK` directory. Replace both occurrences of the file name and supply one input and its exact expected output without the final newline. Read `$WORK/profile/CONTRACT.md` and inspect `$WORK/plan/plan.json` before any execution. For multiple translation units, start with the [project importer](guide/import-project.md).
 
@@ -155,13 +155,18 @@ This path starts from the original diagnostic program. The tool compares source 
 
 ### Prepare and preview
 
-Use a native Linux working directory. The host exercises were checked with Ubuntu 24.04, Python 3.12.3, Clang 17.0.6 and C development headers. Use Python 3.11+ with the `tarfile` data filter available. Supply your own [YAJL 2.1.0 source archive](https://github.com/lloyd/yajl/tree/2.1.0) and retain the [ISC notice](guide/console/YAJL-COPYING.txt). The lab links the upstream diagnostic and library C files directly with C11, `-O2` and libm.
+Use a native Linux working directory. The host exercises were checked with Ubuntu 24.04, Python 3.12.3, Clang 17.0.6 and C development headers. Use Python 3.11+ with the `tarfile` data filter available. Supply your own [YAJL 2.1.0 tag tarball](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and retain the [ISC notice](guide/console/YAJL-COPYING.txt). The lab links the upstream diagnostic and library C files directly with C11, `-O2` and libm.
 
-In the same Bash shell, enter the absolute archive path when prompted. Compare the digest with the [pinned archive identity](THIRD_PARTY.md). The preparation tool refuses a different archive.
+In the same Bash shell, enter the absolute archive path when prompted. After `sha256sum`, pause and compare the digest with the [pinned archive identity](THIRD_PARTY.md). Stop if it differs. The preparation tool refuses a different archive.
 
 ~~~sh
 read -r -p "YAJL 2.1.0 archive path: " YAJL_ARCHIVE
 sha256sum "$YAJL_ARCHIVE"
+~~~
+
+Continue only if the digest is `3fb73364a5a30efe615046d07e6db9d09fd2b41c763c5f7d3bfb121cd5c5ac5a`.
+
+~~~sh
 T=$(mktemp -d)
 python3 -B guide/console/projects.py yajl "$YAJL_ARCHIVE" "$T/app"
 python3 -B guide/console/cases.py yajl "$T/cases" --seed 2150301

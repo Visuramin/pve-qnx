@@ -1,6 +1,6 @@
 # PVE · Verify what a C program reads and prints on QNX 8
 
-**Would you ship a port if the output test passed?** On 34 of 48 challenging JSON arrays, the original program printed both expected numbers on QNX. Only **9** of those arrays also had both expected values at the display call. Comparing the output alone missed **25** arrays.
+**Would you ship a port if the output test passed?** On QNX, the original YAJL diagnostic tool printed both expected numbers for **34 of 48** challenging JSON arrays. Only **9** of those arrays also had both expected values at the display call. Comparing output alone missed **25** arrays. After two call changes, **48 of 48** passed both checks.
 
 PVE is a host tool for C developers. It finds supported calls in a reviewed build, tests alternative source edits on Linux and QNX, and shows which edits matter. Inspect the patch and the measurements before adopting a separate source copy.
 
@@ -15,9 +15,17 @@ python3 -B replay/check.py --source
 python3 -B replay/view.py --out walkthrough.html
 ```
 
-Open `walkthrough.html` and click **Show bits**. For the second number in array 1, both rows say `-263466`. Compare the binary64 words. Switch to **Reader only**, then **Both edits**. The report needs a new output filename each time.
+A successful check ends with `Offline check passed  |  a9  |  No guest started`. Open the generated `walkthrough.html` in a browser with JavaScript enabled and click **Show bits**. For the second number in array 1, both rows say `-263466`. Compare the binary64 words. Switch to **Reader only**, then **Both edits**. To generate a second report, choose an unused filename such as `walkthrough-2.html`. If you see `Replay stopped`, restore a complete checkout of the same revision and rerun the first command. Without a browser, use `python3 -B replay/check.py --row 1`.
 
-![PVE offline report on array 1. The same printed digits conceal different binary64 words.](replay/array-one.png)
+**Array 1 · Second value** — The two binary64 words differ by one step.
+
+~~~text
+Source     Printed  Binary64 word
+QNX        -263466  c11014a9ffffffff
+Reference  -263466  c11014aa00000000
+~~~
+
+![Recorded report for array 1, second value. QNX and the reference show -263466 with different binary64 words. The original passes both checks on 9 of 48 arrays.](replay/array-one.png)
 
 ## Why two checks?
 
