@@ -6,11 +6,11 @@ You are moving a maintenance dispatcher from Linux to QNX. A request for 29 Febr
 
 ## 1 · See the original observation
 
-Extract the source package or clone the repository. Open a terminal in the directory containing `workflow.py`. On Windows or Linux with Python 3.11+, run:
+Extract the source package or clone the repository. Open a terminal in the directory containing `workflow.py`. Use Python 3.11 or later for the offline steps. On Windows, use `py -3` or `python` in place of `python3` if it selects a compatible interpreter.
 
 ```sh
-python -B pve.py
-python -B workflow.py replay
+python3 -B pve.py
+python3 -B workflow.py replay
 ```
 
 Find query 1. Both libraries consumed ten bytes. Linux reports Thursday (4) and a zero-based ordinal of 59. On the measured QNX guest both fields are zero. Open `calendar/dispatch.c` and predict which branch this takes before reading the console below. Then inspect query 26. Both libraries reject `09:x`, but one changes the hour before returning. Saving the return pointer alone would miss this difference.
@@ -22,7 +22,11 @@ qnx$ ./civil 2024-02-29
 2024-02-29 DESK 4 59
 ```
 
-The first command reads the original 40 cases. The second verifies the supplied record and recomputes the application expectations. Use `workflow.py replay --json` for machine-readable results.
+The first command reads the original 40 cases. The second verifies the supplied record and recomputes the application expectations. Use `python3 -B workflow.py replay --json` for machine-readable results.
+
+**What if we only expand the date alias?** Look at `alias-only` in the replay. The count rises from 11 to 13 before the complete repair brings it to zero. A case counts once even though the lab runs it with two initial error states.
+
+![QNX date parsing differences against Linux across 40 cases. Native 11, alias expansion alone 13, all selected repairs 0.](results.png)
 
 ## 2 · Prepare a host for fresh measurements
 
@@ -62,7 +66,7 @@ python3 -B workflow.py replay --record "$RUN/record"
 python3 -B -m unittest discover -s tests -v
 ```
 
-The first guest measures the native C libraries. The host selects the smallest recipe that explains all observed fields under both error seeds for each literal format. Clang locates calls in the declared functions. qcc builds the original, generated and conventional alternatives. The second guest executes them. The host compares complete lines with the declared application outputs and Python's calendar calculations. The runner checks each transfer by SHA-256. The test suite includes changed evidence, indirect or undeclared calls and refusal conditions.
+The first guest measures the native C libraries. The host selects the smallest recipe that explains all observed fields under both error seeds for each literal format. Clang locates calls in the declared functions. qcc builds the original, generated and conventional alternatives. The second guest executes them. The integrated run also uses two more temporary guests for the TOML and fixed-decimal exercises. The excerpt below covers the calendar checks. The host compares complete lines with the declared application outputs and Python's calendar calculations. The runner checks each transfer by SHA-256. The test suite includes changed evidence, indirect or undeclared calls and refusal conditions.
 
 ```text
 Different strptime cases / 40: native=11  alias-only=13  full=0
@@ -83,9 +87,9 @@ sed 's/strptime(entry,"%D"/strptime(entry,entry/' apps/service_log.c > "$LAB/com
 python3 -B workflow.py plan --input "$LAB/computed.c" --key service_log --out "$LAB/unknown"
 ```
 
-Expect exit status 2 and `REVIEW: a single direct format literal is required`. The review directory is created only after a supported plan. The runtime fallback for a noncanonical input is independently exercised in `record/guard.txt`.
+Expect exit status 2 and `REVIEW | REVIEW: a single direct format literal is required`. The review directory is created only after a supported plan. The runtime fallback for a noncanonical input is independently exercised in `record/guard.txt`.
 
-Each fresh run freezes hashes of the recipe and source-analysis implementation, chooses a seed, then generates a relay function with new identifiers and 32 date/time messages. Open `$RUN/generated/relay.c`, its candidate and `$RUN/record/fixture.json`. The independent expected values use Python's date arithmetic. Choose a new run directory and pass `--seed tutorial-repeat` to repeat a particular input set. The fixture generator is available to the authors. This is a controlled holdout.
+Each fresh run sets a seed before the first probe, records hashes of the recipe and source-analysis implementation and generates a relay function with new identifiers and 32 date/time messages. Open `$RUN/generated/relay.c`, its candidate and `$RUN/record/fixture.json`. The independent expected values use Python's date arithmetic. To repeat the same input set across two runs, pass `--seed tutorial-repeat` to both and use a new directory each time. The fixture generator is available to the authors. This is a controlled holdout.
 
 ## 6 · Interpret an engineering comparison
 
@@ -93,7 +97,7 @@ Each fresh run freezes hashes of the recipe and source-analysis implementation, 
 |---|---|
 | Does a shorter format substitution solve the issue? | It increases differing cases from 11 to 13. Removing only calendar repair leaves eight, removing only failure rollback leaves five. The effects overlap. |
 | Would a conventional implementation work? | Yes. The UTC/mktime comparison and PVE both produce 53/53 expected application rows and 148,800/148,800 exact maintenance rows. |
-| What did automation remove? | Once the image and toolchain are ready, one command handles both builds, both boots, binary transfers, capture collection and checks. The earlier hands-on workflow had four operator transfer batches. |
+| What did automation remove? | Once the image and toolchain are ready, one command handles compilation, all four guest boots, binary transfers, capture collection and checks. The earlier hands-on workflow had four operator transfer batches. |
 | What does the timing measure? | Nine alternating batches of 20,000 date parses per implementation after warm-up. QNX ClockCycles and the system-page frequency convert guest counter deltas to nanoseconds per call. Use the median and range. VM scheduling, workload and the chosen manual algorithm influence the result. |
 | Which domains did we exercise? | Eight literal input-date/time formats, four output-time formats and two bounded text formats in the C locale. Only the parsing family received repairs. The strict 400-year validation belongs to the separate maintenance caller. |
 

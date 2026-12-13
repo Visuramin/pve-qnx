@@ -12,6 +12,8 @@ By the end of this lab you will be able to tell a conversion error from a displa
 | 3 · Inspect | Linux x86-64, Clang 17 and C development headers | Preview a source change without running the application. |
 | 4 · Measure | The reviewed YAJL sources, Linux tools and your own licensed QNX environment | Build and run both platforms. Only a successful confirmation delivers a separate source tree. |
 
+[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. Keep this guide open if you use that ZIP. The code and records are the same in both editions of the lab. [Watch the demonstration](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s) to see the offline controls.
+
 Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. The recordings come from the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`), running on Linux and QNX OS 8.0.0 in an x86-64 QEMU guest.
 
 ## 1. Compare the digits
@@ -60,6 +62,37 @@ python3 -B replay/view.py --out walkthrough.html
 
 Choose **Original**, select **1** and **Second value**, then choose **Show bits**. Switch between **Reader only**, **Display only** and **Both edits**. Keep the selected array fixed while you watch the two checks change. The grid scores both numbers together. The message below the table describes just the selected number. In **Original**, choose array **11** and **Second value**. The message reports a correct value with different text. The cell shows **×** because the first number also has a word error.
 
+### Try a threshold
+
+Would an application take the same branch for both values? Start `python3` (Windows users can run `py -3`) in the same directory and paste the block below into the Python prompt. Press Enter on a blank line to finish the loop. This exercise reads the saved QNX data directly, without importing PVE. The comparison is an example you can run locally.
+
+~~~python
+import json
+import struct
+from pathlib import Path
+
+record = json.loads(Path("replay/confirm.json").read_text(encoding="utf-8"))
+for build in ("a0", "a9"):
+    sample = record["streams"]["qnx"][build]["sample"]
+    row = record["measurements"][sample][0]
+    value = struct.unpack(">d", bytes.fromhex(row[3]))[0]
+    print(build, row[1], repr(value), value <= -263466.5)
+~~~
+
+<details>
+<summary>Compare your result</summary>
+
+~~~text
+a0 -263466 -263466.49999999994 False
+a9 -263466 -263466.5 True
+~~~
+
+Each row stores two printed strings followed by two hexadecimal words. Index `1` selects the second string, and index `3` selects its word. Decoding the word as a big-endian double exposes the difference. The printed strings match, yet the comparison flips at this threshold. The original program did not execute that branch.
+
+</details>
+
+Type `exit()` to return to the shell.
+
 ## 2. Decide which edits matter
 
 Check all 12 combinations and the 17 source and license files bound to the recorded controller.
@@ -106,7 +139,7 @@ Array 3 has a different cause. The original word is `411d4eddffffffff` and the e
 
 </details>
 
-**Check a refusal.** Predict the exit code for malformed input `[20,}`.
+**Check error handling.** Predict the exit code for malformed input `[20,}`.
 
 ~~~sh
 python3 -B replay/check.py --negative 1
@@ -115,6 +148,8 @@ python3 -B replay/check.py --negative 1
 The program exits with **0** and writes a parse error to standard error. A test that checked only the exit code would lose that distinction. The replay checks standard output, standard error and status for eight separate malformed inputs. The valid arrays run together in one process.
 
 **Where does the reference come from?** The [offline checker](replay/check.py) uses rational arithmetic to reconstruct the nearest binary64 word, then decimal arithmetic to round the stored value for display. Linux is a second measured platform. The checker reconstructs and compares the digests of the recorded streams and verifies the decision. See the [record format and limits](replay/README.md), [selection](replay/select.json), [confirmation](replay/confirm.json) and [build records](replay/runs.json). A successful replay ends with `Offline check passed  |  a9  |  No guest started`. It cannot issue a new approval.
+
+**If replay stops**, run `python3 --version` and confirm that the current directory contains `replay/confirm.json`. For a source digest mismatch, retry from a fresh extraction of the same commit. Keep local edits separate. If only the HTML export fails because the file already exists, use `--out walkthrough-2.html` with a fresh name.
 
 ## 3. Inspect a C file
 
@@ -243,9 +278,26 @@ Open `$T/check/a9.diff` if your winner was a9. The parser and display changed. T
 
 For a separate rebuild, inspect the compiler and link arrays under the winning key in `$T/check/builds.json`. For recovery, rebuild the untouched `$T/app/parser` using the `a0` recipe. No reverse patch to your working files is required. Keep the evidence and digests you need, then discard only temporary working copies you created. Choose a fresh output path for another run.
 
+### Review the two calls
+
+In the recorded YAJL result, compare these selected lines from the a9 patch with your own delivery. The [build record](replay/runs.json) gives the site order, choices and patch digest. See the [YAJL license](guide/console/YAJL-COPYING.txt).
+
+~~~diff
+- d = strtod((char *) buf, NULL);
++ d = pve_exact((char *) buf, NULL);
+- printf("double: %g\n", doubleVal);
++ pve_line2("double: %g\n", doubleVal);
+~~~
+
+Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that reader, using `python3 -B replay/check.py --all`. Extra edits need evidence of a benefit. These inputs already pass with the two changes above.
+
 ## More labs
 
-- [JSON and TOML](guide/json-lab.md) · From the source root, run `python3 -B workflow.py review --out first-review` with an unused output directory. Open `first-review/evidence.html`, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit. Review the [Jansson document checks](guide/jansson/README.md) separately.
+**Transfer the technique to a configuration file.** Run `python3 -B workflow.py review --out first-review` with an unused output directory. Open `first-review/evidence.html`, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library used its own input set, so compare the two builds within each row.
+
+![Original and adapted QNX configurations with a different value. tomlc99 went from 25 to 0 of 69, tomlc17 from 20 to 0 of 69 on a separate set.](guide/config-replay.png)
+
+- [JSON conversions](guide/json-lab.md) · See why a wider intermediate can still round twice. [Jansson document checks](guide/jansson/README.md) distinguish a wrong value from a rejected document.
 - [Calendar](guide/calendar-lab.md) · See how a date can parse successfully and route a request to the wrong queue.
 - [Paired readings](examples/telemetry/README.md) · Trace more than one conversion in an application.
 - [Discovery](guide/discovery.md) · Explore measured subsets and a separate confirmation. The [mixed-document exercise](guide/mixed/README.md) checks Jansson successes and refusals together.

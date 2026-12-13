@@ -6,11 +6,11 @@ A replay pipeline compares stored binary64 words. It reads the same historical G
 
 ## 1 · Read a real document
 
-Unzip the source package and open a shell in the directory containing `workflow.py`. Windows and Linux can replay the results with Python 3.11 or newer. Use a new filename for each report.
+Unzip the source package and open a shell in the directory containing `workflow.py`. Windows and Linux can replay the results with Python 3.11 or newer. On Windows, use `py -3` or `python` in place of `python3` if it selects a compatible interpreter. Use a new filename for each report.
 
 ```sh
-python -B workflow.py replay
-python -B workflow.py report --out evidence.html
+python3 -B workflow.py replay
+python3 -B workflow.py report --out evidence.html
 ```
 
 Open `evidence.html` in your browser. Open **JSON catalog**. Select **cJSON → USGS catalog → Different native result**. The 32 events contribute longitude, latitude, depth and magnitude. Find event **us6000m0w6**, depth **384.941**. The Linux and exact-rational reference word ends in **1893**, the measured native QNX word in **1894**. One unit in the last place matters to a bitwise snapshot check. It does not establish a meaningful change in the physical depth.
@@ -27,16 +27,23 @@ Read the measured recipe selection in the console. It measures 110 calibration i
 | Wider intermediate, then cast | 8 | It resolves many inputs but can round twice near a midpoint. |
 | Bounded nearest conversion | 0 | Selected for application tests. |
 
+![QNX conversion errors out of 110 calibration inputs. Native 41, wider intermediate 8, bounded nearest 0.](numeric-results.png)
+
 Clang finds the direct libc conversion in cJSON's `parse_number` and Parson's `parse_number_value`. Open `numeric-record/c.patch` and `numeric-record/p.patch`. PVE binds each edit to the original bytes and the resolved call. The fix first calls libc for lexical consumption and errno. For small exact operands it uses one rounded operation. Otherwise it tests exact integer midpoints around the returned binary64 value. Outside its bounded normal-number domain the wrapper uses the native result. It checks the rounding mode and the decimal separator. Very long input, extreme exponents, special values, other locales and floating-point exception flags do not carry a general parity guarantee.
 
 ## 3 · Reject the tempting alternative
 
 ```sh
-python -B workflow.py overlay --try-wide --out rejected-wide
-python -B workflow.py overlay --out approved
+python3 -B workflow.py overlay --try-wide --out rejected-wide
 ```
 
-The first command should exit 2 without installing an overlay. The wider alternative matched the catalog but failed midpoint cases. Inspect `approved/decision.json`, `approved/cJSON/cJSON.c`, `approved/parson/parson.c` and their notices. The original source snapshots remain under `decimal/upstream/`. The JSON portion of each overlay contains both libraries, their public headers, their licenses and the common header one directory above them. The output directory must be new. The recorded-data route uses no compiler.
+Expect exit status 2 and no `rejected-wide` directory. The wider alternative matched the catalog but failed midpoint cases. Run the next command separately to export the approved overlay.
+
+```sh
+python3 -B workflow.py overlay --out approved
+```
+
+Expect `ACCEPT`. Inspect `approved/decision.json`, `approved/cJSON/cJSON.c`, `approved/parson/parson.c` and their notices. The original source snapshots remain under `decimal/upstream/`. The JSON portion of each overlay contains both libraries, their public headers, their licenses and the common header one directory above them. The output directory must be new. The recorded-data route uses no compiler.
 
 ## 4 · Prepare a fresh Linux host run
 
@@ -57,7 +64,7 @@ python3 -B workflow.py report --record "$RUN/record" --out "$RUN/evidence.html"
 python3 -B -m unittest discover -s tests -v
 ```
 
-Four disposable boot overlays protect the original disk. The runner verifies binary transfers on a read-only input drive, checks returned captures, and collects output over a local serial console. The seed changes the held-out numbers and the earlier relay workload. Omitting it selects a fresh seed after the numerical recipe is chosen. The fixed catalog and calibration counts remain comparable; the native errors on the random holdout may vary.
+Four disposable boot overlays protect the original disk. The runner verifies binary transfers on a read-only input drive, checks returned captures, and collects output over a local serial console. The seed changes the held-out numbers and the earlier relay workload. When you omit `--seed`, the host chooses a fresh seed before the first probe. The fixed catalog and calibration counts remain comparable. The native errors on the random holdout may vary.
 
 ## 5 · Follow a value across the QNX process boundary
 
@@ -67,7 +74,7 @@ For each library compare its seven batch timings in the native and candidate `*-
 
 ## 6 · Revisit the earlier calendar problem
 
-Run `python -B pve.py`. Eleven of forty native cases differ. In the integrated run, the complete generated repair leaves zero under two errno seeds. The five applications still match 53/53 lines. The generated maintenance caller matches 148,800/148,800 and all 17 edge cases. To inspect the original C change and run the date-only exercises, use the [calendar codelab](calendar-lab.md).
+Run `python3 -B pve.py`. Eleven of forty native cases differ. In the integrated run, the complete generated repair leaves zero under two errno seeds. The five applications still match 53/53 lines. The generated maintenance caller matches 148,800/148,800 and all 17 edge cases. To inspect the original C change and run the date-only exercises, use the [calendar codelab](calendar-lab.md).
 
 ## Troubleshooting
 

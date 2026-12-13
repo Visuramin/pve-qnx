@@ -4,12 +4,14 @@ Jansson 2.14 reads a JSON number through a C library conversion and can reject t
 
 On QNX OS 8.0.0 in x86-64 QEMU, the original CLI produced the expected value for 24 of 44 finite documents, produced a different value for 16 and rejected four. The adapted CLI and each of the three loaders handled all 44 correctly. Each loader preserved the value through both serializers. All four true overflows and all four syntax errors were rejected on every tested path. Two independent guest runs produced identical Linux and QNX captures and identical hashes for the eight executables. [Read the comparison](../../jansson-record/decision.json)
 
+![QNX Jansson CLI on 44 valid documents. Originally 24 correct, 16 wrong values and 4 false rejections. The adapted CLI got all 44 right and rejected the 8 separate negative controls.](cli-outcomes.png)
+
 ## Start with the recorded guest output
 
-From the repository root, run the following with Python 3.11 or later.
+From the repository root, run the following with Python 3.11 or later. On Windows, use `py -3` or `python` in place of `python3` if it selects a compatible interpreter.
 
 ```sh
-python -B workflow.py jansson --record jansson-record
+python3 -B workflow.py jansson --record jansson-record
 ```
 
 Open [the original input documents](../../jansson-record/docs), [the Linux transcript](../../jansson-record/linux.txt) and [the QNX transcript](../../jansson-record/qnx.txt). Search for `@@RUN 2 appn` and `@@RUN 2 appc`. Record 2 contains `1.7976931348623157e308`. Under round-to-nearest, ties-to-even, its expected binary64 word is `7fefffffffffffff`. In this capture the original CLI rejects the document at the conversion. The qualified CLI writes a finite JSON real. Each document gets its own process outcome. A missing value is recorded as a rejection, separate from a difference in two observed words.
@@ -18,7 +20,7 @@ For the same document, inspect `bitsn` and `bitsc`. Each driver invokes `json_lo
 
 ## Repeat on QNX 8
 
-Use Linux with Python 3.12+, Clang 17, QEMU, licensed QNX SDP 8, and the x86-64 QNX 8.0.0 image and guest utilities described in the [main codelab](../../CODELAB_EN.md). Download the exact [Jansson source archive](https://codeload.github.com/akheron/jansson/tar.gz/684e18c927e89615c2d501737e90018f4930d6c5). Its SHA-256 is `3c4fce59bd814a9e63b4a98b4d4d031d4689a994afb87cbe9e5a22c7ff846c7c`. Source the SDK environment and point the following variables at the local files.
+Use Linux with Python 3.12+, Clang 17, QEMU, licensed QNX SDP 8, and the x86-64 QNX 8.0.0 image and guest utilities listed in [step 2 of the calendar lab](../calendar-lab.md). Download the exact [Jansson source archive](https://codeload.github.com/akheron/jansson/tar.gz/684e18c927e89615c2d501737e90018f4930d6c5). Its SHA-256 is `3c4fce59bd814a9e63b4a98b4d4d031d4689a994afb87cbe9e5a22c7ff846c7c`. Source the SDK environment and point the following variables at the local files.
 
 ```sh
 ARCHIVE=/path/to/jansson-source.tar.gz
@@ -28,9 +30,9 @@ python3 -B workflow.py jansson --archive "$ARCHIVE" --disk "$DISK" --out "$OUT"
 python3 -B workflow.py jansson --record "$OUT/record"
 ```
 
-Open `record/source.patch`, `record/site.json` and `record/decision.json`. The original application source is built in a temporary directory. The selected change replaces one direct callee while retaining both original arguments. A successful run places `strconv.c`, `exact.h`, both license notices and the decision receipt in `approved/`. To try the overlay in the pinned Jansson build, replace its `src/strconv.c` in a separate source copy and put `exact.h` beside it. To roll back, rebuild the original checkout. If a run stops, retain its diagnostic directory and choose a new output directory for the next run.
+Open `$OUT/record/source.patch`, `$OUT/record/site.json` and `$OUT/record/decision.json`. The original application source is built in a temporary directory. The selected change replaces one direct callee while retaining both original arguments. A successful run places `strconv.c`, `exact.h`, both license notices and the decision receipt in `$OUT/approved/`. To try the overlay in the pinned Jansson build, replace its `src/strconv.c` in a separate source copy and put `exact.h` beside it. To roll back, rebuild the original checkout. If a run stops, retain its diagnostic directory and choose a new output directory for the next run.
 
-Two builds using the same toolchain can also compare the four executable SHA-256 values per platform in `record/build.json`. The compiler maps the temporary build and source roots to fixed names in embedded file references.
+Two builds using the same toolchain can also compare the four executable SHA-256 values per platform in `$OUT/record/build.json`. The compiler maps the temporary build and source roots to fixed names in embedded file references.
 
 ## Inspect your own source
 
