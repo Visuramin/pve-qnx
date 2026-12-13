@@ -34,6 +34,8 @@ Run the program with no arguments or with `-m`. Review each case file against th
 
 - Include **1–128 valid inputs** and **1–16 negative controls** per file.
 - Each input must be a distinct, nonempty string on one line with no NUL characters. Keep the serialized contract within **90,000 bytes**.
+- For each negative control, supply nonempty `stderr` and an integer exit status from 0 to 125.
+- For each expected value in `words`, use exactly 16 lowercase hexadecimal digits representing a finite binary64 number.
 - PVE checks the search size separately. If the source offers more than **128 combinations** of edits, the search stops before execution.
 
 This workflow excludes interactive shells, arbitrary format strings and timing studies. See the [linked-target lab](../linked-build.md) for the supported Make and CMake example.
@@ -52,7 +54,7 @@ python3 -B -m portlab.console select --build "$T/app/build.json" \
 
 For a host-only rehearsal, add `--host-only` and use a fresh output directory. Keep the SDK environment and all required arguments, including `--disk`, `--lock` and `--execute-reviewed`. PVE builds for both systems and runs only the Linux binaries.
 
-**Read the status before continuing.** A zero exit code alone cannot tell you whether PVE proposed a patch.
+**Read the status before continuing.** For `portlab.console select`, `HOST_TEST`, `KEEP` and `PROPOSED` all return 0. Only `PROPOSED` lets you continue to confirmation. `REVIEW` returns 13. The [discovery interface](../discovery.md#existing-cli-and-exit-codes) uses different exit codes.
 
 | Status | What to do |
 |---|---|

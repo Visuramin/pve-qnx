@@ -2,6 +2,8 @@
 
 [Step 3 of the codelab](../CODELAB_EN.md#3-inspect-a-c-file) shows how to preview a change with `portlab.guide`. This guide covers that interface and the underlying `workflow.py` commands. Both use the same decision logic. For the YAJL experiment in step 4, follow the [terminal guide](console/README.md).
 
+For a guided session, run `python3 -B -m portlab.guide` from the repository root. Choose **1** to inspect a recorded example offline, or **2** to prepare a project. Use a new output directory. The recorded example cannot authorize an export.
+
 See [the mixed-contract lab](mixed/README.md) for decimal pairs, classified negative controls and export checks. V12 and V13 captures retain their original policy when replayed. Re-run selection to obtain current authority. Read `approval_issued` and `usable_for_export` in the machine result. Only fresh confirmation can set both. A recorded ACCEPT describes the past run.
 
 The record budget covers 512 inputs in the source tree, 11 fixed entries and two outputs per build for 128 production and three trace builds. Each source is still limited to 4 MiB. Large build receipts have a separate 64 MiB ceiling. A preview provides a size estimate. Actual output and diagnostics may still exceed the stream budget. Reduce the number of cases or split the project when asked.
@@ -24,6 +26,7 @@ Use distinct printable ASCII lines of 1–2,048 characters, up to 4,096 rows in 
 | `bytes-text` | Exact decoded UTF-8 text, including line breaks. |
 | `json-real-array` | A single JSON real in an array. Supply its 16 lowercase hexadecimal binary64 digits. |
 | `json-tree` | A complete JSON document. Objects ignore member order. Arrays preserve order. Duplicate keys are refused. Integer spelling and real type are distinct, signed real zero is preserved, and finite reals are compared as binary64 words. Different decimal spellings can agree. |
+| `decimal-pair` | For two valid decimal fields, supply two comma-separated binary64 words in hexadecimal. For an empty field or `?`, expect empty standard output, `invalid pair\n` on standard error and exit status 2. See the [two-field example](mixed/README.md#try-a-two-field-sensor-line). |
 
 The default is stdin to stdout with no arguments. For `--input file` read `sample`. For `--output file` write `answer`. Supply one literal `--arg` per argument, for example `--arg=--env`. Set `exit` and `stderr` for expected errors. Defaults are 0 and empty. File output can also specify exact `stdout`. The program must produce the configured output channel. Reserved frame delimiters and NUL are excluded.
 

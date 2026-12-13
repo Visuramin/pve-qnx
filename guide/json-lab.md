@@ -2,7 +2,7 @@
 
 A replay pipeline compares stored binary64 words. It reads the same historical GeoJSON response on Linux and QNX. Both parsers succeed and display familiar decimal values. Will their stored words agree? In this lab you will inspect an actual catalog field, evaluate candidate implementations, build the libraries, run them in a QNX guest and see a plausible alternative rejected.
 
-![How a measured source change reaches an approved overlay](numeric-workflow.png)
+![PVE compares Linux and QNX values, selects a conversion, builds it with qcc and checks results on held-out inputs through QNX IPC before acceptance.](numeric-workflow.png)
 
 ## 1 · Read a real document
 

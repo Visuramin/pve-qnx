@@ -2,6 +2,8 @@
 
 All target results here are QNX OS 8.0.0 x86pc on a local x86-64 QEMU guest. No physical-device, real-time latency, customer or human usability result is implied. Run commands from the extracted root. You can start offline. [See how PVE checks a source edit](qualification-path.png) before trying the exercises below.
 
+[Replay the recorded YAJL decision](../replay/README.md) offline. The C formatting and receiver studies include instructions for reproducing the measurements in your own QNX environment.
+
 | Route | What is measured | Scope and files |
 |---|---|---|
 | [YAJL 2.1.0 replay](../replay/README.md) | The original QNX build printed both numbers correctly for 34 of 48 arrays. In 25 of those 34, at least one binary64 value passed to the display routine was wrong. The selected patch raised the number of arrays passing both checks from 9 to 48. | Run `python3 -B replay/check.py --source` from the repository root to check the public record and source hashes offline. |
@@ -11,7 +13,7 @@ All target results here are QNX OS 8.0.0 x86pc on a local x86-64 QEMU guest. No 
 | [Discovery and confirmation](discovery.md) | Four-unit archive checker, 38/48 → 48/48 in selection, 61/96 → 96/96 on separately reserved rows. Jansson CLI, 20/38 → 38/38 and 23/32 → 32/32. | `workflow.py`, `portlab/discover.py` and `discovery_*.py`. One reviewed local C11 build profile, no user-selected sites. Decimal call replacement only. |
 | [Import](import-project.md) | Host inspection, configuration listing and host linking. | `portlab/intake.py` reads recorded commands. A successful import does not promise eligibility for target execution. No arbitrary build execution. |
 | Call analysis | Direct calls and a conservative subset of provable singleton bindings. | `portlab/bindings.py` extends the [earlier analyzer](project-sites.md). Unresolved aliases, changing targets and differing active lines require review. No general interprocedural solution. |
-| [C formatting](cformat/README.md) | On a separate reserved batch, upstream toml_cat 8/40 → 40/40, a Jansson library formatting probe 33/64 → 64/64, finite decimal API checks 228/600 → 600/600. | A separate trial and adapter for selected C printf and snprintf forms. A Jansson library probe is distinct from the upstream CLI. No native floating-exception equivalence. |
+| [C formatting](cformat/README.md) | Exact text matches on separate QNX validation inputs rose from 8/40 to 40/40 for `toml_cat` fields, from 33/64 to 64/64 for a Jansson formatting probe and from 228/600 to 600/600 for finite decimal formatting requests. | These tests cover selected C `printf` and `snprintf` formats. The Jansson probe calls a library function. Matching text does not establish identical floating-point exception flags. |
 | [Costs and IPC](qnx-cost/README.md) | On the historical 120 rows, 54 wrong receiver decisions dropped to zero. | Local QNX message exercise with the known edit. Process startup and guest scheduling contribute to times. |
 | [Earlier selected sites](../examples/archive/README.md) | A different run on 120 rows with explicit edits. | `workflow.py project` and `field` remain available. The historical 48 rows used for discovery come from these 120. Never add them together as independent samples. |
 | [Earlier single-file tasks](../examples/telemetry/README.md) | Paired telemetry and threshold decisions. | `examples/telemetry` and `examples/reading` have their own contracts. |

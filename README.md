@@ -2,7 +2,7 @@
 
 **A passing output test can hide a wrong value.** PVE uses Clang to find supported calls in C code, generates candidate patches and tests them on Linux and QNX 8.
 
-PVE checks the values and printed digits against an independent arithmetic reference, then selects a passing patch with the fewest changed calls. You can review the selected patch in a separate copy while your original source tree stays intact.
+For your own program, you supply build instructions, test inputs and expected results. In the YAJL lab, an independent calculation gives the expected values and printed digits. PVE selects a patch that passes both checks with the fewest changed calls. Once it passes confirmation on separate inputs, PVE exports a copy for review and leaves your original source tree intact.
 
 [Try the codelab](CODELAB_EN.md) · [Watch the demo](https://www.youtube.com/watch?v=EgylMB4dI-E) · [Inspect your C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](guide/console/README.md) · [Limits](guide/support.md)
 
@@ -67,6 +67,13 @@ These inputs stress rounding boundaries. They do not estimate the frequency of a
 
 Four candidates passed. The two with the fewest edits, `a5` and `a9`, each changed two calls and left the second reader untouched.
 
+<details>
+<summary>Why did the patch need both edits?</summary>
+
+Starting from `a9`, removing the reader edit caused **38 of 48** confirmation arrays to fail. Removing the display edit instead caused **20 of 48** to fail. The two groups share 19 arrays. You can [check both comparisons](CODELAB_EN.md#2-decide-which-edits-matter) against the recorded results.
+
+</details>
+
 - **File size.** Both QNX executables were 55,712 bytes, up **4,288 bytes** from the original 51,424.
 - **Selection.** With `--objective code`, PVE chose `a9` because its executable sections occupied **784 fewer bytes** than those of `a5` (30,946 vs. 31,730).
 
@@ -86,7 +93,7 @@ Two further examples show why the contract depends on the application.
 | Review your own supported C project | [Inspect a project and a proposed diff](guide/discovery.md) |
 | Change one target while preserving its neighbor | [Controlled Make and CMake example](guide/linked-build.md) |
 | Trace a false overflow in Jansson 2.14 | [Inspect document 2](guide/jansson/README.md#start-with-the-recorded-guest-output) · [Review the 44-document decision](jansson-record/decision.json) |
-| Revisit cJSON, Parson, tomlc99, tomlc17, calendar and IPC records | Run `python3 -B workflow.py review --out first-review`. Open `first-review/evidence.html`. |
+| Revisit cJSON, Parson, tomlc99, tomlc17, calendar and IPC records | Run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in that directory. |
 | Understand a conversion's side effects | [Optional single-call receipt and limits](guide/cformat/profiles/DECIMAL15.md) |
 
 Run the host test suite with `python3 -B -m unittest discover -s tests -v`. Some tests need Linux and a C toolchain. A host test pass alone does not qualify a target change.

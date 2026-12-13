@@ -4,7 +4,7 @@ A maintenance desk handles weekday requests. A separate on-call team handles wee
 
 In this lab you will capture the fields returned by the target C library, generate a C source change for a supported caller, cross-build it, and check the resulting routing decisions against an independent calendar. The application is a controlled teaching example.
 
-![Measured maintenance queue for a leap-day request](routing.png)
+![For Thursday, 29 February 2024, the original QNX example routed a request to ON_CALL. Both the PVE and manual UTC fixes routed it to DESK.](routing.png)
 
 ## 1. Replay the observation
 

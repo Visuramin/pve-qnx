@@ -57,7 +57,7 @@ Inspect [measure.c](measure.c) and [the four example inputs](pairs.txt). The con
 ```sh
 python3 -B -m portlab.pair_cases guide/mixed/pairs.txt --out pairs.json
 python3 -B -m portlab.guide init guide/mixed/measure.c --kind decimal-pair --cases pairs.json --out pair-profile
-python3 -B -m portlab.guide preview --profile pair-profile --out pair-preview
+python3 -B -m portlab.guide preview --profile pair-profile --out mixed-pair-preview
 ```
 
 Exercise. Explain why four distinct rows do not establish the need to edit either call. Identify the next observation needed on the target. Inspect the two candidate ranges even though both calls appear in one function. A fresh independent selection and a separate confirmation are required to establish necessity.

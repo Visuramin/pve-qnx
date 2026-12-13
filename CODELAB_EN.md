@@ -12,7 +12,7 @@ By the end of this lab you will be able to tell a conversion error from a displa
 | 3 · Inspect | Linux x86-64, Clang 17 and C development headers | Preview a source change without running the application. |
 | 4 · Measure | The reviewed YAJL sources, Linux tools and your own licensed QNX environment | Build and run the program on both systems. PVE exports a separate source tree only after confirmation passes. |
 
-[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. Keep this guide open if you use that ZIP. The code and records are the same in both editions of the lab. [Watch the demonstration](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s) to see the offline controls.
+[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. **Keep this page open.** The ZIP contains an earlier edition of the guide. Both editions use the same code and measurement records. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
 
 Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 
@@ -164,7 +164,7 @@ Array 3 has a different cause. The original word is `411d4eddffffffff` and the e
 python3 -B replay/check.py --negative 1
 ~~~
 
-The program exits with **0** and writes a parse error to standard error. A test that checked only the exit code would lose that distinction. The replay checks standard output, standard error and status for eight separate malformed inputs. The valid arrays run together in one process.
+The diagnostic writes a parse error to standard error and exits with **0**. Checking the exit code alone would miss the error. The replay checks both output streams and the exit code for eight variations of this malformed array. Each runs separately. The valid arrays run together in one process.
 
 **Where does the reference come from?** The [offline checker](replay/check.py) uses rational arithmetic to reconstruct the nearest binary64 word, then decimal arithmetic to round the stored value for display. Linux is a second measured platform. The checker reconstructs and compares the digests of the recorded streams and verifies the decision. See the [record format and limits](replay/README.md), [selection](replay/select.json), [confirmation](replay/confirm.json) and [build records](replay/runs.json). A successful replay ends with `Offline check passed  |  a9  |  No guest started`. It cannot issue a new approval.
 
@@ -191,7 +191,9 @@ Expect `PLAN`. Locate this proposed change.
 +    double value = pve_exact(line, &end);
 ~~~
 
-The second argument still points to `end`. The program needs it to distinguish the unit suffix from the number. The final command checks that the original and snapshot still match their saved digests. This exercise measures no target behavior. Expect `Partial numeric coverage` in the preview. The ` mm` suffix makes this input useful for inspecting `end`, but the approval check cannot establish numeric separation for that input form. Stop here for this example. Step 4 uses a different project and data.
+The second argument still points to `end` so the program can check the unit suffix. The final command checks the original and the snapshot against their saved digests. Stop at `PLAN`. Expect `Partial numeric coverage` because the ` mm` suffix prevents the numeric separation check required for approval. This preview measures no target behavior.
+
+In a [separate recorded test of this reader](examples/reading/README.md), the original QNX build classified `384.941 mm` as `HIGH`. The adapted build returned `IN`, as required by the inclusive limit. Step 4 uses a different program.
 
 **Try your own file.** Start with a reviewed, standalone C11 program that takes one line from standard input. Use a fresh `WORK` directory. Replace both occurrences of the file name and supply one input and its exact expected output without the final newline. Read `$WORK/profile/CONTRACT.md` and inspect `$WORK/plan/plan.json` before any execution. For multiple translation units, start with the [project importer](guide/import-project.md).
 
@@ -312,7 +314,7 @@ Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that 
 
 ## More labs
 
-**Transfer the technique to a configuration file.** Run `python3 -B workflow.py review --out first-review` with an unused output directory. Open `first-review/evidence.html`, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library used its own input set, so compare the two builds within each row.
+**Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library used its own input set, so compare the two builds within each row.
 
 ![QNX configurations with a stored value mismatch fell from 25 of 69 to zero for tomlc99 and from 20 of 69 to zero for tomlc17. Each library used a separate set of 69 configurations.](guide/config-replay.png)
 
