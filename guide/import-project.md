@@ -67,3 +67,5 @@ experiment covered 64 units and 512 files. Trial sites from local pointer
 analysis still require linkage checks, execution and behavioral evidence.
 Removing the new report files and temporary example tree leaves the original
 project untouched.
+
+After a source or header change, [reinspect the project](build-refresh.md) to identify which build records need a fresh review.

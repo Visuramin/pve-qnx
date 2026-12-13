@@ -10,11 +10,11 @@ By the end of this lab you will be able to tell a conversion error from a displa
 |---|---|---|
 | 1–2 · Offline | Complete source checkout, Python 3.11+ | Recalculate a recorded decision. No SDK, extra packages or network access required. |
 | 3 · Inspect | Linux x86-64, Clang 17 and C development headers | Preview a source change without running the application. |
-| 4 · Measure | The reviewed YAJL sources, Linux tools and your own licensed QNX environment | Build and run both platforms. Only a successful confirmation delivers a separate source tree. |
+| 4 · Measure | The reviewed YAJL sources, Linux tools and your own licensed QNX environment | Build and run the program on both systems. PVE exports a separate source tree only after confirmation passes. |
 
 [Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. Keep this guide open if you use that ZIP. The code and records are the same in both editions of the lab. [Watch the demonstration](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s) to see the offline controls.
 
-Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. The recordings come from the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`), running on Linux and QNX OS 8.0.0 in an x86-64 QEMU guest.
+Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 
 ## 1. Compare the digits
 
@@ -54,13 +54,30 @@ python3 -B replay/check.py --row 1
 
 </details>
 
-For an interactive view, choose an unused file name, run the optional command below and open `walkthrough.html` in a browser.
+### Inspect the same result in a browser
+
+For an interactive view, run the command below. If `walkthrough.html` already exists, use a new `.html` filename after `--out`. Open the generated file in a browser with JavaScript enabled.
 
 ~~~sh
 python3 -B replay/view.py --out walkthrough.html
 ~~~
 
-Choose **Original**, select **1** and **Second value**, then choose **Show bits**. Switch between **Reader only**, **Display only** and **Both edits**. Keep the selected array fixed while you watch the two checks change. The grid scores both numbers together. The message below the table describes just the selected number. In **Original**, choose array **11** and **Second value**. The message reports a correct value with different text. The cell shows **×** because the first number also has a word error.
+1. Select **Original → array 1 → Second value → Show bits**.
+2. Switch to **Reader only**, then **Both edits**. Which edit changes the word? Which one restores the printed digits?
+3. Return to **Original**, select **array 36** and choose **First value**. Predict what will change when you switch to **Display only**, then try it.
+
+The grid scores both numbers together. The message below the table describes only the selected number.
+
+For the same comparison in a terminal, run `python3 -B replay/check.py --row 36`.
+
+<details>
+<summary>What changes in array 36?</summary>
+
+Both original binary64 words are correct. The first number prints as `145763` instead of `145762`. **Display only** restores the expected digits and leaves both words unchanged. The cell changes from **T** to **✓**.
+
+Array 1 showed how the right digits could hide a wrong value. Array 36 shows why the value check alone would also miss an error.
+
+</details>
 
 ### Try a threshold
 
@@ -133,7 +150,9 @@ python3 -B replay/check.py --row 3
 <details>
 <summary>See the two diagnoses</summary>
 
-Array 11 already has the expected word `4116b77a00000000`. The display prints `372191` where the reference calls for `372190`. Changing the reader alone cannot fix this digit.
+In array 11, the second number already has the expected word `4116b77a00000000`. The display prints `372191` instead of `372190`. Changing the reader alone cannot fix that digit.
+
+Now check the first number. Its printed digits match, but its binary64 word is wrong. That explains the **×** in the grid for **Original**. The two checks fail on different numbers in the same array.
 
 Array 3 has a different cause. The original word is `411d4eddffffffff` and the expected word is `411d4ede00000000`, exactly `480183.5`. At six significant digits that tie rounds to the even integer `480184`. The reader edit alone corrects this number from `480183`. The other arrays establish why the display edit also matters.
 
@@ -295,7 +314,7 @@ Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that 
 
 **Transfer the technique to a configuration file.** Run `python3 -B workflow.py review --out first-review` with an unused output directory. Open `first-review/evidence.html`, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library used its own input set, so compare the two builds within each row.
 
-![Original and adapted QNX configurations with a different value. tomlc99 went from 25 to 0 of 69, tomlc17 from 20 to 0 of 69 on a separate set.](guide/config-replay.png)
+![QNX configurations with a stored value mismatch fell from 25 of 69 to zero for tomlc99 and from 20 of 69 to zero for tomlc17. Each library used a separate set of 69 configurations.](guide/config-replay.png)
 
 - [JSON conversions](guide/json-lab.md) · See why a wider intermediate can still round twice. [Jansson document checks](guide/jansson/README.md) distinguish a wrong value from a rejected document.
 - [Calendar](guide/calendar-lab.md) · See how a date can parse successfully and route a request to the wrong queue.

@@ -1,12 +1,16 @@
 # PVE · Verify what a C program reads and prints on QNX 8
 
-**A passing output test can hide a wrong value.** PVE helps C developers find the calls responsible, compare source edits on Linux and QNX 8, and inspect a patch before adopting it.
+**A passing output test can hide a wrong value.** PVE uses Clang to find supported calls in C code, generates candidate patches and tests them on Linux and QNX 8.
+
+PVE checks the values and printed digits against an independent arithmetic reference, then selects a passing patch with the fewest changed calls. You can review the selected patch in a separate copy while your original source tree stays intact.
 
 [Try the codelab](CODELAB_EN.md) · [Watch the demo](https://www.youtube.com/watch?v=EgylMB4dI-E) · [Inspect your C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](guide/console/README.md) · [Limits](guide/support.md)
 
 ![YAJL on QNX. Of 48 arrays, 9 passed both checks, 25 printed correctly despite a value error and 14 failed the output check. With two calls changed, all 48 passed both checks.](guide/yajl-confirmation.png)
 
-In the **YAJL 2.1.0** diagnostic program, an output test would have passed **34 of 48** challenging arrays. Only **9** also had both values right. PVE found a two-call change that passed both checks on **48 of 48**. [Inspect the record](replay/README.md) from [the measured source](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678). Later revisions update the guides and illustrations.
+On QNX 8, the **YAJL 2.1.0** diagnostic printed both numbers correctly for 34 of 48 arrays. **In 25 of those 34, at least one underlying value was wrong.** With just the active reader and the display call changed, **48/48** arrays passed both checks, up from **9/48**.
+
+[Inspect the record](replay/README.md) from [the measured source](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678). Later revisions update the guides and illustrations.
 
 ## Try the recorded case
 
@@ -17,7 +21,15 @@ python3 -B replay/check.py --source
 python3 -B replay/view.py --out walkthrough.html
 ```
 
-A successful check ends with `Offline check passed  |  a9  |  No guest started`. Open the generated `walkthrough.html` in a browser with JavaScript enabled and click **Show bits**. For the second number in array 1, both rows say `-263466`. Compare the binary64 words. Switch to **Reader only**, then **Both edits**. To generate a second report, choose an unused filename such as `walkthrough-2.html`. If you see `Replay stopped`, restore a complete checkout of the same revision and rerun the first command. Without a browser, use `python3 -B replay/check.py --row 1`.
+1. Look for `Offline check passed  |  a9  |  No guest started`.
+2. Open the generated HTML file in a browser with JavaScript enabled. Select **Original → array 1 → Second value → Show bits**.
+3. Both rows show `-263466`. Compare the binary64 words, then switch to **Reader only** and **Both edits**. Which edit changes the value? Which one restores the digits?
+
+**Another report.** If `walkthrough.html` already exists, use a new filename after `--out`, such as `walkthrough-2.html`.
+
+**Terminal view.** Run `python3 -B replay/check.py --row 1`.
+
+**If you see `Replay stopped`**, check the reported problem and rerun the first command from a clean copy of the same revision.
 
 **Array 1 · Second value** — These numbers are one binary64 step apart. The test `value <= -263466.5` would yield **false** for the original QNX value and **true** for the reference. [Check that comparison yourself](CODELAB_EN.md#try-a-threshold).
 
@@ -42,7 +54,9 @@ For a real example we used the **YAJL 2.1.0 diagnostic CLI** (`yajl_test -m`), w
 | Compact display only | 10 | 40 | 10 |
 | **Active reader and compact display** | **48** | **48** | **48** |
 
-Linux stayed at 48/48. All eight malformed inputs still produced the expected output and a parse error on standard error while returning exit status zero. The inputs stress rounding boundaries. They do not estimate the frequency of a problem in deployed software. [Inspect the confirmation data](replay/confirm.json) and [the decision and build sizes](replay/runs.json).
+On Linux, the original and patched builds matched the expected values and printed digits in all 48 arrays. For all eight malformed inputs, the patched program preserved the expected standard output, reported a parse error on standard error and exited with status zero.
+
+These inputs stress rounding boundaries. They do not estimate the frequency of a problem in deployed software. [Inspect the confirmation data](replay/confirm.json) and [the decision and build sizes](replay/runs.json).
 
 ## From source to a reviewable change
 
@@ -51,7 +65,12 @@ Linux stayed at 48/48. All eight malformed inputs still produced the expected ou
 3. **Select.** Use 24 arrays, save the decision digest, then confirm on 48 separate arrays. The eight malformed inputs check error behavior separately.
 4. **Review.** Inspect the change in the delivered source copy. The original project stays intact.
 
-Four candidates met the checks. Minimizing edits left two candidates, both keeping the second reader unchanged. They tied at 55,712 file bytes. With `--objective code` the compact one used 30,946 bytes of executable sections versus 31,730 for the general one. These counts measure space. They say nothing about speed. The original file was 51,424 bytes.
+Four candidates passed. The two with the fewest edits, `a5` and `a9`, each changed two calls and left the second reader untouched.
+
+- **File size.** Both QNX executables were 55,712 bytes, up **4,288 bytes** from the original 51,424.
+- **Selection.** With `--objective code`, PVE chose `a9` because its executable sections occupied **784 fewer bytes** than those of `a5` (30,946 vs. 31,730).
+
+These measurements describe size. Execution time requires a separate test.
 
 **Live runs** require reviewed source and inputs, Linux, Clang 17, an authorized QNX SDP 8 with `qcc`, QEMU and a licensed x86-64 QNX OS 8 guest image. Bring the pinned upstream archive separately. Follow the [terminal lab](guide/console/README.md). The [controller](portlab/console.py) prepares variants. The [target runner](portlab/target.py) collects program results. The [offline checker](replay/check.py) reconstructs streams and recomputes the reference with independent arithmetic. A replay cannot approve a changed build.
 
@@ -59,14 +78,14 @@ Four candidates met the checks. Minimizing edits left two candidates, both keepi
 
 Two further examples show why the contract depends on the application.
 
-- [Jansson 2.14](guide/jansson/README.md) went from 24 to 44 correct results on 44 valid documents. The adapted CLI rejected all eight negative controls.
+- [Jansson 2.14](guide/jansson/README.md) · On QNX, the original CLI handled **24/44** valid documents correctly. The adapted CLI handled **44/44** and rejected all **8** negative controls.
 - [Date parsing](guide/calendar-lab.md) exposed a weekday field that stayed at zero even after consuming the entire input. The selected changes reduced 11 differences in 40 cases to zero.
 
 | Developer task | Where to start |
 |---|---|
 | Review your own supported C project | [Inspect a project and a proposed diff](guide/discovery.md) |
 | Change one target while preserving its neighbor | [Controlled Make and CMake example](guide/linked-build.md) |
-| Trace a false overflow in Jansson 2.14 | [Recorded 44-document decision](jansson-record/decision.json) · [Mixed document lab](guide/mixed/README.md) |
+| Trace a false overflow in Jansson 2.14 | [Inspect document 2](guide/jansson/README.md#start-with-the-recorded-guest-output) · [Review the 44-document decision](jansson-record/decision.json) |
 | Revisit cJSON, Parson, tomlc99, tomlc17, calendar and IPC records | Run `python3 -B workflow.py review --out first-review`. Open `first-review/evidence.html`. |
 | Understand a conversion's side effects | [Optional single-call receipt and limits](guide/cformat/profiles/DECIMAL15.md) |
 

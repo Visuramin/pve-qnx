@@ -13,7 +13,7 @@ python3 -B workflow.py replay
 python3 -B workflow.py report --out evidence.html
 ```
 
-Open `evidence.html` in your browser. Open **JSON catalog**. Select **cJSON → USGS catalog → Different native result**. The 32 events contribute longitude, latitude, depth and magnitude. Find event **us6000m0w6**, depth **384.941**. The Linux and exact-rational reference word ends in **1893**, the measured native QNX word in **1894**. One unit in the last place matters to a bitwise snapshot check. It does not establish a meaningful change in the physical depth.
+Open `evidence.html` in your browser. Open **JSON catalog**. Select **cJSON → USGS catalog → Different native result**. The 32 events contribute longitude, latitude, depth and magnitude. Find event **us6000m0w6**, depth **384.941**. The binary64 word ends in **1893** on Linux, matching the exact rational reference. On QNX, the original word ends in **1894**. One unit in the last place matters to a bitwise snapshot check. It does not establish a meaningful change in the physical depth.
 
 Repeat with Parson. The harness parses the entire 23,061-byte upstream response through each library's public API and extracts the fields by event ID. A second path constructs individual JSON objects to test parsing and preserve the following field. Compare the complete-document outputs in `numeric-record/cnative-catalog.txt` and `numeric-record/ccand-catalog.txt`. The source response and extraction order are included. [USGS catalog API](https://earthquake.usgs.gov/fdsnws/event/1/) · [Source data](../decimal/catalog.geojson)
 

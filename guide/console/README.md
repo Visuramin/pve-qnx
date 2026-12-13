@@ -30,7 +30,13 @@ For the optional second project, finish the YAJL exercise first. Start again wit
 
 The build file declares a closed source inventory, ordered C11/O2 compiler arguments, link order and optional libm. Keep it beside the source directory. For your own program, use the same project schema and supply your own expected transcripts. Do not name a repair. Every valid input is one line in a **single batch process**. Each row has an exact `stdout` fragment and an ordered list of binary64 words observed at supported display operations. Include any trailing prompt in `tail`. Use a separate negative entry per rejected input. Its fields are `input`, `stdout`, `stderr` and `exit`. This YAJL diagnostic reports malformed JSON through stderr and can return zero. Requiring only an exit code would miss the error.
 
-The protocol accepts no arguments or `-m`. Inputs must be reviewed and bounded. It is not an interactive shell, a timing study, an arbitrary printf interceptor or a generic CMake frontend. Use the [linked-target lab](../linked-build.md) for the supported Make/CMake case. The maximum search is 128 combinations. Over-budget projects stop before execution.
+Run the program with no arguments or with `-m`. Review each case file against these limits.
+
+- Include **1–128 valid inputs** and **1–16 negative controls** per file.
+- Each input must be a distinct, nonempty string on one line with no NUL characters. Keep the serialized contract within **90,000 bytes**.
+- PVE checks the search size separately. If the source offers more than **128 combinations** of edits, the search stops before execution.
+
+This workflow excludes interactive shells, arbitrary format strings and timing studies. See the [linked-target lab](../linked-build.md) for the supported Make and CMake example.
 
 ## 3. Select without touching the source
 
@@ -44,7 +50,18 @@ python3 -B -m portlab.console select --build "$T/app/build.json" \
   --lock "$LOCK" --objective code --execute-reviewed
 ~~~
 
-A host-only rehearsal adds `--host-only` and requires a different output location. Keep the SDK environment and all required arguments, including `--disk`, `--lock` and `--execute-reviewed`. This builds for both systems, runs only the Linux binaries and returns `HOST_TEST` without starting a guest or qualifying either build. On a live selection, check the status first. KEEP leaves the original in place. REVIEW prevents delivery. PROPOSED allows a separate confirmation. Preserve the printed review hash independently. Inspect `review.json` for the earliest wrong row, measured sizes and each rejected alternative. Patches use `aN.diff`. The `tN` programs trace printed words. The `aN` programs produce the uninstrumented transcript.
+For a host-only rehearsal, add `--host-only` and use a fresh output directory. Keep the SDK environment and all required arguments, including `--disk`, `--lock` and `--execute-reviewed`. PVE builds for both systems and runs only the Linux binaries.
+
+**Read the status before continuing.** A zero exit code alone cannot tell you whether PVE proposed a patch.
+
+| Status | What to do |
+|---|---|
+| `HOST_TEST` | Review the host rehearsal. No guest ran. Run a full selection before confirmation. |
+| `KEEP` | The original met the selection criteria. Leave it in place. |
+| `REVIEW` | Inspect the reported problem. Delivery is blocked. |
+| `PROPOSED` | Save the printed `review` digest separately. Inspect the patch before confirming it on fresh inputs. |
+
+Inspect `review.json` for the earliest wrong row, measured sizes and each rejected alternative. Patches use `aN.diff`. The `aN` programs produce the ordinary transcript. The `tN` builds also record the binary64 values passed to the display.
 
 Only candidates matching both systems and every required error are eligible. The QNX executable must be at most 1.5 times the original file size. Fewer changed sites win first. `--objective file` then minimizes complete file bytes. `--objective code` instead minimizes the sum of allocated executable ELF section sizes, followed by file bytes. The last tie-break is stable enumeration order. These byte counts do not measure elapsed time, peak RAM or energy.
 

@@ -11,9 +11,10 @@ The application and build commands in this lesson must be reviewed before use.
 
 ## 1. Build a copy on Linux
 
-Use Python 3.11+, Clang 17, GNU Make, ar, and optionally CMake with the Unix
-Makefiles generator. Use Linux storage rather than a Windows-mounted output
-directory. From the project root, run the following commands in one shell.
+Use Linux with Python 3.11+, Clang 17, GNU Make and `ar`. The optional CMake
+route requires CMake 3.20 or later and the Unix Makefiles generator. Keep the
+working tree on a Linux filesystem. Run these commands from the project root
+in one shell.
 
 ~~~sh
 T=$(mktemp -d)

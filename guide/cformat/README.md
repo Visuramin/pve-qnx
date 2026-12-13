@@ -37,6 +37,8 @@ Read `cat-sites.json` and `j-sites.json` for host AST identities, typed argument
 
 ## Use the narrow C formatter
 
+[Choose a numeric contract for your caller](profiles/README.md) if your application also depends on rounding modes or conversion side effects.
+
 Copy [cformat.h](cformat.h), [lua_decimal_format.h](../lua/extended/lua_decimal_format.h) and the [PVE license](../../LICENSE) together. The header offers `pve_c_snprintf` for a valid C call. Supply one finite double, optional integer stars, a dot radix and nearest rounding. Flags `+- 0#`, signed width, negative precision as omitted, and widths and precisions up to 99 are supported for `f F e E g G`. For example, `pve_c_snprintf(buf, sizeof buf, "%+0*.*F", -14, 2, x)` left-aligns with two fractional digits. Zero capacity may use a null pointer. The returned length excludes the NUL and counts the full output even on truncation. Arguments are evaluated once.
 
 The generated typed adapters use the same renderer and pass unhandled values to the original API. The standalone variadic wrapper sends unsupported valid calls to `vsnprintf`. Dynamic format strings, mismatched argument types, macros, indirect calls and arbitrary variadic lists need manual review. The scanner is for these reviewed units, with a Linux AST and a comparison to active qcc source lines. It does not prove all target bindings. A generated `printf` wrapper may also preserve static surrounding text and one preceding `const char *` field. No global libc replacement is made.

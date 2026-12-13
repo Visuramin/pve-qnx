@@ -2,7 +2,7 @@
 
 You are moving a maintenance dispatcher from Linux to QNX. A request for 29 February 2024 parses successfully with the explicit ISO format. Which queue gets the request? By the end you will have located the difference, inspected a generated repair, run it on QNX and checked a full Gregorian cycle. The examples model service logs, shift updates, event exports and packet identifiers. They run as small standalone C programs.
 
-![Source-to-target experiment](workflow.png)
+![PVE compares Linux and QNX results, selects a calendar rule, locates the call with Clang and verifies the change on QNX. An unexplained result or an undeclared call triggers review.](workflow.png)
 
 ## 1 · See the original observation
 

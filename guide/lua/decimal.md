@@ -27,7 +27,7 @@ Compare row 1 of the [original](decimal-record/qnx-original.txt) and [adapted](d
 
 ## Why only one branch changes
 
-Two clean runs reproduced all four executable hashes and all four output streams. The [execution receipt](decimal-record/executions.json) pairs each executable digest with its output. Compare it with the [compiler record](decimal-record/build.json). Replay also checks the registered patch, helper, commands and license. Hashes allow comparison with a trusted copy of the record. They do not attest a physical device.
+Two clean runs reproduced all four executable hashes and all four output streams. The QNX measurements cover the recorded QEMU environment.
 
 In the selected build, the two macros in `l_str2dloc` resolve to `strtod`. The hexadecimal macro delegates to the decimal macro. Changing the shared macro definition would affect both paths. The [patch](decimal-record/source.patch) changes just the decimal invocation, preserves the end pointer, and checks the configured number type at compile time. The driver requires the exact archive and hashes of `lobject.c` and `luaconf.h`. Ordinary inspection still sends ambiguous macro uses for review.
 

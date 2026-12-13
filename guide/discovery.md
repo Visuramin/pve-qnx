@@ -1,6 +1,6 @@
 # Discover and check a decimal repair
 
-Use the [English codelab](../CODELAB_EN.md) for a complete run, starting at the extracted root. The [README](../README.md) gives the first command for Windows and Ubuntu. This reference covers the guided CLI and its underlying `workflow.py` commands. Both use the same decision code.
+[Step 3 of the codelab](../CODELAB_EN.md#3-inspect-a-c-file) shows how to preview a change with `portlab.guide`. This guide covers that interface and the underlying `workflow.py` commands. Both use the same decision logic. For the YAJL experiment in step 4, follow the [terminal guide](console/README.md).
 
 See [the mixed-contract lab](mixed/README.md) for decimal pairs, classified negative controls and export checks. V12 and V13 captures retain their original policy when replayed. Re-run selection to obtain current authority. Read `approval_issued` and `usable_for_export` in the machine result. Only fresh confirmation can set both. A recorded ACCEPT describes the past run.
 

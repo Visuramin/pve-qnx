@@ -2,7 +2,7 @@
 
 Jansson 2.14 reads a JSON number through a C library conversion and can reject the document if the conversion reports overflow. This exercise follows one number from the original JSON text through three loading APIs to the bits stored in memory and back to JSON. It also runs Jansson’s original json_process CLI with both the original and adapted conversion.
 
-On QNX OS 8.0.0 in x86-64 QEMU, the original CLI produced the expected value for 24 of 44 finite documents, produced a different value for 16 and rejected four. The adapted CLI and each of the three loaders handled all 44 correctly. Each loader preserved the value through both serializers. All four true overflows and all four syntax errors were rejected on every tested path. Two independent guest runs produced identical Linux and QNX captures and identical hashes for the eight executables. [Read the comparison](../../jansson-record/decision.json)
+On QNX OS 8.0.0 in x86-64 QEMU, the original CLI produced the expected value for 24 of 44 finite documents, produced a different value for 16 and rejected four. The adapted CLI and each of the three loaders handled all 44 correctly. Each loader preserved the value through both serializers. All four true overflows and all four syntax errors were rejected on every tested path. In a second independent run, Linux and QNX each reproduced their own recorded output. All eight executables had the same hashes as in the first run. [Read the comparison](../../jansson-record/decision.json)
 
 ![QNX Jansson CLI on 44 valid documents. Originally 24 correct, 16 wrong values and 4 false rejections. The adapted CLI got all 44 right and rejected the 8 separate negative controls.](cli-outcomes.png)
 
@@ -17,6 +17,8 @@ python3 -B workflow.py jansson --record jansson-record
 Open [the original input documents](../../jansson-record/docs), [the Linux transcript](../../jansson-record/linux.txt) and [the QNX transcript](../../jansson-record/qnx.txt). Search for `@@RUN 2 appn` and `@@RUN 2 appc`. Record 2 contains `1.7976931348623157e308`. Under round-to-nearest, ties-to-even, its expected binary64 word is `7fefffffffffffff`. In this capture the original CLI rejects the document at the conversion. The qualified CLI writes a finite JSON real. Each document gets its own process outcome. A missing value is recorded as a rejection, separate from a difference in two observed words.
 
 For the same document, inspect `bitsn` and `bitsc`. Each driver invokes `json_loadf`, `json_loads` and `json_loadb`. For accepted objects it reports the stored word, a string from `json_dumps`, and the stream produced by `json_dumpf`. The reviewer decodes every output with an exact-rational reference and checks that the fields following the number survive. Repeat with `1e309`, which must be rejected as numeric overflow. The [registered cases and criteria](qualification.json) cover 44 finite documents and eight rejection controls.
+
+[Explore two more Jansson experiments](../qnx-impact/README.md). One Jansson program prints a pair of numbers. A separate experiment tests whether a change in a reading triggers a notification.
 
 ## Repeat on QNX 8
 

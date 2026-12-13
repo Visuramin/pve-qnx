@@ -116,6 +116,8 @@ The verifier walks the same Gregorian cycle independently with Python's `datetim
 
 Compare your results with [the recorded verification](../measured/checks.txt) and [QNX edge-case outputs](../measured/qnx-after.edges). For an extra check, find `2100-02-29` and explain its rejection. Then find `2024-03-02`: before and after both choose ON_CALL, but only the adapted output agrees with the calendar fields. Correct routing alone can conceal a remaining field error.
 
+[Compare the prepared handwritten repair with the generated one](maintenance-impact.md) to see which steps PVE automates and what the recorded timings cover.
+
 ## Troubleshooting
 
 | Symptom | Action |

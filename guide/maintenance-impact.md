@@ -14,11 +14,24 @@ The controller started each staged command programmatically. No human operated e
 
 ## Reproduce the two arms
 
-Source the licensed SDK as in the codelab and use two new absolute paths on the Linux filesystem. Run the four staged commands and then the single generated arm. Both need the same raw QNX disk. The controller prints the monotonic timestamp when it detects the discrepancy and when it verifies the repair. Capture a start timestamp on the same host to compute elapsed time.
+Activate your licensed QNX SDP 8 environment and check [guest compatibility](calendar-lab.md#guest-compatibility). In Bash, set these variables before running the commands.
+
+- `DISK` — the absolute path to the same raw QNX disk image for both trials.
+- `MANUAL` — a new output directory for the four handwritten stages.
+- `AUTO` — a different new output directory for the generated repair.
+
+Use absolute paths on the Linux filesystem. Create the parent directories and let the controller create each output directory. For each trial, record the host's `time.monotonic()` just before starting and subtract it from the `DETECTED` and `QUALIFIED` timestamps.
+
+Run all four stages of the handwritten trial.
 
 ```sh
 for stage in build-probes detect build-apps verify; do
   python3 -B guide/maintenance_trial.py --method handwritten --stage "$stage" --disk "$DISK" --out "$MANUAL" || break
 done
+```
+
+Continue only if all four stages succeeded. Record a new start time for the generated repair.
+
+```sh
 python3 -B guide/maintenance_trial.py --method generated --disk "$DISK" --out "$AUTO"
 ```
