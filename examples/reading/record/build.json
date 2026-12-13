@@ -1,0 +1,74 @@
+{
+  "preview": [
+    "python3",
+    "-B",
+    "workflow.py",
+    "inspect",
+    "--input",
+    "examples/reading/reading.c",
+    "--out",
+    "<WORK>/draft"
+  ],
+  "builds": {
+    "linux-native": {
+      "command": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-D_XOPEN_SOURCE=700",
+        "<SOURCE>/examples/reading/reading.c",
+        "-lm",
+        "-o",
+        "<WORK>/native"
+      ],
+      "sha256": "24db08f70dcbedb3a44e5ce05e70e215b6f694f347e8803681c021527a826268",
+      "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989"
+    },
+    "linux-trial": {
+      "command": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-D_XOPEN_SOURCE=700",
+        "<WORK>/draft/adapted.c",
+        "-lm",
+        "-o",
+        "<WORK>/trial"
+      ],
+      "sha256": "23cb817e380a53b333c48baba793229f052bac0f1b27f61b14aade8aa62e42f0",
+      "source_sha256": "71e703db660ba36673751680bfa65e43f286ef4244936a46720f2aa15cb3b647"
+    },
+    "qnx-native": {
+      "command": [
+        "qcc",
+        "-Vgcc_ntox86_64",
+        "-D_QNX_SOURCE",
+        "-std=c11",
+        "-O2",
+        "-D_XOPEN_SOURCE=700",
+        "<SOURCE>/examples/reading/reading.c",
+        "-lm",
+        "-o",
+        "<WORK>/payload/native"
+      ],
+      "sha256": "57dfd091dc24bf3417de0a45108a8e42c892ebca3e37843622943bb8a0781194",
+      "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989"
+    },
+    "qnx-trial": {
+      "command": [
+        "qcc",
+        "-Vgcc_ntox86_64",
+        "-D_QNX_SOURCE",
+        "-std=c11",
+        "-O2",
+        "-D_XOPEN_SOURCE=700",
+        "<WORK>/draft/adapted.c",
+        "-lm",
+        "-o",
+        "<WORK>/payload/trial"
+      ],
+      "sha256": "658ba85131249d9513f01266f190c27de7faf3dfa7c7d8cc6ef8eaad39751f20",
+      "source_sha256": "71e703db660ba36673751680bfa65e43f286ef4244936a46720f2aa15cb3b647"
+    }
+  }
+}

@@ -19,8 +19,43 @@ nav button[aria-pressed=true]{border-color:#116351;color:#073b32;background:#e0e
 details{margin:18px 0}summary{cursor:pointer;font-weight:650}h1{max-width:18ch}.scroll:focus-visible{outline-offset:0}
 @media(max-width:660px){main{padding:18px 12px 44px}nav button{padding:9px 7px;font-size:14px}.stat{min-width:100px;padding:12px}.stats{gap:6px}h2{font-size:21px}select{max-width:100%}.controls{align-items:flex-start}.scroll{max-width:100%}th,td{padding:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#jansson details code{overflow-wrap:anywhere}#jansson .stats{margin-top:22px}
+#jansson .stat{min-width:145px}#jansson .stat span{font-variant-numeric:tabular-nums}
+#jansson td:first-child small{display:block;font-size:14px}#jansson th{z-index:1}
+@media(max-width:730px){
+  #jansson .controls{gap:10px}#jansson .controls label{flex:1 1 155px;min-width:0}
+  #jansson .controls label:last-child{flex-basis:195px}
+  #jansson select{width:100%;min-width:0;font-size:16px;padding:9px 6px}#jansson .stat{flex:1 1 125px}
+  .scroll{max-height:65vh}table,tbody,tr{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;overflow-wrap:anywhere}
+  td:first-child{background:#dfeae2;max-width:none}td:first-child small{font-weight:650}
+  td[data-label]::before{content:attr(data-label);font-weight:600}
+  #jansson td:first-child::before{display:none}
+  #json td:first-child div{width:100%}
+}
 </style><main><header><h1>What changed on QNX?</h1><p class="intro">Inspect values returned by the original library and the approved C source. Every table is reconstructed from target captures.</p></header>
-<nav aria-label="Evidence views"><button data-view="config">TOML configuration</button><button data-view="json">JSON catalog</button><button data-view="bounds">Conversion limits</button><button data-view="message">QNX messaging</button><button data-view="fixed" hidden>Fixed output</button></nav>
+<nav aria-label="Evidence views"><button data-view="config">TOML configuration</button><button data-view="json">JSON catalog</button><button data-view="bounds">Conversion limits</button><button data-view="message">QNX messaging</button><button data-view="fixed" hidden>Fixed output</button><button data-view="jansson" hidden>Jansson documents</button></nav>
+<section id="jansson" hidden>
+<h2>Jansson 2.14 · One document per process</h2>
+<p class="intro">Separate bundled session on QNX OS 8.0.0 in x86-64 QEMU, with a Linux control. Each route reads the same documents. Totals below apply only to the selected route and system.</p>
+<div class="controls">
+<label>System<select id="jSystem"><option value="qnx">QNX 8.0.0</option><option value="linux">Linux control</option></select></label>
+<label>Reader<select id="jReader"><option value="cli">Upstream CLI</option><option value="file">json_loadf</option><option value="string">json_loads</option><option value="buffer">json_loadb</option></select></label>
+<label id="jStageLabel" hidden>Compare<select id="jStage"><option value="1">Stored value</option><option value="2">json_dumps</option><option value="3">json_dumpf</option></select></label>
+<label>Show<select id="jFilter"><option value="all">All documents</option><option value="different">Original differences</option><option value="finite">Valid documents</option><option value="controls">Negative controls</option></select></label>
+</div>
+<div class="stats" id="jStats" aria-live="polite"></div>
+<p id="jCount" aria-live="polite"></p>
+<div class="scroll" tabindex="0" aria-label="Jansson document comparison">
+<table><thead><tr><th>Document / input</th><th>Expected</th><th>Original</th><th>Adapted</th></tr></thead><tbody id="jRows"></tbody></table>
+</div>
+<p><small>Hexadecimal words show the exact binary64 bits. For CLI and serializer output, the verifier reads the emitted decimal back. A rejected input has no output word. Negative controls must fail for the expected reason.</small></p>
+<details><summary>Session identity and inputs</summary>
+<p>Upstream commit <code id="jCommit"></code><br>Manifest SHA-256 <code id="jManifest"></code></p>
+<p>Document numbers match the zero-based transcript IDs. Numeric rows show the value in <code>{"v": …, "tail": ["end", 17, true, null]}</code>. Syntax controls show the entire input. The exact reference uses round-to-nearest, ties-to-even.</p>
+</details>
+</section>
 <section id="fixed" hidden><h2>Identical binary64, different fixed output</h2><p id="formatSummary"></p>
 <div class="scroll" tabindex="0"><table><thead><tr><th>System</th><th>Native %f for 5e+22</th><th>Native %e control</th><th>Native %g control</th></tr></thead><tbody id="formatRows"></tbody></table></div><p>Scope: two pinned caller sites, dot radix, up to 18 fractional digits in the helper and six at the actual calls. Scientific and general notation are controls.</p></section>
 <section id="config" hidden><h2>Configuration replay</h2><p id="configSummary" class="intro"></p><div class="controls"><label>Configuration library<select id="cfgLib"><option>tomlc17</option><option>tomlc99</option></select></label><label>Find a decimal <input type="search" id="lookup" autocomplete="off"></label><label><input type="checkbox" id="only" checked> Show differences only</label></div>
@@ -36,7 +71,17 @@ details{margin:18px 0}summary{cursor:pointer;font-weight:650}h1{max-width:18ch}.
 <script>
 const evidence=/*EVIDENCE*/null;
 const get=id=>document.getElementById(id);
-function cell(parent,kind,value,cls){const element=document.createElement(kind);if(cls)element.className=cls;element.textContent=value;parent.appendChild(element);return element}
+function cell(parent,kind,value,cls){
+  const element=document.createElement(kind);
+  if(cls)element.className=cls;
+  element.textContent=value;
+  parent.appendChild(element);
+  if(kind==="td"&&parent.closest){
+    const heading=parent.closest("table").tHead.rows[0].cells[element.cellIndex];
+    element.dataset.label=heading.textContent;
+  }
+  return element;
+}
 function draw(){
 const lib=get("lib").value,g=get("group").value,f=get("filter").value;
 const rows=evidence.traces[lib].filter(r=>g==="all"||r[0]===g);
@@ -74,5 +119,59 @@ if(formatting){
   const r=formatting.results;
   get("formatSummary").textContent=formatting.comparisons_per_system+" comparisons per operating system. Original QNX differed on "+r.qnx.native_errors+"; the exact wrapper differed on "+r.qnx.candidate_errors+".";
   for(const platform of ["linux","qnx"]) tableRow("formatRows",[platform,...r[platform].fixed_e_g]);
+}
+if(evidence.jansson){
+  const session=evidence.jansson;
+  document.querySelector('[data-view="jansson"]').hidden=false;
+  get("jCommit").textContent=session.upstream;
+  get("jManifest").textContent=session.manifest;
+  function drawDocuments(){
+    const system=get("jSystem").value, reader=get("jReader").value, filter=get("jFilter").value;
+    get("jStageLabel").hidden=reader==="cli";
+    const stage=reader==="cli"?1:Number(get("jStage").value);
+    const rows=session.rows.map((row,id)=>{
+      function observed(arm){
+        const values=row[system][arm][reader];
+        return values[0]==="OK"?values[stage]:values[0];
+      }
+      return {id,input:row.input,expected:row.reference,finite:row.kind==="finite",
+              original:observed("native"),adapted:observed("candidate")};
+    });
+    const valid=rows.filter(r=>r.finite), controls=rows.filter(r=>!r.finite);
+    const stats=get("jStats");
+    stats.replaceChildren();
+    for(const [group,key,label] of [[valid,"original","Original correct"],[valid,"adapted","Adapted correct"],
+        [controls,"original","Original controls passed"],[controls,"adapted","Adapted controls passed"]]){
+      const stat=cell(stats,"div","","stat");
+      cell(stat,"span",group.filter(r=>r[key]===r.expected).length+" / "+group.length);
+      cell(stat,"div",label);
+    }
+    const different=valid.filter(r=>r.original!==r.expected);
+    const rejected=different.filter(r=>r.original==="OVERFLOW").length;
+    const shown=rows.filter(r=>filter==="all"||(filter==="different"&&r.original!==r.expected)||
+      (filter==="finite"&&r.finite)||(filter==="controls"&&!r.finite));
+    get("jCount").textContent="Original results on valid documents · "+(different.length-rejected)+
+      " wrong values · "+rejected+" rejected as overflow. Showing "+shown.length+" of "+rows.length+" documents.";
+    const body=get("jRows");
+    body.replaceChildren();
+    for(const row of shown){
+      const tr=cell(body,"tr","");
+      const input=cell(tr,"td","","long");
+      cell(input,"small","Document "+row.id);
+      cell(input,"code",row.input);
+      for(const [label,value] of [["Expected",row.expected],["Original",row.original],["Adapted",row.adapted]]){
+        const td=cell(tr,"td","",value===row.expected?"":"bad");
+        if(value==="OVERFLOW"||value==="SYNTAX"){
+          const reason=value==="OVERFLOW"?"overflow":"syntax";
+          cell(td,"span",(label==="Expected"?"Reject · ":"Rejected · ")+reason);
+        }else{
+          cell(td,"code",value);
+          if(value!==row.expected)cell(td,"div","Wrong value");
+        }
+      }
+    }
+  }
+  for(const id of ["jSystem","jReader","jStage","jFilter"])get(id).addEventListener("change",drawDocuments);
+  drawDocuments();
 }
 </script></html>

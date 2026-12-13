@@ -1,0 +1,13 @@
+{
+  "decision": "KEEP",
+  "manifest_sha256": "3114dc78e782e6d41f1b2b3d4ffa0ae1e561d1e08e9bd06115cbaa916fa1486e",
+  "mismatch_rows": {
+    "linux_native": [],
+    "linux_trial": [],
+    "qnx_native": [],
+    "qnx_trial": []
+  },
+  "project_sha256": "b58f0f897145a1c68329f7bb6aebc20b7c3f22b5e70a8154fa1eeac8acb76fbf",
+  "regressions": [],
+  "rows": 24
+}

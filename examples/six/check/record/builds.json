@@ -1,0 +1,2363 @@
+{
+  "a0": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "8231508343745e15276a02a38b4516d43120c384cd4cac763ef68f8bdc96236c",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "956d17803361c41a00b95ec15003059d020bfcfb6d5d76cb4c3d7f7b06150269",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "83532a14c13c6aebc7fc4fa8246878ced839086a66bbf33b5ff957c124b40810",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a"
+            },
+            "source_sha256": "27717c3f3ed45ebd5162ac1266a2f3c45cecfac257eb52364abf41a833f8f0e3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b06eec03667f7b0eb72469b3b7066731f2548f3231a302692810cd27b0bc00a2",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "9efd938c652c35629654119989bc1ae1eb6682cf6e6195989ee561dd0a3d8445",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2"
+            },
+            "source_sha256": "0369f081863c035940be55ebf886f2e60daa00a428035afde815b42599904b1f"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a5103ebeba9a938fdf019baed3e5edd6a5e20b5b4840fb9c3f8b68b6dba0e8ce",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26"
+            },
+            "source_sha256": "1d541cef11bc775e6c1a1ed15e4a99d489a46c5224408fa3a7ba520f142dbe91"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d063391d07d7138745aad9f08c50c9d6450e1a1c7ea4f84bfe674c52e14ff80d",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 16664
+      },
+      "qnx": {
+        "binary_sha256": "7056c453fb9a746813436e89700eac506fd3bc7d3be9bd4a3aa4bd6992b71cc3",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "863d8511a4c751e8bb79951068d77dd6d5ffff15344c5e51d0128b2f58a00b4f",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a611cc5f35ce64fbfee2a8dda9b674af87e243b807c48faa052eab800342f981",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a"
+            },
+            "source_sha256": "27717c3f3ed45ebd5162ac1266a2f3c45cecfac257eb52364abf41a833f8f0e3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b14fc8bf8e71610f3a9e5c0f1c90b9906c4211180555715bffe2ab10bf546c2a",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "28f5a78cb114540f2c8ee21d0552f52e22599296af3229336522e3254b585586",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2"
+            },
+            "source_sha256": "0369f081863c035940be55ebf886f2e60daa00a428035afde815b42599904b1f"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "1c4c2a9c57ad67b26813892b4c6252370d7f3ca069fbc517a6fd2d1dc8a8b12d",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26"
+            },
+            "source_sha256": "1d541cef11bc775e6c1a1ed15e4a99d489a46c5224408fa3a7ba520f142dbe91"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7ac917d175847698800484046c09f23bcd385fab0b30d6b9470cef14c2cfb719",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 9848
+      }
+    },
+    "mask": 0,
+    "patch_bytes": 0,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trace": false,
+    "tree_sha256": "221f94d8e80cb9c760b3a97a46af103076b67f18f2fdc1559467bf552fb02e3c"
+  },
+  "a10": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "1a064b9f03bf40f23df29458154f8f347ac7b50978e3ab96d5519e34335704fc",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "956d17803361c41a00b95ec15003059d020bfcfb6d5d76cb4c3d7f7b06150269",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7f57e7bed4a16d90cfc7611323fa4704c2af7f048e8a89a8a0801470d9c11179",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "0cd56f64d6197048fb99340ce8891373fb63a0f4fbed4181e7d2ec5ff9bf5e88"
+            },
+            "source_sha256": "870fecb65bf4caf86cc46886f084700ff65d0167d5c5f95d3128446a5bac2af6"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b06eec03667f7b0eb72469b3b7066731f2548f3231a302692810cd27b0bc00a2",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "1f941ef79b7614bbe7f6bfdb4ce5651bd1bfae71ed6002e7e1822b0dfed08c61",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "d3767bfd5a4ae1ef1311fa7e312974b6e123a0a5d10d683b172d00b2a9f2d86b"
+            },
+            "source_sha256": "b7e81c55ab5656fe68c303e3402367fb0a450072819c43602e3135c4ad7707b3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a5103ebeba9a938fdf019baed3e5edd6a5e20b5b4840fb9c3f8b68b6dba0e8ce",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26"
+            },
+            "source_sha256": "1d541cef11bc775e6c1a1ed15e4a99d489a46c5224408fa3a7ba520f142dbe91"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d063391d07d7138745aad9f08c50c9d6450e1a1c7ea4f84bfe674c52e14ff80d",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 21136
+      },
+      "qnx": {
+        "binary_sha256": "517c4e0e6448574f8bdb0a0f116ca9d0556491a8c82ed2b3e3d7a707cadd4eb3",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "863d8511a4c751e8bb79951068d77dd6d5ffff15344c5e51d0128b2f58a00b4f",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "2c6f7c94726ecea28795f991e6191c7851a438a9a410a49cd5b74098a855392e",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "0cd56f64d6197048fb99340ce8891373fb63a0f4fbed4181e7d2ec5ff9bf5e88"
+            },
+            "source_sha256": "870fecb65bf4caf86cc46886f084700ff65d0167d5c5f95d3128446a5bac2af6"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b14fc8bf8e71610f3a9e5c0f1c90b9906c4211180555715bffe2ab10bf546c2a",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "c44116fcf7b32347ef3845babaa71a4ed426eff46f978a17613cdb2ba864abd8",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "d3767bfd5a4ae1ef1311fa7e312974b6e123a0a5d10d683b172d00b2a9f2d86b"
+            },
+            "source_sha256": "b7e81c55ab5656fe68c303e3402367fb0a450072819c43602e3135c4ad7707b3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "1c4c2a9c57ad67b26813892b4c6252370d7f3ca069fbc517a6fd2d1dc8a8b12d",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26"
+            },
+            "source_sha256": "1d541cef11bc775e6c1a1ed15e4a99d489a46c5224408fa3a7ba520f142dbe91"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7ac917d175847698800484046c09f23bcd385fab0b30d6b9470cef14c2cfb719",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 18248
+      }
+    },
+    "mask": 10,
+    "patch_bytes": 574,
+    "patch_sha256": "9d253c35c37f988e8fb130238e1efb415406ba53965c4b11f88b29c7f6f74a28",
+    "trace": false,
+    "tree_sha256": "c888e3d15c62faec2c5447355a002ad8def53c4efb18f0cac42160ba93abf1c3"
+  },
+  "a18": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "ebaee038282bd64056d361de1c46d77d117a33f544c33e1e5b46d1cb5a3d582c",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "956d17803361c41a00b95ec15003059d020bfcfb6d5d76cb4c3d7f7b06150269",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7f57e7bed4a16d90cfc7611323fa4704c2af7f048e8a89a8a0801470d9c11179",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "0cd56f64d6197048fb99340ce8891373fb63a0f4fbed4181e7d2ec5ff9bf5e88"
+            },
+            "source_sha256": "870fecb65bf4caf86cc46886f084700ff65d0167d5c5f95d3128446a5bac2af6"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b06eec03667f7b0eb72469b3b7066731f2548f3231a302692810cd27b0bc00a2",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "9efd938c652c35629654119989bc1ae1eb6682cf6e6195989ee561dd0a3d8445",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2"
+            },
+            "source_sha256": "0369f081863c035940be55ebf886f2e60daa00a428035afde815b42599904b1f"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "21dd273ab713bdc6bf32bc496c521772693b4ac863f34609c93ababeca63f72d",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "9333eefce93a07a02258aff809982968b711dfdf0aac2bfc6a3148a5b2db0af8"
+            },
+            "source_sha256": "ce1299bb5b1ee18a3072e8e713df0e70fdc6bbdfeffbebda50a8252b7e94ea93"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d063391d07d7138745aad9f08c50c9d6450e1a1c7ea4f84bfe674c52e14ff80d",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 21136
+      },
+      "qnx": {
+        "binary_sha256": "f31cc40269fcb50a90632cef78efa0af166e2942b089b72259faac913ebe05bf",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "863d8511a4c751e8bb79951068d77dd6d5ffff15344c5e51d0128b2f58a00b4f",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "2c6f7c94726ecea28795f991e6191c7851a438a9a410a49cd5b74098a855392e",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "0cd56f64d6197048fb99340ce8891373fb63a0f4fbed4181e7d2ec5ff9bf5e88"
+            },
+            "source_sha256": "870fecb65bf4caf86cc46886f084700ff65d0167d5c5f95d3128446a5bac2af6"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b14fc8bf8e71610f3a9e5c0f1c90b9906c4211180555715bffe2ab10bf546c2a",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "28f5a78cb114540f2c8ee21d0552f52e22599296af3229336522e3254b585586",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2"
+            },
+            "source_sha256": "0369f081863c035940be55ebf886f2e60daa00a428035afde815b42599904b1f"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "9cdbd703eb6a69c9af63a2c9add33ff6d0216f5aa9d63f675a05b27bf76fddfe",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "9333eefce93a07a02258aff809982968b711dfdf0aac2bfc6a3148a5b2db0af8"
+            },
+            "source_sha256": "ce1299bb5b1ee18a3072e8e713df0e70fdc6bbdfeffbebda50a8252b7e94ea93"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7ac917d175847698800484046c09f23bcd385fab0b30d6b9470cef14c2cfb719",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 18248
+      }
+    },
+    "mask": 18,
+    "patch_bytes": 574,
+    "patch_sha256": "54c2ee4fd3083087e293eed5cdd867fec60cbd207975e0de4220df37f77a9648",
+    "trace": false,
+    "tree_sha256": "b4c0a9828ad39f49130e666e5decd72bbe3e450ddec6fd9962f283621dacf301"
+  },
+  "a24": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "40a333bd1677cbf798b34dfa2bc29ca415ccd25d6401b91eb6309333b4da10ce",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "956d17803361c41a00b95ec15003059d020bfcfb6d5d76cb4c3d7f7b06150269",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "83532a14c13c6aebc7fc4fa8246878ced839086a66bbf33b5ff957c124b40810",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a"
+            },
+            "source_sha256": "27717c3f3ed45ebd5162ac1266a2f3c45cecfac257eb52364abf41a833f8f0e3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b06eec03667f7b0eb72469b3b7066731f2548f3231a302692810cd27b0bc00a2",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "1f941ef79b7614bbe7f6bfdb4ce5651bd1bfae71ed6002e7e1822b0dfed08c61",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "d3767bfd5a4ae1ef1311fa7e312974b6e123a0a5d10d683b172d00b2a9f2d86b"
+            },
+            "source_sha256": "b7e81c55ab5656fe68c303e3402367fb0a450072819c43602e3135c4ad7707b3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "21dd273ab713bdc6bf32bc496c521772693b4ac863f34609c93ababeca63f72d",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "9333eefce93a07a02258aff809982968b711dfdf0aac2bfc6a3148a5b2db0af8"
+            },
+            "source_sha256": "ce1299bb5b1ee18a3072e8e713df0e70fdc6bbdfeffbebda50a8252b7e94ea93"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d063391d07d7138745aad9f08c50c9d6450e1a1c7ea4f84bfe674c52e14ff80d",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 21136
+      },
+      "qnx": {
+        "binary_sha256": "a956fe5f568b690e95a0bf039e2630b5c9daf0771d5d1244c5a5a3c0b5fdac8b",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "863d8511a4c751e8bb79951068d77dd6d5ffff15344c5e51d0128b2f58a00b4f",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a611cc5f35ce64fbfee2a8dda9b674af87e243b807c48faa052eab800342f981",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a"
+            },
+            "source_sha256": "27717c3f3ed45ebd5162ac1266a2f3c45cecfac257eb52364abf41a833f8f0e3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b14fc8bf8e71610f3a9e5c0f1c90b9906c4211180555715bffe2ab10bf546c2a",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "c44116fcf7b32347ef3845babaa71a4ed426eff46f978a17613cdb2ba864abd8",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "d3767bfd5a4ae1ef1311fa7e312974b6e123a0a5d10d683b172d00b2a9f2d86b"
+            },
+            "source_sha256": "b7e81c55ab5656fe68c303e3402367fb0a450072819c43602e3135c4ad7707b3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "9cdbd703eb6a69c9af63a2c9add33ff6d0216f5aa9d63f675a05b27bf76fddfe",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "9333eefce93a07a02258aff809982968b711dfdf0aac2bfc6a3148a5b2db0af8"
+            },
+            "source_sha256": "ce1299bb5b1ee18a3072e8e713df0e70fdc6bbdfeffbebda50a8252b7e94ea93"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7ac917d175847698800484046c09f23bcd385fab0b30d6b9470cef14c2cfb719",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 18248
+      }
+    },
+    "mask": 24,
+    "patch_bytes": 574,
+    "patch_sha256": "9158739ee9e4ac8c33b11d3fb7b11b7ff28fc7e15f643f6f54733dd9da97bd9b",
+    "trace": false,
+    "tree_sha256": "4aa2467a8f554dcbb7a907b7c2c1dc1bfcac4a78099d9536124b29be5023e5df"
+  },
+  "a26": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "f4652241db1e51f7d970a17d937d68510ab4113218b8e41d2af974a56492e135",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "956d17803361c41a00b95ec15003059d020bfcfb6d5d76cb4c3d7f7b06150269",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7f57e7bed4a16d90cfc7611323fa4704c2af7f048e8a89a8a0801470d9c11179",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "0cd56f64d6197048fb99340ce8891373fb63a0f4fbed4181e7d2ec5ff9bf5e88"
+            },
+            "source_sha256": "870fecb65bf4caf86cc46886f084700ff65d0167d5c5f95d3128446a5bac2af6"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b06eec03667f7b0eb72469b3b7066731f2548f3231a302692810cd27b0bc00a2",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "1f941ef79b7614bbe7f6bfdb4ce5651bd1bfae71ed6002e7e1822b0dfed08c61",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "d3767bfd5a4ae1ef1311fa7e312974b6e123a0a5d10d683b172d00b2a9f2d86b"
+            },
+            "source_sha256": "b7e81c55ab5656fe68c303e3402367fb0a450072819c43602e3135c4ad7707b3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "21dd273ab713bdc6bf32bc496c521772693b4ac863f34609c93ababeca63f72d",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "9333eefce93a07a02258aff809982968b711dfdf0aac2bfc6a3148a5b2db0af8"
+            },
+            "source_sha256": "ce1299bb5b1ee18a3072e8e713df0e70fdc6bbdfeffbebda50a8252b7e94ea93"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d063391d07d7138745aad9f08c50c9d6450e1a1c7ea4f84bfe674c52e14ff80d",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 25232
+      },
+      "qnx": {
+        "binary_sha256": "92b7a9333fc3630e24e76d5aa422a1590ebb83bf44d61c9e9626d150ef7347bd",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "863d8511a4c751e8bb79951068d77dd6d5ffff15344c5e51d0128b2f58a00b4f",
+            "preprocessing": {
+              "active_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43",
+              "headers": [],
+              "trial_sha256": "ce00566a593acbaff4e2b7f2620879bfb5f0398b1f48fcd82cf133ed60ac9d43"
+            },
+            "source_sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "2c6f7c94726ecea28795f991e6191c7851a438a9a410a49cd5b74098a855392e",
+            "preprocessing": {
+              "active_sha256": "36de8514c72587d5120d8fd68896598a6b136cb5f9b5f6d8edc115b4fda5585a",
+              "headers": [],
+              "trial_sha256": "0cd56f64d6197048fb99340ce8891373fb63a0f4fbed4181e7d2ec5ff9bf5e88"
+            },
+            "source_sha256": "870fecb65bf4caf86cc46886f084700ff65d0167d5c5f95d3128446a5bac2af6"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "b14fc8bf8e71610f3a9e5c0f1c90b9906c4211180555715bffe2ab10bf546c2a",
+            "preprocessing": {
+              "active_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db",
+              "headers": [],
+              "trial_sha256": "83e7391e088b88db016e21682cb41ee375607e5fac4571756646e9dc464720db"
+            },
+            "source_sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "c44116fcf7b32347ef3845babaa71a4ed426eff46f978a17613cdb2ba864abd8",
+            "preprocessing": {
+              "active_sha256": "67a71d72f144794fbb74aad992d1e9cfc062cb1b98a1c37accc5cb5752b26ea2",
+              "headers": [],
+              "trial_sha256": "d3767bfd5a4ae1ef1311fa7e312974b6e123a0a5d10d683b172d00b2a9f2d86b"
+            },
+            "source_sha256": "b7e81c55ab5656fe68c303e3402367fb0a450072819c43602e3135c4ad7707b3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "9cdbd703eb6a69c9af63a2c9add33ff6d0216f5aa9d63f675a05b27bf76fddfe",
+            "preprocessing": {
+              "active_sha256": "80affff30e6d720f5c6fcfdc1c3cd259bf19eb34cc2a5619f2a19e1848e5cd26",
+              "headers": [],
+              "trial_sha256": "9333eefce93a07a02258aff809982968b711dfdf0aac2bfc6a3148a5b2db0af8"
+            },
+            "source_sha256": "ce1299bb5b1ee18a3072e8e713df0e70fdc6bbdfeffbebda50a8252b7e94ea93"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7ac917d175847698800484046c09f23bcd385fab0b30d6b9470cef14c2cfb719",
+            "preprocessing": {
+              "active_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5",
+              "headers": [],
+              "trial_sha256": "4a4f666fbcb559f7e77ea2200fd61051a97e425f392d5941c37cead3636e8ca5"
+            },
+            "source_sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814"
+          }
+        ],
+        "size": 22368
+      }
+    },
+    "mask": 26,
+    "patch_bytes": 861,
+    "patch_sha256": "2baf21551b59d4eb642197e841c30afb86b1153357abac0beadf46ff58050d75",
+    "trace": false,
+    "tree_sha256": "ec4abcd5b629b3e06359c88a6eb1ff659f54da4f65c6be2f5f7fa9dabe7a1b29"
+  },
+  "t0": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "5c0653af9954b1315b9c2fd7629a59ebfab215d7064143140ea3aac4c9a94bb5",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a96aa2c2db993280fee0267024c144533b2700f306b82a3aaf91a301a54fb75e",
+            "preprocessing": null,
+            "source_sha256": "1c7abbeec5799040faae49b46568d0306bca54b977f800b3877c038362c8dcc3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "935cdd38bf8de3ca5f50d8e4687da89cc3aefc2c6077668d86f4604f543463d9",
+            "preprocessing": null,
+            "source_sha256": "63c83cfbfc5d0aea29ec4facb6c65cb19ac4d76722d498f42a86d6b281b17e4c"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "8d3e6a10c9e16eddf17aa6fdf4404f5e4b203ee85de250aa02979fc94f4eefd0",
+            "preprocessing": null,
+            "source_sha256": "7d70575d098694cf492036bed1ef9375e83acc0e829ef2afb755f510d3f8cf76"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "701c97eb184edbfe8018b0d74c6cb0951086b1136dfca337b73b0543b82a83dc",
+            "preprocessing": null,
+            "source_sha256": "3dd4b7ef6a738ffb0db67dbbee084bd2c5f49b782df3b745924013d6ca2c33ff"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a862927bd11adc785e0cd9f63c7c9352b038c0fa62354ac08228f810ed0f5dda",
+            "preprocessing": null,
+            "source_sha256": "0a49075e4112dcd05a02cfc6c510009da49bac7b9f0bcf6f0a7365e7e74fa0e3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "25676dc576c717e6200e5af1d48557227f79ed09a57b2788266bf986097e1caa",
+            "preprocessing": null,
+            "source_sha256": "e1343e241c9d16f53841d0012cf5851c973ba2e52d6304f0a06a2f7d60a918f6"
+          }
+        ],
+        "size": 33672
+      },
+      "qnx": {
+        "binary_sha256": "24cee8b0ffe516ce794fd6979ec394615ee0718e1ba2a5b685ce3db913618504",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "0151bc7df51b02975389fa5445cbdd4efffa22e20572f455fd8bec6ca135b6ad",
+            "preprocessing": null,
+            "source_sha256": "1c7abbeec5799040faae49b46568d0306bca54b977f800b3877c038362c8dcc3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "db88665e0b028eb31c5da3f7654f0cc613b67291813687160491118b4f58fab2",
+            "preprocessing": null,
+            "source_sha256": "63c83cfbfc5d0aea29ec4facb6c65cb19ac4d76722d498f42a86d6b281b17e4c"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "91fbf4599ef2dc1df469a22a2b23a4261ba2d071cb57c3a005bad679fbf2e25e",
+            "preprocessing": null,
+            "source_sha256": "7d70575d098694cf492036bed1ef9375e83acc0e829ef2afb755f510d3f8cf76"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "6a40a34746e75808ec6d84599a5c1436d1b06280fa2b0e44039cb9112d90dc6e",
+            "preprocessing": null,
+            "source_sha256": "3dd4b7ef6a738ffb0db67dbbee084bd2c5f49b782df3b745924013d6ca2c33ff"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "2e46c5a8f5e220ab6493cecb4405605448fbf70e87726ec0b0d2870c2aac735d",
+            "preprocessing": null,
+            "source_sha256": "0a49075e4112dcd05a02cfc6c510009da49bac7b9f0bcf6f0a7365e7e74fa0e3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d8cb4489da0d1cc95cfacd7343619ecada6bbcbc2b4dd4528f1d06c4df24796f",
+            "preprocessing": null,
+            "source_sha256": "e1343e241c9d16f53841d0012cf5851c973ba2e52d6304f0a06a2f7d60a918f6"
+          }
+        ],
+        "size": 35080
+      }
+    },
+    "mask": 0,
+    "patch_bytes": 5916,
+    "patch_sha256": "a2e885346a2ec3db981d19602646a06f38ef94379d5f1be116c7e16972aad239",
+    "trace": true,
+    "tree_sha256": "76605230e706b73cf527bafbeb9e6233bcf93d2d6fc4c2cc7402acfbbec7b924"
+  },
+  "t26": {
+    "arms": {
+      "linux": {
+        "binary_sha256": "46f12f170afd55e72a7dfe0b8fc03f0bbed61c1cafa9791f1cb39ae36c01bdde",
+        "exit": 0,
+        "link": [
+          "clang-17",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "7516aabae7ebb39262dff8879e0bc7e2894ee1bb7cd9ac3bf15b7cd6f911cb00",
+            "preprocessing": {
+              "active_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec",
+              "headers": [],
+              "trial_sha256": "3ceaab096e3d5f53a456d9fb6b7fffd881171a56b9b8178ce13098b908e2a0ec"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a96aa2c2db993280fee0267024c144533b2700f306b82a3aaf91a301a54fb75e",
+            "preprocessing": null,
+            "source_sha256": "1c7abbeec5799040faae49b46568d0306bca54b977f800b3877c038362c8dcc3"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "27342a8c910cfd9113132c503cfd4c615f7e4c2e40cff4c4359e40112a29f5f5",
+            "preprocessing": null,
+            "source_sha256": "558bbb0f484bf94ee29c7207493c7b7323055681ae4dbac391cdbcc9fef993f7"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "8d3e6a10c9e16eddf17aa6fdf4404f5e4b203ee85de250aa02979fc94f4eefd0",
+            "preprocessing": null,
+            "source_sha256": "7d70575d098694cf492036bed1ef9375e83acc0e829ef2afb755f510d3f8cf76"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "51b0c07224b1bf167840a425b0c32e347de60aec66923e66fbe3bf0ecb9707b3",
+            "preprocessing": null,
+            "source_sha256": "e0b63121481987bf4a835c7476f0932ea64c8e17e4a0f197463f18adc5ff7f08"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "edb9abaf02ae68387ae4f391728f28899d3261cbeff46189dee7696f5cceef1c",
+            "preprocessing": null,
+            "source_sha256": "9c570e2751d20b3919d0f8af7137d2de6fae001178cef830351cdbf0740d110a"
+          },
+          {
+            "command": [
+              "clang-17",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "25676dc576c717e6200e5af1d48557227f79ed09a57b2788266bf986097e1caa",
+            "preprocessing": null,
+            "source_sha256": "e1343e241c9d16f53841d0012cf5851c973ba2e52d6304f0a06a2f7d60a918f6"
+          }
+        ],
+        "size": 33672
+      },
+      "qnx": {
+        "binary_sha256": "ffa778540538ec9856d8ee774c832f2b9e6dd945d48e3557ffd930bddd6f5a9c",
+        "exit": 0,
+        "link": [
+          "qcc",
+          "-Vgcc_ntox86_64",
+          "-D_QNX_SOURCE",
+          "obj-0.o",
+          "obj-1.o",
+          "obj-2.o",
+          "obj-3.o",
+          "obj-4.o",
+          "obj-5.o",
+          "obj-6.o",
+          "-lm",
+          "-o",
+          "application"
+        ],
+        "objects": [
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-c",
+              "main.c",
+              "-o",
+              "obj-0.o"
+            ],
+            "exit": 0,
+            "object_sha256": "a7c32b3b3e7706aa209fe3d98fec8c91e1c4615b639285fdab6bb9e2a756a159",
+            "preprocessing": {
+              "active_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364",
+              "headers": [],
+              "trial_sha256": "0490223d0789ca0628c17a2efc44cd1d849b8547ef5c9e282fc8494ae0800364"
+            },
+            "source_sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel0.c",
+              "-o",
+              "obj-1.o"
+            ],
+            "exit": 0,
+            "object_sha256": "0151bc7df51b02975389fa5445cbdd4efffa22e20572f455fd8bec6ca135b6ad",
+            "preprocessing": null,
+            "source_sha256": "1c7abbeec5799040faae49b46568d0306bca54b977f800b3877c038362c8dcc3"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel1.c",
+              "-o",
+              "obj-2.o"
+            ],
+            "exit": 0,
+            "object_sha256": "ec6eaad804a9e028a012f93974d4c22ff6f8333ac2341bb5518b9dd7b28bc19e",
+            "preprocessing": null,
+            "source_sha256": "558bbb0f484bf94ee29c7207493c7b7323055681ae4dbac391cdbcc9fef993f7"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel2.c",
+              "-o",
+              "obj-3.o"
+            ],
+            "exit": 0,
+            "object_sha256": "91fbf4599ef2dc1df469a22a2b23a4261ba2d071cb57c3a005bad679fbf2e25e",
+            "preprocessing": null,
+            "source_sha256": "7d70575d098694cf492036bed1ef9375e83acc0e829ef2afb755f510d3f8cf76"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel3.c",
+              "-o",
+              "obj-4.o"
+            ],
+            "exit": 0,
+            "object_sha256": "19898058c9948b66b6fd88322002c886b45e3216982b7d71c0f94e1758d6e42a",
+            "preprocessing": null,
+            "source_sha256": "e0b63121481987bf4a835c7476f0932ea64c8e17e4a0f197463f18adc5ff7f08"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel4.c",
+              "-o",
+              "obj-5.o"
+            ],
+            "exit": 0,
+            "object_sha256": "48ab6de57f7ff86c6335045a631e20b2a0644d6e3983cf4285a86df0540d083a",
+            "preprocessing": null,
+            "source_sha256": "9c570e2751d20b3919d0f8af7137d2de6fae001178cef830351cdbf0740d110a"
+          },
+          {
+            "command": [
+              "qcc",
+              "-Vgcc_ntox86_64",
+              "-D_QNX_SOURCE",
+              "-std=c11",
+              "-O2",
+              "-D_XOPEN_SOURCE=700",
+              "-I.",
+              "-c",
+              "channel5.c",
+              "-o",
+              "obj-6.o"
+            ],
+            "exit": 0,
+            "object_sha256": "d8cb4489da0d1cc95cfacd7343619ecada6bbcbc2b4dd4528f1d06c4df24796f",
+            "preprocessing": null,
+            "source_sha256": "e1343e241c9d16f53841d0012cf5851c973ba2e52d6304f0a06a2f7d60a918f6"
+          }
+        ],
+        "size": 35080
+      }
+    },
+    "mask": 26,
+    "patch_bytes": 5916,
+    "patch_sha256": "57da7f8890cd5c41ead48762382d8109bda50367260cf30328e655fccaac3922",
+    "trace": true,
+    "tree_sha256": "e3d7d3ec00c05847db452b16689f6c61ab608b995ae957294b77e3c8125f756c"
+  }
+}

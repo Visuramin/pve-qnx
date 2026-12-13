@@ -1,0 +1,197 @@
+[
+  {
+    "defines": [],
+    "eligible": [],
+    "header_references": [],
+    "includes": [],
+    "path": "main.c",
+    "sha256": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1",
+    "sites": []
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "channel0.c",
+    "sha256": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "channel0",
+        "column": 12,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 74,
+        "id": 1,
+        "kind": "direct",
+        "line": 3,
+        "offset": 68,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "channel1.c",
+    "sha256": "27717c3f3ed45ebd5162ac1266a2f3c45cecfac257eb52364abf41a833f8f0e3",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "channel1",
+        "column": 12,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 74,
+        "id": 1,
+        "kind": "direct",
+        "line": 3,
+        "offset": 68,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "channel2.c",
+    "sha256": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "channel2",
+        "column": 12,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 74,
+        "id": 1,
+        "kind": "direct",
+        "line": 3,
+        "offset": 68,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "channel3.c",
+    "sha256": "0369f081863c035940be55ebf886f2e60daa00a428035afde815b42599904b1f",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "channel3",
+        "column": 12,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 74,
+        "id": 1,
+        "kind": "direct",
+        "line": 3,
+        "offset": 68,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "channel4.c",
+    "sha256": "1d541cef11bc775e6c1a1ed15e4a99d489a46c5224408fa3a7ba520f142dbe91",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "channel4",
+        "column": 12,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 74,
+        "id": 1,
+        "kind": "direct",
+        "line": 3,
+        "offset": 68,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "channel5.c",
+    "sha256": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "channel5",
+        "column": 12,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 74,
+        "id": 1,
+        "kind": "direct",
+        "line": 3,
+        "offset": 68,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  }
+]

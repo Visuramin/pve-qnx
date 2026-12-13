@@ -1,0 +1,1008 @@
+{
+  "contract": {
+    "argv": [
+      "-m"
+    ],
+    "negative": [
+      {
+        "exit": 0,
+        "input": "[10,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 10\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[11,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 11\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[12,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 12\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[13,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 13\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[14,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 14\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[15,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 15\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[16,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 16\nmemory leaks:\t0\n"
+      },
+      {
+        "exit": 0,
+        "input": "[17,]",
+        "stderr": "parse error: unallowed token at this point in JSON text\n",
+        "stdout": "array open '['\ninteger: 17\nmemory leaks:\t0\n"
+      }
+    ],
+    "policy": "terminal6-v1",
+    "rows": [
+      {
+        "input": "[14033746545.32788753509521484375,-353796.5000000000072759576141834259033203125]",
+        "stdout": "array open '['\ndouble: 1.40337e+10\ndouble: -353796\narray close ']'\n",
+        "words": [
+          "420a23cfd38a9f84",
+          "c115981200000000"
+        ]
+      },
+      {
+        "input": "[243641.49999999999954525264911353588104248046875,-163073115214.1759796142578125]",
+        "stdout": "array open '['\ndouble: 243642\ndouble: -1.63073e+11\narray close ']'\n",
+        "words": [
+          "410dbdcc00000000",
+          "c242fbf522271686"
+        ]
+      },
+      {
+        "input": "[45835550307.792819976806640625,730692.50000000000045474735088646411895751953125]",
+        "stdout": "array open '['\ndouble: 4.58356e+10\ndouble: 730692\narray close ']'\n",
+        "words": [
+          "42255805fcc795ec",
+          "41264c8900000000"
+        ]
+      },
+      {
+        "input": "[-829478.499999999998181010596454143524169921875,-9132907636.43584537506103515625]",
+        "stdout": "array open '['\ndouble: -829478\ndouble: -9.13291e+09\narray close ']'\n",
+        "words": [
+          "c129504d00000000",
+          "c20102e8e3a37c9c"
+        ]
+      },
+      {
+        "input": "[86169478419.77901458740234375,632618.5000000000582076609134674072265625]",
+        "stdout": "array open '['\ndouble: 8.61695e+10\ndouble: 632618\narray close ']'\n",
+        "words": [
+          "42341019e513c76e",
+          "41234e5500000000"
+        ]
+      },
+      {
+        "input": "[468012.49999999999636202119290828704833984375,-256042211673.6271820068359375]",
+        "stdout": "array open '['\ndouble: 468012\ndouble: -2.56042e+11\narray close ']'\n",
+        "words": [
+          "411c90b200000000",
+          "c24dcea70cacd048"
+        ]
+      },
+      {
+        "input": "[11448856777.11442089080810546875,-342364.50000000002910383045673370361328125]",
+        "stdout": "array open '['\ndouble: 1.14489e+10\ndouble: -342364\narray close ']'\n",
+        "words": [
+          "4205533d8648ea56",
+          "c114e57200000000"
+        ]
+      },
+      {
+        "input": "[518158.4999999999927240423858165740966796875,-42768269003.913394927978515625]",
+        "stdout": "array open '['\ndouble: 518158\ndouble: -4.27683e+10\narray close ']'\n",
+        "words": [
+          "411fa03a00000000",
+          "c223ea5ffd97d3a8"
+        ]
+      },
+      {
+        "input": "[32572892537.6894397735595703125,345961.50000000002910383045673370361328125]",
+        "stdout": "array open '['\ndouble: 3.25729e+10\ndouble: 345962\narray close ']'\n",
+        "words": [
+          "421e55fb95e6c1fc",
+          "41151da600000000"
+        ]
+      },
+      {
+        "input": "[-889498.499999999998181010596454143524169921875,-44744532779.881900787353515625]",
+        "stdout": "array open '['\ndouble: -889498\ndouble: -4.47445e+10\narray close ']'\n",
+        "words": [
+          "c12b253500000000",
+          "c224d5f6c657c388"
+        ]
+      },
+      {
+        "input": "[49796832483.808170318603515625,478823.5000000000009094947017729282379150390625]",
+        "stdout": "array open '['\ndouble: 4.97968e+10\ndouble: 478824\narray close ']'\n",
+        "words": [
+          "4227303eb9c79dc8",
+          "411d399e00000000"
+        ]
+      },
+      {
+        "input": "[636376.49999999999636202119290828704833984375,-60876768938.551746368408203125]",
+        "stdout": "array open '['\ndouble: 636376\ndouble: -6.08768e+10\narray close ']'\n",
+        "words": [
+          "41236bb100000000",
+          "c22c59138d551a7e"
+        ]
+      },
+      {
+        "input": "[204463846671.1876373291015625,-867062.50000000000045474735088646411895751953125]",
+        "stdout": "array open '['\ndouble: 2.04464e+11\ndouble: -867062\narray close ']'\n",
+        "words": [
+          "4247cd7f5a879804",
+          "c12a75ed00000000"
+        ]
+      },
+      {
+        "input": "[788997.4999999999417923390865325927734375,-66872777347.321308135986328125]",
+        "stdout": "array open '['\ndouble: 788998\ndouble: -6.68728e+10\narray close ']'\n",
+        "words": [
+          "4128140b00000000",
+          "c22f23db3506a482"
+        ]
+      },
+      {
+        "input": "[11844009186.42045497894287109375,518329.500000000001818989403545856475830078125]",
+        "stdout": "array open '['\ndouble: 1.1844e+10\ndouble: 518330\narray close ']'\n",
+        "words": [
+          "42060fa9e7135d18",
+          "411fa2e600000000"
+        ]
+      },
+      {
+        "input": "[-783415.4999999999417923390865325927734375,-127945922380.35048675537109375]",
+        "stdout": "array open '['\ndouble: -783416\ndouble: -1.27946e+11\narray close ']'\n",
+        "words": [
+          "c127e86f00000000",
+          "c23dca2bd74c59ba"
+        ]
+      },
+      {
+        "input": "[35131386174.653415679931640625,516656.500000000014551915228366851806640625]",
+        "stdout": "array open '['\ndouble: 3.51314e+10\ndouble: 516656\narray close ']'\n",
+        "words": [
+          "42205bfcd27d4e8c",
+          "411f88c200000000"
+        ]
+      },
+      {
+        "input": "[101687.4999999999990905052982270717620849609375,-10522723410.74145221710205078125]",
+        "stdout": "array open '['\ndouble: 101688\ndouble: -1.05227e+10\narray close ']'\n",
+        "words": [
+          "40f8d37800000000",
+          "c20399a02295ee7e"
+        ]
+      },
+      {
+        "input": "[31988595417.7499713897705078125,-269232.50000000000363797880709171295166015625]",
+        "stdout": "array open '['\ndouble: 3.19886e+10\ndouble: -269232\narray close ']'\n",
+        "words": [
+          "421dcaaceb66fff8",
+          "c1106ec200000000"
+        ]
+      },
+      {
+        "input": "[819476.499999999985448084771633148193359375,-13305975717.92270374298095703125]",
+        "stdout": "array open '['\ndouble: 819476\ndouble: -1.3306e+10\narray close ']'\n",
+        "words": [
+          "4129022900000000",
+          "c208c8c89d2f61b2"
+        ]
+      },
+      {
+        "input": "[117461079668.88208770751953125,736637.50000000000045474735088646411895751953125]",
+        "stdout": "array open '['\ndouble: 1.17461e+11\ndouble: 736638\narray close ']'\n",
+        "words": [
+          "423b5939d674e1d0",
+          "41267afb00000000"
+        ]
+      },
+      {
+        "input": "[-698976.4999999999990905052982270717620849609375,-126837180306.61225128173828125]",
+        "stdout": "array open '['\ndouble: -698976\ndouble: -1.26837e+11\narray close ']'\n",
+        "words": [
+          "c12554c100000000",
+          "c23d8815c7929cbc"
+        ]
+      },
+      {
+        "input": "[36083997182.157436370849609375,583153.5000000000582076609134674072265625]",
+        "stdout": "array open '['\ndouble: 3.6084e+10\ndouble: 583154\narray close ']'\n",
+        "words": [
+          "4220cd8c33fc509c",
+          "4121cbe300000000"
+        ]
+      },
+      {
+        "input": "[771526.49999999997089616954326629638671875,-11233922965.31101894378662109375]",
+        "stdout": "array open '['\ndouble: 771526\ndouble: -1.12339e+10\narray close ']'\n",
+        "words": [
+          "41278b8d00000000",
+          "c204ecc07caa7cf8"
+        ]
+      }
+    ],
+    "tail": "memory leaks:\t0\n"
+  },
+  "measurements": {
+    "sample-1": [
+      [
+        "1.40337e+10",
+        "-353796",
+        "420a23cfd38a9f84",
+        "c115981200000000"
+      ],
+      [
+        "243642",
+        "-1.63073e+11",
+        "410dbdcc00000000",
+        "c242fbf522271686"
+      ],
+      [
+        "4.58356e+10",
+        "730692",
+        "42255805fcc795ec",
+        "41264c8900000000"
+      ],
+      [
+        "-829478",
+        "-9.13291e+09",
+        "c129504d00000000",
+        "c20102e8e3a37c9c"
+      ],
+      [
+        "8.61695e+10",
+        "632618",
+        "42341019e513c76e",
+        "41234e5500000000"
+      ],
+      [
+        "468012",
+        "-2.56042e+11",
+        "411c90b200000000",
+        "c24dcea70cacd048"
+      ],
+      [
+        "1.14489e+10",
+        "-342364",
+        "4205533d8648ea56",
+        "c114e57200000000"
+      ],
+      [
+        "518158",
+        "-4.27683e+10",
+        "411fa03a00000000",
+        "c223ea5ffd97d3a8"
+      ],
+      [
+        "3.25729e+10",
+        "345962",
+        "421e55fb95e6c1fc",
+        "41151da600000000"
+      ],
+      [
+        "-889498",
+        "-4.47445e+10",
+        "c12b253500000000",
+        "c224d5f6c657c388"
+      ],
+      [
+        "4.97968e+10",
+        "478824",
+        "4227303eb9c79dc8",
+        "411d399e00000000"
+      ],
+      [
+        "636376",
+        "-6.08768e+10",
+        "41236bb100000000",
+        "c22c59138d551a7e"
+      ],
+      [
+        "2.04464e+11",
+        "-867062",
+        "4247cd7f5a879804",
+        "c12a75ed00000000"
+      ],
+      [
+        "788998",
+        "-6.68728e+10",
+        "4128140b00000000",
+        "c22f23db3506a482"
+      ],
+      [
+        "1.1844e+10",
+        "518330",
+        "42060fa9e7135d18",
+        "411fa2e600000000"
+      ],
+      [
+        "-783416",
+        "-1.27946e+11",
+        "c127e86f00000000",
+        "c23dca2bd74c59ba"
+      ],
+      [
+        "3.51314e+10",
+        "516656",
+        "42205bfcd27d4e8c",
+        "411f88c200000000"
+      ],
+      [
+        "101688",
+        "-1.05227e+10",
+        "40f8d37800000000",
+        "c20399a02295ee7e"
+      ],
+      [
+        "3.19886e+10",
+        "-269232",
+        "421dcaaceb66fff8",
+        "c1106ec200000000"
+      ],
+      [
+        "819476",
+        "-1.3306e+10",
+        "4129022900000000",
+        "c208c8c89d2f61b2"
+      ],
+      [
+        "1.17461e+11",
+        "736638",
+        "423b5939d674e1d0",
+        "41267afb00000000"
+      ],
+      [
+        "-698976",
+        "-1.26837e+11",
+        "c12554c100000000",
+        "c23d8815c7929cbc"
+      ],
+      [
+        "3.6084e+10",
+        "583154",
+        "4220cd8c33fc509c",
+        "4121cbe300000000"
+      ],
+      [
+        "771526",
+        "-1.12339e+10",
+        "41278b8d00000000",
+        "c204ecc07caa7cf8"
+      ]
+    ],
+    "sample-2": [
+      [
+        "1.40337e+10",
+        "-353797",
+        "420a23cfd38a9f83",
+        "c115981200000000"
+      ],
+      [
+        "243642",
+        "-1.63073e+11",
+        "410dbdcc00000000",
+        "c242fbf522271687"
+      ],
+      [
+        "4.58356e+10",
+        "730693",
+        "42255805fcc795ed",
+        "41264c8900000000"
+      ],
+      [
+        "-829479",
+        "-9.13291e+09",
+        "c129504d00000000",
+        "c20102e8e3a37c9c"
+      ],
+      [
+        "8.61695e+10",
+        "632619",
+        "42341019e513c76d",
+        "41234e5500000000"
+      ],
+      [
+        "468012",
+        "-2.56042e+11",
+        "411c90b1ffffffff",
+        "c24dcea70cacd049"
+      ],
+      [
+        "1.14489e+10",
+        "-342364",
+        "4205533d8648ea55",
+        "c114e571ffffffff"
+      ],
+      [
+        "518158",
+        "-4.27683e+10",
+        "411fa039ffffffff",
+        "c223ea5ffd97d3a8"
+      ],
+      [
+        "3.25729e+10",
+        "345962",
+        "421e55fb95e6c1fb",
+        "41151da600000000"
+      ],
+      [
+        "-889498",
+        "-4.47445e+10",
+        "c12b2534ffffffff",
+        "c224d5f6c657c388"
+      ],
+      [
+        "4.97968e+10",
+        "478823",
+        "4227303eb9c79dc8",
+        "411d399dffffffff"
+      ],
+      [
+        "636377",
+        "-6.08768e+10",
+        "41236bb100000000",
+        "c22c59138d551a7e"
+      ],
+      [
+        "2.04464e+11",
+        "-867063",
+        "4247cd7f5a879805",
+        "c12a75ed00000000"
+      ],
+      [
+        "788997",
+        "-6.68728e+10",
+        "4128140affffffff",
+        "c22f23db3506a482"
+      ],
+      [
+        "1.1844e+10",
+        "518329",
+        "42060fa9e7135d17",
+        "411fa2e5ffffffff"
+      ],
+      [
+        "-783415",
+        "-1.27946e+11",
+        "c127e86effffffff",
+        "c23dca2bd74c59ba"
+      ],
+      [
+        "3.51314e+10",
+        "516657",
+        "42205bfcd27d4e8c",
+        "411f88c200000000"
+      ],
+      [
+        "101687",
+        "-1.05227e+10",
+        "40f8d377ffffffff",
+        "c20399a02295ee7f"
+      ],
+      [
+        "3.19886e+10",
+        "-269233",
+        "421dcaaceb66fff8",
+        "c1106ec200000000"
+      ],
+      [
+        "819476",
+        "-1.3306e+10",
+        "41290228ffffffff",
+        "c208c8c89d2f61b3"
+      ],
+      [
+        "1.17461e+11",
+        "736637",
+        "423b5939d674e1d1",
+        "41267afaffffffff"
+      ],
+      [
+        "-698976",
+        "-1.26837e+11",
+        "c12554c0ffffffff",
+        "c23d8815c7929cbd"
+      ],
+      [
+        "3.6084e+10",
+        "583154",
+        "4220cd8c33fc509c",
+        "4121cbe300000000"
+      ],
+      [
+        "771526",
+        "-1.12339e+10",
+        "41278b8cffffffff",
+        "c204ecc07caa7cf8"
+      ]
+    ],
+    "sample-3": [
+      [
+        "1.40337e+10",
+        "-353797",
+        "420a23cfd38a9f84",
+        "c115981200000000"
+      ],
+      [
+        "243642",
+        "-1.63073e+11",
+        "410dbdcc00000000",
+        "c242fbf522271686"
+      ],
+      [
+        "4.58356e+10",
+        "730693",
+        "42255805fcc795ec",
+        "41264c8900000000"
+      ],
+      [
+        "-829479",
+        "-9.13291e+09",
+        "c129504d00000000",
+        "c20102e8e3a37c9c"
+      ],
+      [
+        "8.61695e+10",
+        "632619",
+        "42341019e513c76e",
+        "41234e5500000000"
+      ],
+      [
+        "468013",
+        "-2.56042e+11",
+        "411c90b200000000",
+        "c24dcea70cacd048"
+      ],
+      [
+        "1.14489e+10",
+        "-342365",
+        "4205533d8648ea56",
+        "c114e57200000000"
+      ],
+      [
+        "518159",
+        "-4.27683e+10",
+        "411fa03a00000000",
+        "c223ea5ffd97d3a8"
+      ],
+      [
+        "3.25729e+10",
+        "345962",
+        "421e55fb95e6c1fc",
+        "41151da600000000"
+      ],
+      [
+        "-889499",
+        "-4.47445e+10",
+        "c12b253500000000",
+        "c224d5f6c657c388"
+      ],
+      [
+        "4.97968e+10",
+        "478824",
+        "4227303eb9c79dc8",
+        "411d399e00000000"
+      ],
+      [
+        "636377",
+        "-6.08768e+10",
+        "41236bb100000000",
+        "c22c59138d551a7e"
+      ],
+      [
+        "2.04464e+11",
+        "-867063",
+        "4247cd7f5a879804",
+        "c12a75ed00000000"
+      ],
+      [
+        "788998",
+        "-6.68728e+10",
+        "4128140b00000000",
+        "c22f23db3506a482"
+      ],
+      [
+        "1.1844e+10",
+        "518330",
+        "42060fa9e7135d18",
+        "411fa2e600000000"
+      ],
+      [
+        "-783416",
+        "-1.27946e+11",
+        "c127e86f00000000",
+        "c23dca2bd74c59ba"
+      ],
+      [
+        "3.51314e+10",
+        "516657",
+        "42205bfcd27d4e8c",
+        "411f88c200000000"
+      ],
+      [
+        "101688",
+        "-1.05227e+10",
+        "40f8d37800000000",
+        "c20399a02295ee7e"
+      ],
+      [
+        "3.19886e+10",
+        "-269233",
+        "421dcaaceb66fff8",
+        "c1106ec200000000"
+      ],
+      [
+        "819477",
+        "-1.3306e+10",
+        "4129022900000000",
+        "c208c8c89d2f61b2"
+      ],
+      [
+        "1.17461e+11",
+        "736638",
+        "423b5939d674e1d0",
+        "41267afb00000000"
+      ],
+      [
+        "-698977",
+        "-1.26837e+11",
+        "c12554c100000000",
+        "c23d8815c7929cbc"
+      ],
+      [
+        "3.6084e+10",
+        "583154",
+        "4220cd8c33fc509c",
+        "4121cbe300000000"
+      ],
+      [
+        "771527",
+        "-1.12339e+10",
+        "41278b8d00000000",
+        "c204ecc07caa7cf8"
+      ]
+    ],
+    "sample-4": [
+      [
+        "1.40337e+10",
+        "-353796",
+        "420a23cfd38a9f83",
+        "c115981200000000"
+      ],
+      [
+        "243642",
+        "-1.63073e+11",
+        "410dbdcc00000000",
+        "c242fbf522271687"
+      ],
+      [
+        "4.58356e+10",
+        "730692",
+        "42255805fcc795ed",
+        "41264c8900000000"
+      ],
+      [
+        "-829478",
+        "-9.13291e+09",
+        "c129504d00000000",
+        "c20102e8e3a37c9c"
+      ],
+      [
+        "8.61695e+10",
+        "632618",
+        "42341019e513c76d",
+        "41234e5500000000"
+      ],
+      [
+        "468012",
+        "-2.56042e+11",
+        "411c90b1ffffffff",
+        "c24dcea70cacd049"
+      ],
+      [
+        "1.14489e+10",
+        "-342364",
+        "4205533d8648ea55",
+        "c114e571ffffffff"
+      ],
+      [
+        "518158",
+        "-4.27683e+10",
+        "411fa039ffffffff",
+        "c223ea5ffd97d3a8"
+      ],
+      [
+        "3.25729e+10",
+        "345962",
+        "421e55fb95e6c1fb",
+        "41151da600000000"
+      ],
+      [
+        "-889498",
+        "-4.47445e+10",
+        "c12b2534ffffffff",
+        "c224d5f6c657c388"
+      ],
+      [
+        "4.97968e+10",
+        "478823",
+        "4227303eb9c79dc8",
+        "411d399dffffffff"
+      ],
+      [
+        "636376",
+        "-6.08768e+10",
+        "41236bb100000000",
+        "c22c59138d551a7e"
+      ],
+      [
+        "2.04464e+11",
+        "-867062",
+        "4247cd7f5a879805",
+        "c12a75ed00000000"
+      ],
+      [
+        "788997",
+        "-6.68728e+10",
+        "4128140affffffff",
+        "c22f23db3506a482"
+      ],
+      [
+        "1.1844e+10",
+        "518329",
+        "42060fa9e7135d17",
+        "411fa2e5ffffffff"
+      ],
+      [
+        "-783415",
+        "-1.27946e+11",
+        "c127e86effffffff",
+        "c23dca2bd74c59ba"
+      ],
+      [
+        "3.51314e+10",
+        "516656",
+        "42205bfcd27d4e8c",
+        "411f88c200000000"
+      ],
+      [
+        "101687",
+        "-1.05227e+10",
+        "40f8d377ffffffff",
+        "c20399a02295ee7f"
+      ],
+      [
+        "3.19886e+10",
+        "-269232",
+        "421dcaaceb66fff8",
+        "c1106ec200000000"
+      ],
+      [
+        "819476",
+        "-1.3306e+10",
+        "41290228ffffffff",
+        "c208c8c89d2f61b3"
+      ],
+      [
+        "1.17461e+11",
+        "736637",
+        "423b5939d674e1d1",
+        "41267afaffffffff"
+      ],
+      [
+        "-698976",
+        "-1.26837e+11",
+        "c12554c0ffffffff",
+        "c23d8815c7929cbd"
+      ],
+      [
+        "3.6084e+10",
+        "583154",
+        "4220cd8c33fc509c",
+        "4121cbe300000000"
+      ],
+      [
+        "771526",
+        "-1.12339e+10",
+        "41278b8cffffffff",
+        "c204ecc07caa7cf8"
+      ]
+    ]
+  },
+  "streams": {
+    "linux": {
+      "a0": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a1": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a2": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a3": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a4": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a5": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a6": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a7": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a8": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a9": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a10": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a11": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      }
+    },
+    "qnx": {
+      "a0": {
+        "sample": "sample-2",
+        "normal_sha256": "bb147fb42410d8e76538b05be049056a6e8d9482c2e14011dcfd533b5929ce45",
+        "traced_sha256": "7b4189b12d5aae06b46f190797218c3686b195a77add6b7b542ac725b0869451"
+      },
+      "a1": {
+        "sample": "sample-3",
+        "normal_sha256": "c8e7b5a9d2b272c39fa93c644ddb87a8c0b94940c8fb2a0923c665c22d08b89e",
+        "traced_sha256": "5e33de896b84e8a8ed526ed07ca8a0cdca6bd737076597af9e432735b5239d08"
+      },
+      "a2": {
+        "sample": "sample-2",
+        "normal_sha256": "bb147fb42410d8e76538b05be049056a6e8d9482c2e14011dcfd533b5929ce45",
+        "traced_sha256": "7b4189b12d5aae06b46f190797218c3686b195a77add6b7b542ac725b0869451"
+      },
+      "a3": {
+        "sample": "sample-3",
+        "normal_sha256": "c8e7b5a9d2b272c39fa93c644ddb87a8c0b94940c8fb2a0923c665c22d08b89e",
+        "traced_sha256": "5e33de896b84e8a8ed526ed07ca8a0cdca6bd737076597af9e432735b5239d08"
+      },
+      "a4": {
+        "sample": "sample-4",
+        "normal_sha256": "7f5cdb1cd57ed4b4ecd93b53431b2ffe03bea07722b23020ad4bd7c905499633",
+        "traced_sha256": "dbcc354491ccf239e9730d25311914d72f77a237498a6d991b2e9ccbfb719063"
+      },
+      "a5": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a6": {
+        "sample": "sample-4",
+        "normal_sha256": "7f5cdb1cd57ed4b4ecd93b53431b2ffe03bea07722b23020ad4bd7c905499633",
+        "traced_sha256": "dbcc354491ccf239e9730d25311914d72f77a237498a6d991b2e9ccbfb719063"
+      },
+      "a7": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a8": {
+        "sample": "sample-4",
+        "normal_sha256": "7f5cdb1cd57ed4b4ecd93b53431b2ffe03bea07722b23020ad4bd7c905499633",
+        "traced_sha256": "dbcc354491ccf239e9730d25311914d72f77a237498a6d991b2e9ccbfb719063"
+      },
+      "a9": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      },
+      "a10": {
+        "sample": "sample-4",
+        "normal_sha256": "7f5cdb1cd57ed4b4ecd93b53431b2ffe03bea07722b23020ad4bd7c905499633",
+        "traced_sha256": "dbcc354491ccf239e9730d25311914d72f77a237498a6d991b2e9ccbfb719063"
+      },
+      "a11": {
+        "sample": "sample-1",
+        "normal_sha256": "216a5946dd7ecfd34fb48149d405de1d0d43c382e79ced81f83fb3621e6b253a",
+        "traced_sha256": "af072743dc520da343b005a9f2494245839834cb5f0be5914110b6819e28c16b"
+      }
+    }
+  },
+  "error_responses": [
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 10\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 11\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 12\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 13\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 14\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 15\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 16\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    },
+    {
+      "exit": 0,
+      "stdout": "array open '['\ninteger: 17\nmemory leaks:\t0\n",
+      "stderr": "parse error: unallowed token at this point in JSON text\n"
+    }
+  ],
+  "contract_sha256": "37bd26917dfd4aa592725471598592a4e04b5810d6cdb4582dcddcf3a0f10940"
+}

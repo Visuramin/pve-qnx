@@ -1,0 +1,62 @@
+[
+  {
+    "caller": "channel0",
+    "column": 12,
+    "key": "fbdfd24e5a0ceb77f63af4d3bc7bc849b0f2f02ab7b2e882d3715922af1f19e6",
+    "kind": "direct",
+    "line": 3,
+    "local": 1,
+    "path": "channel0.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "channel1",
+    "column": 12,
+    "key": "a33eb7161d1f70199549f9cda542529d9b35e377cbeda9067243a4d294fb019e",
+    "kind": "direct",
+    "line": 3,
+    "local": 1,
+    "path": "channel1.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "channel2",
+    "column": 12,
+    "key": "d33d46e31117f12b79ddec51d0ed4786f47760927b74bd6f4a56a04dc0304f12",
+    "kind": "direct",
+    "line": 3,
+    "local": 1,
+    "path": "channel2.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "channel3",
+    "column": 12,
+    "key": "0b5ebdd66f7f69ea839a85ba161413cc9472f9a246a8aa79c6555f80a3c034f7",
+    "kind": "direct",
+    "line": 3,
+    "local": 1,
+    "path": "channel3.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "channel4",
+    "column": 12,
+    "key": "199308f84423c6036c6db08fc24c2bf40da20ecde2e3cee15c6405fd5a0f8a71",
+    "kind": "direct",
+    "line": 3,
+    "local": 1,
+    "path": "channel4.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "channel5",
+    "column": 12,
+    "key": "5fcabfb2bbdd80ebd83cd733a9b403e7dcd835a6704f8656cfb6804c920ba8ad",
+    "kind": "direct",
+    "line": 3,
+    "local": 1,
+    "path": "channel5.c",
+    "token": "strtod"
+  }
+]

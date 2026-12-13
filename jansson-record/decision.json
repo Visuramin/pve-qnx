@@ -1,6 +1,6 @@
 {
   "decision": "ACCEPT",
-  "manifest_sha256": "d321477affb069673e96fee26fd2e4a3265b5a7d9c118a0a107750581ec3a4d2",
+  "manifest_sha256": "863b2d9840300d76b266008f7e453018b0ff008cee664bfac9159dde5277072c",
   "os": {
     "linux": {
       "arms": {

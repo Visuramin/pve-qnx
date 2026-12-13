@@ -1,0 +1,26 @@
+{
+  "linux-decimal": {
+    "binary": "00335bfd8bee4f2773a28387d8675f12cbb7925237ffcb7ee15ad520732a00e0",
+    "output": "9267c363ceb6c2103eaefb5d4b9193ffcce54d3704e4b498c74789fe7b374ee6"
+  },
+  "linux-fixed": {
+    "binary": "c50a62c44414f2a12a050db0de540d33822f87a7de9529011b8bd9e759f9c9b8",
+    "output": "9267c363ceb6c2103eaefb5d4b9193ffcce54d3704e4b498c74789fe7b374ee6"
+  },
+  "linux-guards": {
+    "binary": "d0b1b573e1b59d5c475ccd81ec64a0cd426bc8bfa407c7457e876e00b6e0ab3f",
+    "output": "eff8361aa017aeaa4705e53e8137da86cbf0da3a28b2050e80ae7f588923b6e5"
+  },
+  "qnx-decimal": {
+    "binary": "e8d2ce40eb0e685826e5ec7cfa175b41a0a9f5079afde88a0f2c926c25171e9e",
+    "output": "dc2f41e567d84d888e8c6a714af15e80afc3da740c9ebf7b6a855398fadae69d"
+  },
+  "qnx-fixed": {
+    "binary": "6fe3d7186297bd7baa4b5ab6c2341ede7b5367e8a332f7fa00554d7bc272d7f5",
+    "output": "32c40c6bb526932b860beedb319b1edd203f75e49933ce3ab1713c936b208892"
+  },
+  "qnx-guards": {
+    "binary": "1e833dbdba6d37059d78c4fcb1ace02edb2af3c20cf788852123847a234c8203",
+    "output": "eff8361aa017aeaa4705e53e8137da86cbf0da3a28b2050e80ae7f588923b6e5"
+  }
+}

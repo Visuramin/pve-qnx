@@ -1,0 +1,26 @@
+{
+  "linux_native": {
+    "binary_sha256": "2b970ce8d58a760792a4303e50efb83f09d99cc31ba2ee7a0f65d8335761521f",
+    "exit": 0,
+    "input_sha256": "961696d136d67bfc3d77fa456c4afbf181991dd45fea6e6d43da0e2da226564b",
+    "output_sha256": "89e7c549da5649edab4a4aad7c59dfd139c498b3a0f0bd96db267e1298d88664"
+  },
+  "linux_trial": {
+    "binary_sha256": "f488c825bc5b0438ffca768e2aed556f18d4e1c5912cb03c058dd6aaccf1079e",
+    "exit": 0,
+    "input_sha256": "961696d136d67bfc3d77fa456c4afbf181991dd45fea6e6d43da0e2da226564b",
+    "output_sha256": "89e7c549da5649edab4a4aad7c59dfd139c498b3a0f0bd96db267e1298d88664"
+  },
+  "qnx_native": {
+    "binary_sha256": "55279f1b5fd70fbc897901d342289c85504c2e6e2e5d1e596d56293c16db3f4d",
+    "exit": 0,
+    "input_sha256": "961696d136d67bfc3d77fa456c4afbf181991dd45fea6e6d43da0e2da226564b",
+    "output_sha256": "c256d0e30c5adcb0b488a9501cf400a7ba7745cb22f99bd8e26ccec5ccf6142c"
+  },
+  "qnx_trial": {
+    "binary_sha256": "d29d98cda21511e0841042a31a76750cbe90802c5f2a3dd59154a45968b9f58f",
+    "exit": 0,
+    "input_sha256": "961696d136d67bfc3d77fa456c4afbf181991dd45fea6e6d43da0e2da226564b",
+    "output_sha256": "e78e80afd5d3e477d965368a27b372714b0ef5f842f6eec24b6e1a03837e8ee9"
+  }
+}

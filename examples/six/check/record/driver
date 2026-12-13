@@ -1,0 +1,14 @@
+set -eu
+export LC_ALL=C TZ=UTC0 JSON_REAL_PRECISION=17 HASHSEED=1
+i=0
+while IFS= read -r line; do
+    printf '%s\n' "$line" > sample
+    rc=0
+    printf '\n@pve-row %d\n' "$i"
+    ./"$1"  < sample 2> stream || rc=$?
+    printf '\n@pve-err %d\n' "$rc"
+    if test -s stream; then cat stream; fi
+    printf '\n@pve-file\n'
+    i=$((i+1))
+done < inputs
+test "$i" -eq 16

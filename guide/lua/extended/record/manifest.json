@@ -1,0 +1,35 @@
+{
+  "engine": {
+    "LICENSE": "2af7fbe61f8058effb04caaa5e5c70876f9519964849f19b56867fb65d32d837",
+    "guide/lua/decimal-plan.json": "d77d0090f03572218d4f72fa1762d8ab078865a08aa61a4928fab63893d11fcf",
+    "guide/lua/extended/cases.py": "cae46606a63cf5578aeadfd91403b5d185f50cc7f5c0e2238f3e28cc234254ce",
+    "guide/lua/extended/guards.c": "74e3ef7c046b492e05f3cba754d321a99889d3935856f3432f4c30de15e3ac0f",
+    "guide/lua/extended/lua_decimal_format.h": "f350b3252330ebc64af3616862bca3abd14d0f4282f9a57cfe4983472a3d7e69",
+    "guide/lua/extended/plan.json": "0bf718e5bc5caa980fd7ee13a0400f9edd5251c33e331c5754c15d9fc653f9e0",
+    "guide/lua/extended/qualify.py": "fdb09a9f60e77fb1ab4aed4f3bb22aa1de86bd14f3482757a4a47b3ead5455a4",
+    "guide/lua/fixed/guards.c": "b3c8c9f29eb692436a4dcbfb64ecfec2ea5e7b2812ebbe36a48a735a40877038",
+    "guide/lua/fixed/lua_fixed.h": "7e77f405d5ae0420aada7a0a1a51b97f4fe41886fe5946e264b9fa2ab80b5a3c",
+    "guide/lua/fixed/plan.json": "6e64842cf9eba2ee1eac25d7a065c61c0d958acfb47b0f986cb190572f3e6124",
+    "guide/lua/fixed/qualify.py": "3b47ec3bba713c84f9e552b2f2fdd211f66f0a25c634015bfc56a7c45c434775",
+    "guide/lua/fixed/record/build.json": "b9757adbee1341e38aa427c1e42743ee9572d8a2f1ff32ef4edcb2e42a804da8",
+    "guide/lua/qualify_decimal.py": "69e55cb9cc11f4db572a75580dde200d2281995ba7ab8aa74158d895d290ff93",
+    "portlab/target.py": "72abea6027f343662bff50a50e9ef52c6d8665913819df664b4a1a2facc66648",
+    "qualification/cases.py": "6b84f1de1d9768ef25f901391bb09d70cc1b5e10ac4832412e0ad359251d0d55",
+    "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "qualification/fixed.h": "bfdd3f19b3a7e46cf6b1c76369dc7eea9cce1683c336a0222de860ec06f54a20"
+  },
+  "files": {
+    "build.json": "5ac1500de3d87896c14e463ddf69f93ec2fa62e6569b4380836c8cdb7cc9ac63",
+    "executions.json": "15caa77d2d5b43805674b41c5e4681a931f963ac9f233ac674c53fa80da4df1f",
+    "extended.patch": "db3347b22c73b79419be8f76d0fb367cd7ad91ff52ab0bbc1b7116f4fba7bc84",
+    "fixed.patch": "e3e13f1f311a09e8f8d3e450ab06094d81f206e8082ba16869ee1d5b79f61513",
+    "identity.txt": "943e51f9e69610216f67d998a023e6169d9d8f4305f5ee8767c3eea5c97ef012",
+    "inputs": "cc00fd8508c079cf24979c137e540415cba90b7a34b266ad848f17acffd42b1a",
+    "linux-extended.txt": "88266f070d1ab6c288f781e5634b6b9c2a554b1e5f0da0f34f4f7605270bf8ed",
+    "linux-fixed.txt": "8c3c2b171a37e03d03fe37610ce6694887e0139c174b67184b610413a1a0bdcc",
+    "linux-guards.txt": "40f70b5783f4917c5c0298e635186f686939b67faa8e83059473552f1c85785b",
+    "qnx-extended.txt": "a9e51564a62a25eda6d7170f2c66afa18d9bba26bcffddda828349ab31ddd0b6",
+    "qnx-fixed.txt": "9897532067c168c1d48419d16caf778ed08b0708ef3d58db8c302d76351010bf",
+    "qnx-guards.txt": "f66fdb718414745c13f88528a3021c6302514bfa29b8970a1e2ca1a990c11a91"
+  }
+}

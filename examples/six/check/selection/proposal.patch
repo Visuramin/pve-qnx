@@ -1,0 +1,33 @@
+--- a/channel1.c
++++ b/channel1.c
+@@ -1,4 +1,7 @@
++/* PVE adaptation: selected decimal conversion. */
++#include "exact.h"
++#line 1 "channel1.c"
+ #include <stdlib.h>
+ double channel1(const char *input) {
+-    return strtod(input, (char **)0);
++    return pve_exact(input, (char **)0);
+ }
+--- a/channel3.c
++++ b/channel3.c
+@@ -1,4 +1,7 @@
++/* PVE adaptation: selected decimal conversion. */
++#include "exact.h"
++#line 1 "channel3.c"
+ #include <stdlib.h>
+ double channel3(const char *input) {
+-    return strtod(input, (char **)0);
++    return pve_exact(input, (char **)0);
+ }
+--- a/channel4.c
++++ b/channel4.c
+@@ -1,4 +1,7 @@
++/* PVE adaptation: selected decimal conversion. */
++#include "exact.h"
++#line 1 "channel4.c"
+ #include <stdlib.h>
+ double channel4(const char *input) {
+-    return strtod(input, (char **)0);
++    return pve_exact(input, (char **)0);
+ }

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>PVE · Application comparison</title>
+<style>
+:root{color-scheme:light;--ink:#152e36;--muted:#45616a;--teal:#00675c;--rule:#d4e0df;--mint:#b1ebd4;--warm:#fff4dc;--rust:#853800}
+*{box-sizing:border-box}
+[hidden]{display:none}
+body{margin:0;background:#f2f6f5;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
+button{background:none;border:0;font-weight:600}button:hover{color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #0671b2;outline-offset:3px}
+code,pre{font:14px/1.53 Consolas,"Liberation Mono",monospace;tab-size:4}
+h1,h2,h3,p,pre,dl,dd{margin:0}h1,h2,h3{line-height:1.18;letter-spacing:-.025em}
+h1{font-size:clamp(27px,3vw,40px);font-weight:650;max-width:28ch}
+h2{font-size:23px}h3{font-size:18px}small{font-size:14px}
+main,header>div{max-width:1380px;margin:auto;padding-inline:clamp(14px,4vw,58px);overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--rule);background:#fff}
+header>div,.brand,.line,.tabs,.caption{display:flex;align-items:center;gap:12px}
+header>div,.line,.caption{justify-content:space-between;flex-wrap:wrap}
+header>div{padding-block:15px}.brand{gap:9px}.brand strong{letter-spacing:-.04em;font-size:22px}
+.brand span{padding-left:14px;margin-left:6px;border-left:1px solid #c0d2ce}
+.brand span,.minor,.summary,footer{color:var(--muted);font-size:14px}
+.offline,.status,.selection{font-size:13px;font-weight:650;border-radius:5px;background:#e1f5ec;color:#075b49;padding:4px 10px}
+.offline{color:var(--muted);background:#f0f5f4}
+.skip{position:absolute;top:-100px;left:16px;padding:10px;background:white;z-index:4}.skip:focus{top:10px}
+.hero{margin-top:24px;padding:clamp(18px,3.5vw,40px);background:#122f39;color:white;border-radius:15px;
+  display:grid;gap:clamp(20px,4vw,64px);grid-template-columns:1.1fr 1fr;align-items:center}
+.status{display:inline-block;letter-spacing:.08em;background:var(--mint);color:#0c483f;margin-bottom:12px}
+.status.reject{background:#ffdfbd;color:#712900}.status.keep{background:#d5e7f3;color:#1a4155}
+.hero p{margin-top:12px;color:#d1e4e6;max-width:58ch}
+.scoreboard{min-width:0;background:#203e49;padding:18px 22px;border-radius:10px}
+.meter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;font-size:15px}
+.meter strong{font-size:20px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:6px;overflow:hidden;background:#48616b;grid-column:1/-1}
+progress::-webkit-progress-bar{background:#48616b}progress::-webkit-progress-value{background:var(--mint)}
+progress::-moz-progress-bar{background:var(--mint)}
+progress.partial::-webkit-progress-value{background:#ffc27e}progress.partial::-moz-progress-bar{background:#ffc27e}
+.meter+.meter{margin-top:12px}.scoreboard p{font-size:14px;border-top:1px solid #49616b;padding-top:12px;margin-top:17px}
+.line{padding:14px 0;font-size:14px;color:var(--muted);gap:5px 18px}
+.line code{font-weight:bold;color:var(--ink)}
+.tabs{gap:20px;border-bottom:1px solid #c3d4d1;margin:6px 0 20px}
+.tabs button{padding:12px 2px;border-bottom:3px solid transparent;color:var(--muted)}
+.tabs [aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+.panel{background:white;border:1px solid var(--rule);border-radius:12px;min-width:0}
+.pad{padding:clamp(15px,2.2vw,28px)}
+.summary{margin-top:6px;max-width:85ch}
+.filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
+label{font-size:14px;display:block;font-weight:600}
+.filters label{flex:1 1 205px;min-width:0}.filters label:first-child{flex:1.5 1 250px}
+input,select,.action{border:1px solid #a6bab8;background:white;padding:9px 10px;border-radius:6px;min-height:42px}
+input,select{display:block;margin-top:5px;font-size:16px;font-weight:400;width:100%}
+.action{color:var(--teal);font-size:15px;padding-inline:15px}.action:hover,.inspect:hover{background:#e9f5f0}
+.caption{font-size:14px;color:var(--muted);gap:4px 14px}
+.caption span{display:flex;align-items:center;gap:7px}.caption span:before{content:"";width:10px;height:10px;background:#ffdda1;border:1px solid #cf914d;border-radius:2px}
+.table-frame{max-height:70vh;overflow:auto;border-radius:0 0 12px 12px;scroll-padding-top:60px}
+.table-frame:focus-visible{outline-offset:-3px}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;text-align:left;font-size:14px}
+th,td{padding:13px 12px;vertical-align:top;border-top:1px solid var(--rule)}
+thead th{background:#e7efed;font-weight:650;position:sticky;top:0;z-index:1;vertical-align:middle}
+thead th:first-child{width:21%}tbody th{font-weight:400}
+td code,.sample{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+td+td{border-left:1px solid #ebf0ef}
+.case-id{font-weight:600;font-size:13px;color:var(--muted);margin-bottom:4px}
+.inspect{display:block;color:var(--teal);border-radius:4px;font-size:14px;padding:4px 0;margin-top:6px;text-align:left}
+.mismatch{background:var(--warm);color:#5f3400}.mismatch strong{color:var(--rust);font-size:13px}
+mark{color:#652400;background:#ffdc9b;font-weight:700;border-radius:2px}
+.mobile{display:none}.detail td{padding:20px;background:#f3f8f7;border-top:1px dashed #afc7c1}
+.detail h3{margin-bottom:5px}.words{padding:13px 0 0}.words p{font-size:14px;margin-bottom:7px}
+.word{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;margin-bottom:6px}
+.word strong{font-size:14px;min-width:95px}.word code{letter-spacing:.03em}
+.bits{display:flex;gap:2px 9px;flex-wrap:wrap}.bits code{white-space:nowrap}
+.exact{margin-top:12px;display:grid;grid-template-columns:130px 1fr;gap:5px 14px}
+.exact dt{font-weight:600}.exact code{white-space:pre-wrap}
+#empty{padding:20px;border-top:1px solid var(--rule)}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px;margin:20px 0}
+.site{border:1px solid var(--rule);padding:17px;border-radius:8px}
+.site h3{margin:12px 0 6px}.site code{font-size:17px;font-weight:bold}
+.site p{margin-top:4px;font-size:15px}.site .line{padding:0}
+.selection.out{background:#e9efef;color:var(--muted)}
+.diff{background:#132e38;color:#dfedf2;border-radius:8px;padding:14px 0;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff span{display:block;padding:1px 14px;min-height:1.5em}
+.add{background:#1a5047;color:#c5ffdf}.remove{background:#54373a;color:#ffdbd4}.hunk{color:#b5dcff}
+.receipt{margin:20px 0;display:grid;grid-template-columns:minmax(160px,24%) 1fr}
+.receipt>*{border-top:1px solid var(--rule);padding:14px 0}.receipt dt{font-weight:600}.receipt code{overflow-wrap:anywhere}
+footer{padding:20px 0 40px}
+@media(max-width:1060px){
+  .hero{grid-template-columns:1fr 1fr;gap:18px}
+  .table-frame{max-height:none;overflow:visible;scroll-padding-top:5px}
+  table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #c3d4d1}
+  tbody th,.detail td,td:first-of-type{grid-column:1/-1}
+  tbody th{background:#e7efed;position:relative;padding-right:105px}
+  .inspect{position:absolute;right:10px;top:10px;margin:0;padding:6px}
+  td,th{padding:12px;min-width:0}.mobile{display:block;color:var(--muted);font-weight:600;margin-bottom:4px}
+  tbody tr:last-child td:last-child{border-radius:0 0 12px 0}
+}
+@media(max-width:740px){
+  .hero{grid-template-columns:1fr;margin-top:14px}.scoreboard{padding:12px 15px}
+  .tabs{gap:14px;margin-block:3px 14px;font-size:15px}.tabs button{padding:10px 0}
+  .filters{gap:8px}.filters label{flex-basis:170px}
+  .line{padding:10px 0}.caption{display:block}.caption span{margin-top:5px}
+  .brand span{padding-left:9px;margin-left:2px;font-size:13px}
+  .receipt,.exact{grid-template-columns:1fr;gap:0}.receipt dt{padding-bottom:3px}.receipt dd{border:0;padding-top:0}
+  .exact dt{margin-top:7px}.detail td{padding:14px}
+  td,th{padding:9px}td code{font-size:13px}
+}
+@media(max-width:350px){
+  .brand span{display:none}tr{grid-template-columns:1fr}.tabs{gap:10px;font-size:14px}
+}
+@media print{
+  body{background:white}.hero,.scoreboard{background:white;color:var(--ink);padding:0}.hero p{color:var(--ink)}
+  .tabs,.filters,.inspect,.skip{display:none}.table-frame{max-height:none;overflow:visible}
+  .panel[hidden]{display:block}.panel{break-before:auto;border:none}tr,.site{break-inside:avoid}
+  .diff,.diff span{background:white;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#views">Skip to results</a>
+<header><div>
+  <div class="brand">
+    <svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="9" fill="#00675c"/>
+      <path d="M8 25V11h9a5 5 0 010 10h-5M16 24l4 4 9-14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <strong>PVE</strong><span>Application report</span>
+  </div>
+  <span class="offline">Offline replay</span>
+</div></header>
+<main>
+<noscript>Enable JavaScript to read this self-contained report. No network connection is required.</noscript>
+<div class="hero">
+  <div><span id="decision" class="status"></span><h1 id="title"></h1><p id="verdict"></p></div>
+  <div class="scoreboard">
+    <div class="meter"><label for="nativeScore">QNX original matches</label><strong id="nativeCount"></strong><progress id="nativeScore"></progress></div>
+    <div class="meter"><label for="trialScore">QNX trial matches</label><strong id="trialCount"></strong><progress id="trialScore"></progress></div>
+    <p id="linux"></p>
+  </div>
+</div>
+<div class="line"><span>Source <code id="file"></code></span><span id="selection"></span><span id="target"></span></div>
+<nav class="tabs" id="views" aria-label="Report views">
+  <button aria-controls="results" aria-pressed="true">Results</button>
+  <button aria-controls="changes" aria-pressed="false">Source changes</button>
+  <button aria-controls="evidence" aria-pressed="false">Receipt</button>
+</nav>
+<section id="results" class="panel" aria-labelledby="resultHeading">
+  <div class="pad">
+    <h2 id="resultHeading">Compare output lines</h2>
+    <p class="summary">Each build must match the expected line exactly, including spaces and rejection messages. No numeric tolerance applies. Choose a case to inspect individual bits.</p>
+    <div class="filters">
+      <label>Find an input or output<input id="search" type="search" autocomplete="off" placeholder="Case, input, status or hex word"></label>
+      <label>Group<select id="group"><option value="">All groups</option></select></label>
+      <label>Show<select id="filter">
+        <option value="all">All cases</option>
+        <option value="native">QNX original differs</option>
+        <option value="corrected">Corrected on QNX</option>
+        <option value="trial">QNX trial differs</option>
+        <option value="linux">Linux differences</option>
+        <option value="invalid">Expected INVALID</option>
+      </select></label>
+      <button id="reset" class="action">Reset</button>
+    </div>
+    <div class="caption"><p id="count" role="status"></p><span>Differs from expected</span></div>
+  </div>
+  <div class="table-frame" tabindex="0" role="region" aria-label="Application output comparison">
+    <table>
+      <thead><tr><th scope="col">Case and input</th><th scope="col">Expected</th><th scope="col">QNX original</th><th scope="col">QNX trial</th><th scope="col">Linux original</th><th scope="col">Linux trial</th></tr></thead>
+      <tbody id="cases"></tbody>
+    </table>
+    <p id="empty" hidden>No cases match. Reset the filters to see all inputs.</p>
+  </div>
+</section>
+<section id="changes" class="panel pad" hidden aria-labelledby="changeHeading">
+  <h2 id="changeHeading">Call sites in the original source</h2>
+  <p class="summary">Source analysis identifies eligible calls. The application runs measure the selected set as a whole. To isolate a change, run a separate trial with just that call.</p>
+  <div class="sites" id="sites"></div>
+  <h3>Trial patch</h3>
+  <p class="summary">The original file is unchanged. Added lines begin with + and removed lines begin with −.</p>
+  <pre class="diff" id="patch" tabindex="0" aria-label="Unified source diff"></pre>
+</section>
+<section id="evidence" class="panel pad" hidden aria-labelledby="receiptHeading">
+  <h2 id="receiptHeading">Measurement receipt</h2>
+  <p class="summary">This page displays a verified recording. Opening it does not compile code, rerun the application or contact a target.</p>
+  <dl id="receipt" class="receipt"></dl>
+  <h3>Scope of the decision</h3>
+  <p class="summary" id="scope"></p>
+</section>
+<footer>Results apply to the recorded source, selected calls, builds and inputs. A match on this set does not establish correctness for every input.</footer>
+</main>
+<script type="application/json" id="payload">__PVE_APPLICATION_DATA__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("payload").textContent);
+const builds = [
+  ["qnx_native","QNX original"], ["qnx_trial","QNX trial"],
+  ["linux_native","Linux original"], ["linux_trial","Linux trial"]
+];
+const columns = [["expected","Expected"], ...builds];
+const rows = data.rows;
+const count = predicate => rows.filter(predicate).length;
+const matched = key => count(row => row[key] === row.expected);
+const filters = {
+  all: () => true,
+  native: row => row.qnx_native !== row.expected,
+  corrected: row => row.qnx_native !== row.expected && row.qnx_trial === row.expected,
+  trial: row => row.qnx_trial !== row.expected,
+  linux: row => row.linux_native !== row.expected || row.linux_trial !== row.expected,
+  invalid: row => row.expected === "INVALID"
+};
+function add(parent, tag, value, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (value !== undefined) el.textContent = value;
+  parent.appendChild(el);
+  return el;
+}
+function text(id, value) { get(id).textContent = value; }
+function ratio(key) { return matched(key) + " / " + rows.length; }
+function scoreboard(id, key) {
+  const bar = get(id+"Score");
+  bar.max = rows.length;
+  bar.value = matched(key);
+  bar.classList.toggle("partial", bar.value !== bar.max);
+  text(id+"Count", ratio(key));
+}
+const corrected = count(filters.corrected);
+const verdicts = {
+  ACCEPT: "The trial corrected "+corrected+(corrected===1?" output line":" output lines")+" on QNX. Both Linux builds matched every expected line.",
+  KEEP: "The original and trial already match every expected line. Keep the original source. No overlay is needed.",
+  REJECT: "The trial did not meet the application contract. Inspect the differences before trying another change. No overlay is approved."
+};
+const overlay = data.decision!=="ACCEPT" ? "No overlay approved." :
+  data.exported===true ? "Approved source exported with this report." :
+  data.exported===false ? "Report only. Replay with the trusted manifest SHA-256 to export the approved source." :
+  "Export requires a fresh run or a replay pinned to a trusted manifest SHA-256.";
+document.title = data.title + " · PVE";
+text("decision", data.decision);
+get("decision").classList.add(data.decision.toLowerCase());
+text("title", data.title);
+text("verdict", verdicts[data.decision]);
+text("file", data.source);
+text("selection", data.selected.length+" of "+data.sites.length+(data.sites.length===1?" call site selected":" call sites selected"));
+text("target", "Recorded target · "+data.identity);
+scoreboard("native","qnx_native");
+scoreboard("trial","qnx_trial");
+text("linux","Linux matches · Original "+ratio("linux_native")+" · Trial "+ratio("linux_trial"));
+
+const hexWord = /^[0-9a-f]{16}$/;
+const tokens = line => line.match(/\S+/gu) || [];
+function showOutput(cell, actual, expected) {
+  const code = add(cell, "code");
+  const reference = tokens(expected);
+  let token = 0;
+  for (const part of actual.split(/(\s+)/u)) {
+    if (!part || /^\s/u.test(part)) code.append(part);
+    else if (part === reference[token++]) code.append(part);
+    else add(code, "mark", part);
+  }
+  if (actual !== expected) {
+    cell.className = "mismatch";
+    add(cell, "strong", "Different line");
+  }
+}
+function showBits(parent, label, hex, differing) {
+  const line = add(parent, "div", "", "word");
+  add(line, "strong", label);
+  const bits = add(line, "div", "", "bits");
+  const word = BigInt("0x"+hex).toString(2).padStart(64, "0");
+  for (let start=0; start<64; start+=16) {
+    const group = add(bits, "code");
+    for (let i=start; i<start+16; i++) {
+      if (differing[i] === "1") add(group, "mark", word[i]);
+      else group.append(word[i]);
+    }
+  }
+}
+function describeCase(parent, row) {
+  add(parent, "h3", "Case "+row.id+" · Exact comparison");
+  const expected = tokens(row.expected);
+  let changed = 0;
+  for (const [key, label] of builds) {
+    const actual = tokens(row[key]);
+    if (actual.length !== expected.length) continue;
+    actual.forEach((hex,i) => {
+      const ref = expected[i];
+      if (!hexWord.test(hex) || !hexWord.test(ref) || hex === ref) return;
+      const xor = (BigInt("0x"+hex) ^ BigInt("0x"+ref)).toString(2).padStart(64,"0");
+      const positions = [];
+      for (let bit=63; bit>=0; bit--) if (xor[63-bit] === "1") positions.push(bit);
+      const group = add(parent, "div", "", "words");
+      add(group, "p", label+" · Token "+(i+1)+" · "+(positions.length===1?"Bit ":"Bits ")+positions.join(", ")+" changed. Bit 0 is the least significant.");
+      showBits(group,"Expected",ref,xor);
+      showBits(group,"Observed",hex,xor);
+      changed++;
+    });
+  }
+  if (!changed) add(parent,"p",builds.every(([key]) => row[key] === row.expected)
+    ? "All four lines match exactly." : "No differing aligned binary64 words. Check the quoted lines for status, length or whitespace changes.", "summary");
+  add(parent, "p", "Quoted lines preserve whitespace and escape control characters.", "summary");
+  const list = add(parent, "dl", "", "exact");
+  for (const [key,label] of [["input","Input"], ...columns]) {
+    add(list,"dt",label);
+    add(add(list,"dd"),"code",JSON.stringify(row[key]));
+  }
+}
+function showCase(body, row) {
+  const tr = add(body, "tr");
+  const input = add(tr,"th");
+  input.scope = "row";
+  add(input,"div","Case "+row.id+" · "+row.group,"case-id");
+  add(input,"code",row.input,"sample");
+  const inspect = add(input,"button","Inspect +","inspect");
+  inspect.setAttribute("aria-label","Inspect case "+row.id);
+  inspect.setAttribute("aria-expanded","false");
+  inspect.setAttribute("aria-controls","case-"+row.id);
+  for (const [key,label] of columns) {
+    const cell = add(tr,"td");
+    add(cell,"span",label,"mobile").setAttribute("aria-hidden","true");
+    showOutput(cell,row[key],row.expected);
+  }
+  const details = add(body,"tr","","detail");
+  details.id = "case-"+row.id;
+  details.hidden = true;
+  inspect.addEventListener("click", () => {
+    if (!details.firstChild) {
+      const cell = add(details,"td");
+      cell.colSpan = 6;
+      describeCase(cell,row);
+    }
+    details.hidden = !details.hidden;
+    inspect.setAttribute("aria-expanded",String(!details.hidden));
+    inspect.textContent = details.hidden ? "Inspect +" : "Close −";
+    inspect.setAttribute("aria-label",(details.hidden ? "Inspect case " : "Close case ")+row.id);
+  });
+}
+const groups = [...new Set(rows.map(row => row.group))];
+groups.forEach((name,i) => add(get("group"),"option",name).value = String(i));
+function render() {
+  const search = get("search").value.toLowerCase();
+  const group = get("group").value;
+  const filter = filters[get("filter").value];
+  const shown = rows.filter(row => filter(row) && (group === "" || row.group === groups[Number(group)]) &&
+    (!search || Object.values(row).some(value => String(value).toLowerCase().includes(search))));
+  const body = document.createDocumentFragment();
+  shown.forEach(row => showCase(body,row));
+  get("cases").replaceChildren(body);
+  get("cases").closest(".table-frame").scrollTop = 0;
+  get("empty").hidden = shown.length !== 0;
+  text("count",shown.length+" of "+rows.length+" cases shown · "+shown.filter(filters.corrected).length+" corrected on QNX in this view");
+}
+get("search").addEventListener("input",render);
+for (const id of ["group","filter"]) get(id).addEventListener("change", render);
+get("reset").addEventListener("click", () => {
+  get("search").value = get("group").value = "";
+  get("filter").value = "all";
+  render();
+  get("search").focus();
+});
+render();
+
+for (const site of data.sites) {
+  const included = data.selected.includes(site.id);
+  const card = add(get("sites"),"article","","site");
+  const line = add(card,"div","","line");
+  add(line,"strong","Site "+site.id+" · "+(site.line===null?"Line unavailable":"Line "+site.line));
+  add(line,"span",included?"Selected":"Excluded",included?"selection":"selection out");
+  add(add(card,"h3"),"code",site.caller);
+  add(card,"p",site.decision+" · "+site.reason);
+}
+for (const line of data.patch.split("\n")) {
+  const cls = line.startsWith("@@")?"hunk":line.startsWith("+")?"add":line.startsWith("-")?"remove":"";
+  add(get("patch"),"span",line,cls);
+}
+for (const [key,value] of [
+  ["Source",data.source],["Source SHA-256",data.source_sha256],["Manifest SHA-256",data.manifest_sha256],
+  ["Target identity",data.identity],["Selected site IDs",data.selected.join(", ")],
+  ["Application decision",data.decision],["Source overlay",overlay],["Cases",rows.length],
+  ["Expected INVALID",count(filters.invalid)],["QNX original matches",ratio("qnx_native")],
+  ["QNX trial matches",ratio("qnx_trial")],["Linux original matches",ratio("linux_native")],
+  ["Linux trial matches",ratio("linux_trial")]
+]) {
+  add(get("receipt"),"dt",key);
+  add(add(get("receipt"),"dd"),"code",value);
+}
+text("scope",verdicts[data.decision]+" A source scan alone does not establish target behavior.");
+const buttons = document.querySelectorAll(".tabs button");
+for (const button of buttons) button.addEventListener("click", () => {
+  for (const item of buttons) {
+    const active = item === button;
+    item.setAttribute("aria-pressed",String(active));
+    get(item.getAttribute("aria-controls")).hidden = !active;
+  }
+});
+</script>
+</body>
+</html>

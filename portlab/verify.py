@@ -2,6 +2,7 @@
 from datetime import date
 from itertools import zip_longest
 import json
+import re
 from pathlib import Path
 from statistics import median
 import sys
@@ -9,7 +10,7 @@ from pve import compare,require
 from .target import digest
 from .fixture import relay
 from .model import learn_render
-from .trial import freeze,ROOT
+from .trial import freeze,ROOT,model_at
 from .buffer import check_buffer
 
 def verify(rec):
@@ -17,7 +18,7 @@ def verify(rec):
     files={p.relative_to(rec).as_posix():digest(p.read_bytes()) for p in rec.rglob("*") if p.is_file() and p!=rec/"manifest.json"}
     require(files==manifest,"evidence file list or SHA-256 mismatch")
     fixture=json.loads((rec/"fixture.json").read_bytes())
-    source,_,relay_expected=relay(fixture["seed"])
+    source,relay_contract,relay_expected=relay(fixture["seed"])
     require(fixture["source_sha256"]==digest(source.encode()) and fixture["engine"]==freeze(),"fixture or generator differs")
     require((rec/"relay.expected").read_text()==relay_expected,"fixture oracle differs")
     counts={n:compare(rec/"linux",rec/n)["different_cases"] for n in ("qnx","alias","nocal","notx","full")}
@@ -61,9 +62,33 @@ def verify(rec):
         pairs.add((batch,mode));by_mode[mode].append(cycles*1e9/hz/n)
     require(len(pairs)==27,"incomplete cycle counter trial")
     sites=json.loads((rec/"sites.json").read_bytes());build=json.loads((rec/"build.json").read_bytes())
+    contracts=json.loads((ROOT/"apps/contracts.json").read_bytes())|{"relay":relay_contract}
+    require(set(build)==set(sites)==set(contracts)==set(apps),"incomplete application build or site list")
+    model=model_at(rec)
     for name in apps:
         blob=source.encode() if name=="relay" else (ROOT/"apps"/(name+".c")).read_bytes()
         require(sites[name]["source_sha256"]==digest(blob),"application source differs: "+name)
+        elf=build[name]["aarch64_elf"]
+        require(elf is None or re.fullmatch("[a-f0-9]{64}",elf),"invalid cross-build digest")
+        expected_calls=[(caller,entry) for caller,entries in contracts[name]["callers"].items() for entry in entries]
+        seen=[]
+        for site in sites[name]["sites"]:
+            api,fmt=site["api"],site["format"]
+            seen.append((site["function"],api+" "+fmt))
+            require(1<=site["line"]<=len(blob.splitlines()) and api.encode() in blob.splitlines()[site["line"]-1],
+                    "source decision references the wrong line")
+            if api=="strptime":
+                spec=model["formats"][fmt]
+                active=bool(spec["changed_queries"])
+                reason={k:spec[k] for k in ("expand","calendar","rollback")}
+                reason["queries"]=spec["changed_queries"]
+            else:
+                replacement=model["render" if api=="strftime" else "buffer"][fmt]
+                active=replacement!=fmt
+                reason={"measured_output_format":replacement}
+            require(site["decision"]==("ADAPT" if active else "KEEP") and site["reason"]==reason,
+                    "source decision disagrees with the measured model")
+        require(sorted(seen)==sorted(expected_calls),"source decision list disagrees with the caller contract")
     return {"different_cases":counts,"formatting_observations":len(render)*3,"applications":apps,
             "calendar_rows":148800,"calendar_edges":len(EDGE_INPUTS),"calendar_sha256":sweep,
             "call_sites":{k:sum(s["decision"]==k for a in sites.values() for s in a["sites"]) for k in ("ADAPT","KEEP")},

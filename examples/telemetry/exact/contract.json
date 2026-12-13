@@ -1,0 +1,111 @@
+{
+  "title": "Exact controls",
+  "source_sha256": "505187967b35932c02f09535d7ab652fa1eaf5f88e0c1faa7cbaaa47a3fc9a13",
+  "selected": [
+    1,
+    2
+  ],
+  "defines": [],
+  "rows": [
+    {
+      "group": "control",
+      "input": "1.25,1.25",
+      "expected": "EVEN 3ff4000000000000 3ff4000000000000"
+    },
+    {
+      "group": "control",
+      "input": "2,4",
+      "expected": "UP 4000000000000000 4010000000000000"
+    },
+    {
+      "group": "control",
+      "input": "-0.0,0.0",
+      "expected": "EVEN 8000000000000000 0000000000000000"
+    },
+    {
+      "group": "control",
+      "input": "7.5,2.25",
+      "expected": "DOWN 401e000000000000 4002000000000000"
+    },
+    {
+      "group": "control",
+      "input": "-4.25,-4.5",
+      "expected": "DOWN c011000000000000 c012000000000000"
+    },
+    {
+      "group": "control",
+      "input": "2.0,-2.0",
+      "expected": "DOWN 4000000000000000 c000000000000000"
+    },
+    {
+      "group": "control",
+      "input": "8.125,8.25",
+      "expected": "UP 4020400000000000 4020800000000000"
+    },
+    {
+      "group": "control",
+      "input": "-1,1",
+      "expected": "UP bff0000000000000 3ff0000000000000"
+    },
+    {
+      "group": "invalid",
+      "input": "1,",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": ",2",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "3",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "bad,2",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1,z",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1,2x",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "2,3,4",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "nan,2",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "4,inf",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1e999,1",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "4,-1e999",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1e+,2",
+      "expected": "INVALID"
+    }
+  ]
+}

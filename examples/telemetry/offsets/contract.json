@@ -1,0 +1,250 @@
+{
+  "title": "New offsets",
+  "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989",
+  "selected": [
+    1
+  ],
+  "defines": [],
+  "rows": [
+    {
+      "group": "holdout",
+      "input": "51330100260.809 mm",
+      "expected": "HIGH 4227e70658499e35 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "9721923409.1649 mm",
+      "expected": "HIGH 42021bc63a8951b7 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "62305960.86257 mm",
+      "expected": "HIGH 418db5b546e68b1a 14 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-26708724.053528 mm",
+      "expected": "LOW c17978af40db402d 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-572750.1641659 mm",
+      "expected": "LOW c1217a9c540d8d87 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "486965.66271480 mm",
+      "expected": "HIGH 411db8d6a69eb562 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "21998.813180422 mm",
+      "expected": "HIGH 40d57bb40b25e58f 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "2464.7243607939 mm",
+      "expected": "HIGH 40a34172df6b009c 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "755.08221907153 mm",
+      "expected": "HIGH 408798a86278faa1 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-59490135513.108 mm",
+      "expected": "LOW c22bb3c6dbb2374c 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-1099517002.6105 mm",
+      "expected": "LOW c1d0625312a7126f 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "589954698.45714 mm",
+      "expected": "HIGH 41c194ff453a8390 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "13321942.049191 mm",
+      "expected": "HIGH 416968dac192f901 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "8940469.6406784 mm",
+      "expected": "HIGH 41610d76b4806ffd 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "320379.71960990 mm",
+      "expected": "HIGH 41138deee0e16aea 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-37456.962207584 mm",
+      "expected": "LOW c0e24a1eca678f28 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-5563.5940892787 mm",
+      "expected": "LOW c0b5bb98163c26ec 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-801.67559383518 mm",
+      "expected": "LOW c0890d679dbd9bd2 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "52349420959.519 mm",
+      "expected": "HIGH 422860898b3f09ba 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-6453129999.4854 mm",
+      "expected": "LOW c1f80a2f30f7c433 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-488059378.82982 mm",
+      "expected": "LOW c1bd1731f2d46f15 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "95428274.908379 mm",
+      "expected": "HIGH 4196c07acba22e1b 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-5002741.7206708 mm",
+      "expected": "LOW c153157d6e1f786b 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "348605.61095735 mm",
+      "expected": "HIGH 411546f6719ecdb6 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-12868.824789871 mm",
+      "expected": "LOW c0c9226992b6e902 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-2029.1070407849 mm",
+      "expected": "LOW c09fb46d9c1979ef 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-47.90009617212 mm",
+      "expected": "IN c047f33659f3414e 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "93906111211.544 mm",
+      "expected": "HIGH 4235dd3d8aeb8b44 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "8795922419.1572 mm",
+      "expected": "HIGH 42006238ff9941f2 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-773522432.93837 mm",
+      "expected": "LOW c1c70d8200781c82 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "59516448.123212 mm",
+      "expected": "HIGH 418c613100fc5693 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "150963.2564005 mm",
+      "expected": "HIGH 41026d9a0d1bb491 14 0"
+    },
+    {
+      "group": "holdout",
+      "input": "972807.25621832 mm",
+      "expected": "HIGH 412db00e832f0c32 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "41678.312655565 mm",
+      "expected": "HIGH 40e459ca01463e53 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "3749.9756114869 mm",
+      "expected": "HIGH 40ad4bf383594bad 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "757.54394613458 mm",
+      "expected": "HIGH 4087ac5a006e5674 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-6817758021.519 mm",
+      "expected": "LOW c1f965ebb4584dd3 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "7933837800.1490 mm",
+      "expected": "HIGH 41fd8e4c1e82624e 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "886128997.20078 mm",
+      "expected": "HIGH 41ca68a0b299b329 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "92268245.015385 mm",
+      "expected": "HIGH 4195ff9b540fc116 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "3977211.6381036 mm",
+      "expected": "HIGH 414e57fdd1ad60f7 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "484206.46915289 mm",
+      "expected": "HIGH 411d8db9e0699d7d 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-41655.934966310 mm",
+      "expected": "LOW c0e456fdeb3e778a 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-2689.0600021403 mm",
+      "expected": "LOW c0a5021eb899bc8f 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "295.84449612875 mm",
+      "expected": "IN 40727d830e5f6947 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-42779314964.521 mm",
+      "expected": "LOW c223ebb116290ac1 16 0"
+    },
+    {
+      "group": "holdout",
+      "input": "8768529487.0357 mm",
+      "expected": "HIGH 420055292278491d 15 0"
+    },
+    {
+      "group": "holdout",
+      "input": "-727265695.16232 mm",
+      "expected": "LOW c1c5ac98cf94c6e7 16 0"
+    }
+  ]
+}

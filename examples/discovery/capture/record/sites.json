@@ -1,0 +1,32 @@
+[
+  {
+    "caller": "parse_number",
+    "column": 14,
+    "key": "427a43ba23af2784d2a399d09b9eb90344176b0b0a78e67397213a1f88c71910",
+    "kind": "direct",
+    "line": 378,
+    "local": 1,
+    "path": "vendor/cJSON/cJSON.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "parse_number_value",
+    "column": 14,
+    "key": "6885ff6cdceb10c3eea8b99f46b86e9344386bc7cb3429f0d031065f5a0ccfae",
+    "kind": "direct",
+    "line": 1111,
+    "local": 1,
+    "path": "vendor/parson/parson.c",
+    "token": "strtod"
+  },
+  {
+    "caller": "read_serial",
+    "column": 16,
+    "key": "7e17019deaac6240cd4e0c98f3cba33fecd15f95e6aa73ba2ee8ed0b0dc8df71",
+    "kind": "indirect",
+    "line": 16,
+    "local": 1,
+    "path": "src/serial.c",
+    "token": "read_number"
+  }
+]

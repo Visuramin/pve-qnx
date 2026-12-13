@@ -1,0 +1,230 @@
+[
+  {
+    "defines": [],
+    "eligible": [],
+    "header_dependencies": [
+      "include/serial.h",
+      "vendor/cJSON/cJSON.h",
+      "vendor/parson/parson.h"
+    ],
+    "header_references": [],
+    "includes": [
+      "include",
+      "vendor/cJSON",
+      "vendor/parson"
+    ],
+    "patch": "",
+    "path": "src/archive.c",
+    "preprocessing": {
+      "linux": {
+        "active_sha256": "10daf5e08b086c17fefd74696f41e97f2a03e8ff4a7990046268bae94ede022f",
+        "headers": [
+          "include/serial.h",
+          "vendor/cJSON/cJSON.h",
+          "vendor/parson/parson.h"
+        ],
+        "trial_sha256": "10daf5e08b086c17fefd74696f41e97f2a03e8ff4a7990046268bae94ede022f"
+      },
+      "qnx": {
+        "active_sha256": "dd332873303fb231e7001a3f7547bec218d4c7abd1a2b6926a1885367dc07164",
+        "headers": [
+          "include/serial.h",
+          "vendor/cJSON/cJSON.h",
+          "vendor/parson/parson.h"
+        ],
+        "trial_sha256": "dd332873303fb231e7001a3f7547bec218d4c7abd1a2b6926a1885367dc07164"
+      }
+    },
+    "selected": [],
+    "sha256": "442148c88be88ff8f45ad7ce9605a6eb60348efc81033b5608e3b6d34cb8c17c",
+    "sites": []
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_dependencies": [
+      "vendor/cJSON/cJSON.h"
+    ],
+    "header_references": [],
+    "includes": [],
+    "patch": "--- a/vendor/cJSON/cJSON.c\n+++ b/vendor/cJSON/cJSON.c\n@@ -1,3 +1,6 @@\n+/* PVE adaptation: selected decimal conversion. */\n+#include \"exact.h\"\n+#line 1 \"vendor/cJSON/cJSON.c\"\n /*\n   Copyright (c) 2009-2017 Dave Gamble and cJSON contributors\n \n@@ -375,7 +378,7 @@\n         }\n     }\n \n-    number = strtod((const char*)number_c_string, (char**)&after_end);\n+    number = pve_exact((const char*)number_c_string, (char**)&after_end);\n     if (number_c_string == after_end)\n     {\n         /* free the temporary buffer */\n",
+    "path": "vendor/cJSON/cJSON.c",
+    "preprocessing": {
+      "linux": {
+        "active_sha256": "32b3be37e67b57d59b345e7640e5c63527e09f0174a0af8a69afffffe1b89db2",
+        "headers": [
+          "vendor/cJSON/cJSON.h"
+        ],
+        "trial_sha256": "fcaee5706a207e1ceaf026a67aeb123ea6cc55b13128d42d63ce2e1aee39bac7"
+      },
+      "qnx": {
+        "active_sha256": "207f780b1e448d8dcba6cd09c3bd6f56adcaa7bb5b42684140a3a8e915d02c6f",
+        "headers": [
+          "vendor/cJSON/cJSON.h"
+        ],
+        "trial_sha256": "2f80e1802f9a91c00bc1309029746d354e82963fbe61899f4685e0859f8cbef6"
+      }
+    },
+    "selected": [
+      1
+    ],
+    "sha256": "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "parse_number",
+        "column": 14,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 10258,
+        "id": 1,
+        "kind": "direct",
+        "line": 378,
+        "offset": 10252,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_dependencies": [
+      "vendor/parson/parson.h"
+    ],
+    "header_references": [],
+    "includes": [],
+    "patch": "--- a/vendor/parson/parson.c\n+++ b/vendor/parson/parson.c\n@@ -1,3 +1,6 @@\n+/* PVE adaptation: selected decimal conversion. */\n+#include \"exact.h\"\n+#line 1 \"vendor/parson/parson.c\"\n /*\n  SPDX-License-Identifier: MIT\n \n@@ -1108,7 +1111,7 @@\n     char *end;\n     double number = 0;\n     errno = 0;\n-    number = strtod(*string, &end);\n+    number = pve_exact(*string, &end);\n     if (errno == ERANGE && (number <= -HUGE_VAL || number >= HUGE_VAL)) {\n         return NULL;\n     }\n",
+    "path": "vendor/parson/parson.c",
+    "preprocessing": {
+      "linux": {
+        "active_sha256": "6ada7e5269c281915753a12d5b9dffc253d71140f89bbffceede07d9688a1777",
+        "headers": [
+          "vendor/parson/parson.h"
+        ],
+        "trial_sha256": "ec9e3f02d49b7fcb77ceeb57f54ae0b3018314aeb964c2b041d64613e6a6d136"
+      },
+      "qnx": {
+        "active_sha256": "de09d3a7becae68cabc9994f5cdacdfd475fd207d95f05268fc3118f202dc4f3",
+        "headers": [
+          "vendor/parson/parson.h"
+        ],
+        "trial_sha256": "d2978d2a5ec86d71afa16011a75577a56e2fbeac65e59b3a6f580ffaee070fb1"
+      }
+    },
+    "selected": [
+      1
+    ],
+    "sha256": "a61370722e98609342278591c755a1632bf52281b0a054f2ef8a550ef456e799",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "parse_number_value",
+        "column": 14,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 36103,
+        "id": 1,
+        "kind": "direct",
+        "line": 1111,
+        "offset": 36097,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_dependencies": [
+      "include/serial.h"
+    ],
+    "header_references": [],
+    "includes": [
+      "include"
+    ],
+    "patch": "",
+    "path": "src/serial.c",
+    "preprocessing": {
+      "linux": {
+        "active_sha256": "115f2c44bbc91aa7e2d459a04786538656a4a81ef4bc2f4f33f7959b7b43b90e",
+        "headers": [
+          "include/serial.h"
+        ],
+        "trial_sha256": "115f2c44bbc91aa7e2d459a04786538656a4a81ef4bc2f4f33f7959b7b43b90e"
+      },
+      "qnx": {
+        "active_sha256": "4f6fb81cedf328ba5f46a5b7cebcc4b9e39161f8ced45217a48bf206342a7e73",
+        "headers": [
+          "include/serial.h"
+        ],
+        "trial_sha256": "4f6fb81cedf328ba5f46a5b7cebcc4b9e39161f8ced45217a48bf206342a7e73"
+      }
+    },
+    "selected": [],
+    "sha256": "58a49c1bd35cdf0e955c78125c581eb4973101b4bbecdaeca5ec84b8e33f7068",
+    "sites": [
+      {
+        "binding_chain": [
+          {
+            "declaration": {
+              "column": 20,
+              "end": 281,
+              "line": 12,
+              "offset": 270
+            },
+            "initializer": "strtod",
+            "name": "read_number",
+            "origin": {
+              "column": 58,
+              "end": 314,
+              "line": 12,
+              "offset": 308
+            },
+            "type": "double (*const)(const char *, char **)"
+          }
+        ],
+        "caller": "read_serial",
+        "column": 16,
+        "decision": "TRIAL",
+        "declaration": {
+          "column": 20,
+          "end": 281,
+          "line": 12,
+          "offset": 270
+        },
+        "end": 379,
+        "id": 1,
+        "initializer_mentions": [
+          "strtod"
+        ],
+        "kind": "indirect",
+        "line": 16,
+        "offset": 368,
+        "proof": "host-local singleton",
+        "reason": "One local const chain reaches strtod. Each pointer has one nonvolatile use.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "read_number",
+        "type": "double (*const)(const char *, char **)"
+      }
+    ]
+  }
+]

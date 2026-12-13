@@ -1,0 +1,291 @@
+{
+  "program": "YAJL 2.1.0 yajl_test -m",
+  "target": "QNX OS 8.0.0, x86-64 QEMU",
+  "objective": "code",
+  "decision": {
+    "export": "90d599967b68be1b1eca031e4e04bf699ce660b5fc6c3b7a1fe2558f6a006a50",
+    "review": "6db92454b26915e5f4431d77d54783b002f40b5a8735b312490d1db3c5d7fcfe",
+    "selection": "614b16c81c2157e213a02ae747cc9cfa8dd2ddcf5083dc49295db35829264331",
+    "status": "ACCEPT",
+    "winner": "a9"
+  },
+  "site_order": [
+    {
+      "path": "src/yajl_parser.c",
+      "line": 315,
+      "token": "strtod",
+      "methods": [
+        "native",
+        "exact"
+      ]
+    },
+    {
+      "path": "src/yajl_tree.c",
+      "line": 320,
+      "token": "strtod",
+      "methods": [
+        "native",
+        "exact"
+      ]
+    },
+    {
+      "path": "test/parsing/yajl_test.c",
+      "line": 88,
+      "token": "printf",
+      "methods": [
+        "native",
+        "general",
+        "compact"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "LICENSE": "2af7fbe61f8058effb04caaa5e5c70876f9519964849f19b56867fb65d32d837",
+    "guide/lua/extended/lua_decimal_format.h": "f350b3252330ebc64af3616862bca3abd14d0f4282f9a57cfe4983472a3d7e69",
+    "portlab/bindings.py": "776dca80f5103775c2d9f8f017906e33e30ec24dc3db074c01fe89c4abbc1a3d",
+    "portlab/build.py": "9a5c992db10012a9a209ec822386282f34530fca6a4f553ae38e4d4dc64ec754",
+    "portlab/console.py": "fe8b80eb3a05f9036c1c4947921ab5894be70f0035b32b55e236004c7fc37338",
+    "portlab/discover.py": "fa90dfac36303cf002049d24442df94bd21538326194ab25f4f5c352fef5da7b",
+    "portlab/discovery_build.py": "880146d437287025b8e9ce2275ce9f35ecbc47aacd91b55292e80ab9e7e06edc",
+    "portlab/field.py": "94a39f3551daa6ae081814b817f0286af8b7e57f7e7b273e067adc9aef8ddd67",
+    "portlab/guide.py": "f1a43639847cd53dff6a2d239197798523a825813195453ae7c4cad8fc00afe8",
+    "portlab/multisite.py": "8632e34d8d1944018b7c5f5cff4456ce20692b87041db336484e98016aa55087",
+    "portlab/numeric_trial.py": "24fdaa44b7a429068b52dd1f6fb26d5dc21a2a9553d76423c1eea0d0ee043256",
+    "portlab/preview.py": "6977c5b93306e499dbcf59ae3526c235c216d3b7491cb7490104d2d7689cc3d7",
+    "portlab/project.py": "2590e48fcde01c326b6fef8c33bd4b7eb5ffcec5635e77a8675cc7c29e8f4628",
+    "portlab/source_review.py": "54601aa6f04dbec52519b74f8a51c7774489ef177b116508dacdb60708151137",
+    "portlab/target.py": "72abea6027f343662bff50a50e9ef52c6d8665913819df664b4a1a2facc66648",
+    "qualification/console6.h": "86e4075d395c7156e71ab54cd99dc4104a70ee30c8a0ebd366b23fb02c5e31a8",
+    "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1"
+  },
+  "builds": {
+    "a0": {
+      "choice": [
+        0,
+        0,
+        0
+      ],
+      "source_sha256": "c7ff136166136901a5d1c488d4088b2250da37e47cdfa8cbd752872acf314f53",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file_bytes": 51424,
+      "executable_section_bytes": 26227,
+      "linux_binaries": [
+        "4afcf81381e6195e0a027470690edcb52c2215556b95fe904d948df14cca9e45",
+        "a5eefdf07e3d65e1b7446dba9172360ea2e7363f5bd3e2ca01f09906f2b0ea1e"
+      ],
+      "qnx_binaries": [
+        "3a7cd495daf000038ca57e1c62a8d79c5a9fcf27916c4a172c9bd58045704a97",
+        "26ce0afac5595a12a54a4ba08a219220261bef3cb2d6776a5542a5585da01192"
+      ]
+    },
+    "a1": {
+      "choice": [
+        1,
+        0,
+        0
+      ],
+      "source_sha256": "a67a9c8561b5b24750e4f2637014215fc39f18fa7e5fc7a0f0a90203e53700a9",
+      "diff_sha256": "a055e5fe471f39fa94411188f02ee9226949917d4544b7b3a4181b9a2229d3bf",
+      "file_bytes": 55656,
+      "executable_section_bytes": 29491,
+      "linux_binaries": [
+        "983db959ed2dbf145c670266684a49e818fa388fe82f2970fb942a37a8087514",
+        "c3d89e55e21705fbebd5b5ca703fc9f8c26439ec24d1ae9b2114ceb76f08c9a6"
+      ],
+      "qnx_binaries": [
+        "735a7079bf8ff30426035fea0d5160aab8ca8b724c742772277f21073987919b",
+        "05028fe322b1e1bb35009514cec79f9fb8944aaa25bfc1fd954822bbc95cdf04"
+      ]
+    },
+    "a2": {
+      "choice": [
+        0,
+        1,
+        0
+      ],
+      "source_sha256": "ec890dd1498ade22e034ade6947bc63c1930182b46d566a6919ed26ee2617d4b",
+      "diff_sha256": "0e537f98816f04d281e0d12fad523c5a573e35c1bd1a98cabc04719b4697a31b",
+      "file_bytes": 55656,
+      "executable_section_bytes": 29507,
+      "linux_binaries": [
+        "f5860efa8854283391195c71b8fb8adfcd6623b550fe331eb8281b0f519e213d",
+        "514acd807ddd82b5ce2f3251d59f02c05d036a67e2f01082929910d3658697f1"
+      ],
+      "qnx_binaries": [
+        "83098ec91aaaaea52e1e8766e9368bb2b6e37b56073d7a78753421b9ec75922a",
+        "d868f42c8fb10c175964925122c4c79469239d7e3eea7ab54f00b34d23d8bad9"
+      ]
+    },
+    "a3": {
+      "choice": [
+        1,
+        1,
+        0
+      ],
+      "source_sha256": "847f519b49f375cabe43c699626a29be5508a6d803f7a6184d099cb383f1b80b",
+      "diff_sha256": "32626d50c911b2deefcbe8d48ace469f39da55e12a5e510e16ba6877e54cbb18",
+      "file_bytes": 59776,
+      "executable_section_bytes": 32723,
+      "linux_binaries": [
+        "20466a71613c9f1951030aea3f1c311425725000e8695876a55ef9062d3dbb42",
+        "c665b3f3dd4e8bd00cf9adc2b07e2e594a7b9ad9ba120f6d112a2de0b0bd0def"
+      ],
+      "qnx_binaries": [
+        "0d0355ba565a2cfda9c62468c59dcc3d6ea943f8229c3c5f965f41f09b0affad",
+        "26e986293644a2e74fd05eacb1e58d9fa0cbbe55b60ad5d72f615e0bab2c9e4c"
+      ]
+    },
+    "a4": {
+      "choice": [
+        0,
+        0,
+        1
+      ],
+      "source_sha256": "490912154801a6c7ae21183e65ceea500d103b90024680985d7b0a1ec01e0949",
+      "diff_sha256": "02b72aedca49163204e8a42eb0ea18a340c00a6af4902abb30a934ffcddfb54f",
+      "file_bytes": 55608,
+      "executable_section_bytes": 28482,
+      "linux_binaries": [
+        "67d2a9ac416ef98e1ce6c5be3005864db70a0e5700190aaa6dded2a586eb163c",
+        "4f7699184578bd06c7104a9e7d07f1d9b53550839841ac370b3e3ef44db30b93"
+      ],
+      "qnx_binaries": [
+        "bddf8d115dd3be3bae09a18b945ff3b41f63eeb69c7328847c9d637ea2b53765",
+        "f6fa3cafa339fce78b954f4ebdde5b4f1c8b325eb36d1f8c8505ac00975c1098"
+      ]
+    },
+    "a5": {
+      "choice": [
+        1,
+        0,
+        1
+      ],
+      "source_sha256": "969599bb9ea67668bbd9ea3a2008743a863465d6e56a274f5f51b6e72a854735",
+      "diff_sha256": "95b0c8e98aaae67d77a78cc8fab257faa47692262db82b9862995f0530c62e02",
+      "file_bytes": 55712,
+      "executable_section_bytes": 31730,
+      "linux_binaries": [
+        "b22744813ba12951250a7d93728edf7f0f49dac87df16c1ac829da3f4ac3ebc8",
+        "30e636ceef0222f46a445490d564f0c1e90ac6f4b669dd3351ca6afa40ccb98a"
+      ],
+      "qnx_binaries": [
+        "58d09b039d3ec4b990324042a41a0182f8aa6562b497f48ff521d73153c3cb48",
+        "0487113a071a2a02d1386e7c3b097af8f0f63147e08b6ce4bd916ffea876e125"
+      ]
+    },
+    "a6": {
+      "choice": [
+        0,
+        1,
+        1
+      ],
+      "source_sha256": "f2920ebe7845125a490311cf37d0a9bb2b4df531ed05dc336e364ba6a003b3b0",
+      "diff_sha256": "be8a543cb9e35aece5574c6df92d4a738ccbbfd831fe7b9a67436a4211beacbb",
+      "file_bytes": 55712,
+      "executable_section_bytes": 31746,
+      "linux_binaries": [
+        "433784968736108eddef51b2aa93051c643e8e5c26aa2c9bf49273c632582f79",
+        "e8c4ef0fea92e5d163236439450f635b9e18a1b61b42d1052bb88076cbb9b537"
+      ],
+      "qnx_binaries": [
+        "948bb79e7a78f59522f6f1bca6da3fc0329993989ae596e6c6506b734cef3f6e",
+        "821971e6871718b7238c1aa7a65f82eb2fabe2e62103cc6ca3f75c1cf824526a"
+      ]
+    },
+    "a7": {
+      "choice": [
+        1,
+        1,
+        1
+      ],
+      "source_sha256": "a64817ac9120645a985ba36b1d4ed6fc8afc1a598a1aff15603b5b60a837ce43",
+      "diff_sha256": "9585a5452ed1cefcf11ed6b0d1b6490e8ffd101e5a91b99e323da2c76cbab11b",
+      "file_bytes": 59832,
+      "executable_section_bytes": 34962,
+      "linux_binaries": [
+        "8ed29b77466916ace864d3697e94ebd4c28a5e7b7470d097ecc93d38d8468db7",
+        "2b88e79d89dee423a2bf9da9a844a4ebb7fd4f8815b5b63cf1af937e6e91b612"
+      ],
+      "qnx_binaries": [
+        "72c00dcd19993a27e054c92fa4e80f35c725c070ec3b753dcdc6db399577bf32",
+        "767e245856390aa42976abc5604f5e9870442c3cc8163a512d0603a5c9e6212a"
+      ]
+    },
+    "a8": {
+      "choice": [
+        0,
+        0,
+        2
+      ],
+      "source_sha256": "fa25350f94062e753d25a55548f87ba7117fd48e2b088d116fba7eb8e456bc29",
+      "diff_sha256": "7436894d7a8db57ac229db8f7fc59f608c272e27ccd8d164fc56341bf436b505",
+      "file_bytes": 51512,
+      "executable_section_bytes": 27698,
+      "linux_binaries": [
+        "683fb247e4d4538c6b2e8c60925af4746edc17da90cc11ce556396bf249bad9b",
+        "ad7efc4649efd44da219fd25960b921daffbb220d2c2506d5306f51f15edab60"
+      ],
+      "qnx_binaries": [
+        "f0415a3354c5cf88c6e8a69b2cf71e2cb2540c6448cc314642b7c1e75f27a50c",
+        "c257aa54b0cb7f7f073258aad70275a0af6a3daf9afaddd1a6ef41b4206e1467"
+      ]
+    },
+    "a9": {
+      "choice": [
+        1,
+        0,
+        2
+      ],
+      "source_sha256": "90d599967b68be1b1eca031e4e04bf699ce660b5fc6c3b7a1fe2558f6a006a50",
+      "diff_sha256": "3566a19f33ef53e3f5ec696750c3da92c4cd9d64c768b0f6b5d582f4ce5575e4",
+      "file_bytes": 55712,
+      "executable_section_bytes": 30946,
+      "linux_binaries": [
+        "4ec806b69a5143301b78a31d2b267fcd282b0453d8064da2fee5a7b5f0b808d5",
+        "1e05a8ee0259f249af9a83e165c1ef675a7cfbde88934ec2d1b3774099016dae"
+      ],
+      "qnx_binaries": [
+        "93f7471847fd446b05480c8460f32ee36c7b8040cd2fa6ef7d4990d38d97fde8",
+        "aaf48a00f1e473bdb168eae297dc41e14acd794295b2cce43df61b4bf0afab47"
+      ]
+    },
+    "a10": {
+      "choice": [
+        0,
+        1,
+        2
+      ],
+      "source_sha256": "eab188ae7a31813f2e2fff26421b337c7154295a5922ecf40220a4eac86905a0",
+      "diff_sha256": "5bbe8ee0427a83147faef9c66be5fdafd5679899804c4ccb84f056be99d28049",
+      "file_bytes": 55712,
+      "executable_section_bytes": 30962,
+      "linux_binaries": [
+        "ba530c3a24fc79bb738a9e894c7af4e70e7e939bf2989ba22b8728dadbddca47",
+        "705f9ba2c8783d05662c96eced4c37e914d06398f3dbc09f87f76db89011396d"
+      ],
+      "qnx_binaries": [
+        "e371caf66dd5f6f44907da22d190865314d8b82254ad5130d0cf509c26a88d20",
+        "224ff1aa21e6b37a826f89f2ba8dbff9cb2daa6a934e31f066a9d73f23da2ac2"
+      ]
+    },
+    "a11": {
+      "choice": [
+        1,
+        1,
+        2
+      ],
+      "source_sha256": "d2d5978393bfc0dfe41d9d6b74f2155363518f7d4fd297e95d88f65d51dad710",
+      "diff_sha256": "2827e47fdb8a0245a54cd62c43b001d535e7bfb397b94d7cde5421048cb4a209",
+      "file_bytes": 59832,
+      "executable_section_bytes": 34178,
+      "linux_binaries": [
+        "a04dc9275f2d2a0bc2106fd64781a9637b6025a3ad8ad1cc426c311456ddd24a",
+        "360d35c89a8c3ceb378d9c69ec8059f6d4cc8890f09b02c1e4cca858d1d1726a"
+      ],
+      "qnx_binaries": [
+        "68c14733eddf357d61e2bd690d76855efc8c89b34a5f83898402a62fa90885d2",
+        "2a3bd86a6f80df731b9286bda040c261971b66ddbc0b6854ea52c8bf7848dc77"
+      ]
+    }
+  }
+}

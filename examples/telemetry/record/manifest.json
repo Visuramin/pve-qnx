@@ -1,0 +1,26 @@
+{
+  "engine": {
+    "LICENSE": "2af7fbe61f8058effb04caaa5e5c70876f9519964849f19b56867fb65d32d837",
+    "portlab/field.py": "94a39f3551daa6ae081814b817f0286af8b7e57f7e7b273e067adc9aef8ddd67",
+    "portlab/multisite.py": "8632e34d8d1944018b7c5f5cff4456ce20692b87041db336484e98016aa55087",
+    "portlab/preview.py": "6977c5b93306e499dbcf59ae3526c235c216d3b7491cb7490104d2d7689cc3d7",
+    "portlab/source_review.py": "54601aa6f04dbec52519b74f8a51c7774489ef177b116508dacdb60708151137",
+    "portlab/target.py": "72abea6027f343662bff50a50e9ef52c6d8665913819df664b4a1a2facc66648",
+    "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1"
+  },
+  "files": {
+    "adapted.c": "5d089837944b824fa21dc9f67ff380721295d23cd58177f8a0a816aee48bbae9",
+    "build.json": "b7a08216f1e66f3c5ed7ba3c7e563edbf07f7197a88dc2cd9296c1f2ed3a91a8",
+    "contract.json": "4084a3df38508a842c1203ede1af2e5d443be5a82c19c39ed720711919c2ff2b",
+    "execution.json": "a8a53543681dcbffec762980d0a6329642da6f090573040e4bc3b964665caf7e",
+    "identity.txt": "943e51f9e69610216f67d998a023e6169d9d8f4305f5ee8767c3eea5c97ef012",
+    "inputs": "e02b2a39c38e4f4fbe4a6d70dfde3f92da651847691fcbd24056ed32d100501d",
+    "linux_native.txt": "d389045740a19808d132358fad613b7a8709b138ec2270ef6f510deea43dfef3",
+    "linux_trial.txt": "d389045740a19808d132358fad613b7a8709b138ec2270ef6f510deea43dfef3",
+    "qnx_native.txt": "c92439272f309d098954e43f3f0691c8d9969e040286d0f3b4de9f81c1c44590",
+    "qnx_trial.txt": "d389045740a19808d132358fad613b7a8709b138ec2270ef6f510deea43dfef3",
+    "sites.json": "755c94d07baf86a479d04691110f7a7096de5f66bd00acf7b5d73b9d233ed4b5",
+    "source.c": "505187967b35932c02f09535d7ab652fa1eaf5f88e0c1faa7cbaaa47a3fc9a13",
+    "source.patch": "0d188973a62762a4ac1c66134ed35ae1991a293d1c661f764a2faff431d17f8c"
+  }
+}

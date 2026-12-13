@@ -1,0 +1,591 @@
+{
+  "title": "Paired readings",
+  "source_sha256": "505187967b35932c02f09535d7ab652fa1eaf5f88e0c1faa7cbaaa47a3fc9a13",
+  "selected": [
+    1,
+    2
+  ],
+  "defines": [],
+  "rows": [
+    {
+      "group": "control",
+      "input": "1.25,1.25",
+      "expected": "EVEN 3ff4000000000000 3ff4000000000000"
+    },
+    {
+      "group": "control",
+      "input": "2,4",
+      "expected": "UP 4000000000000000 4010000000000000"
+    },
+    {
+      "group": "control",
+      "input": "-0.0,0.0",
+      "expected": "EVEN 8000000000000000 0000000000000000"
+    },
+    {
+      "group": "control",
+      "input": "7.5,2.25",
+      "expected": "DOWN 401e000000000000 4002000000000000"
+    },
+    {
+      "group": "control",
+      "input": "-4.25,-4.5",
+      "expected": "DOWN c011000000000000 c012000000000000"
+    },
+    {
+      "group": "control",
+      "input": "2.0,-2.0",
+      "expected": "DOWN 4000000000000000 c000000000000000"
+    },
+    {
+      "group": "control",
+      "input": "8.125,8.25",
+      "expected": "UP 4020400000000000 4020800000000000"
+    },
+    {
+      "group": "control",
+      "input": "-1,1",
+      "expected": "UP bff0000000000000 3ff0000000000000"
+    },
+    {
+      "group": "holdout",
+      "input": "-22789640005.171,73374736521.209",
+      "expected": "UP c21539793d14af1b 42311579a0893581"
+    },
+    {
+      "group": "holdout",
+      "input": "-4269258003.5824,9030243228.2456",
+      "expected": "UP c1efcef6a272a305 4200d1f49ce1f6fd"
+    },
+    {
+      "group": "holdout",
+      "input": "-239117230.81771,-248073987.33553",
+      "expected": "DOWN c1ac81475da2aae3 c1ad929e06abca97"
+    },
+    {
+      "group": "holdout",
+      "input": "-51281565.236686,70369037.322364",
+      "expected": "UP c18873f4e9e4bba1 4190c6fc354a19ca"
+    },
+    {
+      "group": "holdout",
+      "input": "8106275.7326651,522749.3784573",
+      "expected": "DOWN 415eec48eee3fc29 411fe7f5838a4f7a"
+    },
+    {
+      "group": "holdout",
+      "input": "390125.28542218,565121.06766184",
+      "expected": "UP 4117cfb52445b643 41213f0222a4929c"
+    },
+    {
+      "group": "holdout",
+      "input": "7797.100543175,55401.326157419",
+      "expected": "UP 40be7519bd329076 40eb0d2a6fe1aefe"
+    },
+    {
+      "group": "holdout",
+      "input": "-6310.1833573082,-105.0692738628",
+      "expected": "UP c0b8a62ef0812a34 c05a446efba3cc64"
+    },
+    {
+      "group": "holdout",
+      "input": "954.69509297642,-69.10857271332",
+      "expected": "DOWN 408dd58f8ce80b3a c05146f2daf73ca2"
+    },
+    {
+      "group": "holdout",
+      "input": "-79979890229.445,-20863196249.597",
+      "expected": "UP c2329f2c463571ec c2136e2c71666354"
+    },
+    {
+      "group": "holdout",
+      "input": "-3489830929.5330,-1407584919.5510",
+      "expected": "UP c1ea005302310e56 c1d4f982a5e34396"
+    },
+    {
+      "group": "holdout",
+      "input": "-935391735.18208,-387179070.06623",
+      "expected": "UP c1cbe078fb974e66 c1b713e23e10f473"
+    },
+    {
+      "group": "holdout",
+      "input": "-42116956.361116,-75121106.646004",
+      "expected": "DOWN c184153ae2e390c9 c191e9074a958213"
+    },
+    {
+      "group": "holdout",
+      "input": "-6822258.0614200,3578493.7888106",
+      "expected": "UP c15a065c83ee4e27 414b4d3ee4f7bee9"
+    },
+    {
+      "group": "holdout",
+      "input": "-441275.22175572,-552158.75866381",
+      "expected": "DOWN c11aeeece313ee74 c120d9bd846f9539"
+    },
+    {
+      "group": "holdout",
+      "input": "-1172.739422767,9162.693371358",
+      "expected": "UP c09252f52b3de8bb 40c1e558c064854c"
+    },
+    {
+      "group": "holdout",
+      "input": "1461.7396575239,-1421.5889087184",
+      "expected": "DOWN 4096d6f568c82d90 c096365b0ae3176e"
+    },
+    {
+      "group": "holdout",
+      "input": "-854.42195584334,829.39472031801",
+      "expected": "UP c08ab3602a629c03 4089eb286320475b"
+    },
+    {
+      "group": "holdout",
+      "input": "38569750412.978,-4979389960.388",
+      "expected": "DOWN 4221f5df5f19f4bc c1f28cb76086353f"
+    },
+    {
+      "group": "holdout",
+      "input": "8322719374.0921,-2948124836.8664",
+      "expected": "DOWN 41ff0129e8e1793e c1e5f71a149bb98c"
+    },
+    {
+      "group": "holdout",
+      "input": "-818791909.22916,-42129109.38187",
+      "expected": "UP c1c866e2f29d551d c18416b6ab0e11dc"
+    },
+    {
+      "group": "holdout",
+      "input": "-85424402.747343,-66725371.845229",
+      "expected": "UP c1945de44afd477c c18fd12fdec3076c"
+    },
+    {
+      "group": "holdout",
+      "input": "-9954580.1739221,-4979021.1840178",
+      "expected": "UP c162fca28590c514 c152fe534bc6f298"
+    },
+    {
+      "group": "holdout",
+      "input": "908221.75457833,-11329.92200945",
+      "expected": "DOWN 412bb77b82581743 c0c620f60467d92d"
+    },
+    {
+      "group": "holdout",
+      "input": "-32648.615999863,-38685.993913610",
+      "expected": "DOWN c0dfe2276c8ab07b c0e2e3bfce23ea40"
+    },
+    {
+      "group": "holdout",
+      "input": "6149.8709286716,7766.6475363923",
+      "expected": "UP 40b805def52e71ac 40be56a5c4f1ebe6"
+    },
+    {
+      "group": "holdout",
+      "input": "-100.13799390302,-544.18931414116",
+      "expected": "DOWN c05908d4e461212c c0810183b721e79f"
+    },
+    {
+      "group": "holdout",
+      "input": "-66609492845.873,-46150921785.797",
+      "expected": "UP c22f047866dbbefa c2257d9e5c739810"
+    },
+    {
+      "group": "holdout",
+      "input": "-646664865.6248,-6016147114.1484",
+      "expected": "DOWN c1c345a950cff972 c1f66971eaa25fd9"
+    },
+    {
+      "group": "holdout",
+      "input": "-569835414.57872,-729727206.12231",
+      "expected": "DOWN c1c0fb7fcb4a137f c1c5bf60730fa7db"
+    },
+    {
+      "group": "holdout",
+      "input": "8125080.340657,73144363.438701",
+      "expected": "UP 415efea615cd5305 41917060adc13ad6"
+    },
+    {
+      "group": "holdout",
+      "input": "5660785.5878819,-118205.4830614",
+      "expected": "DOWN 4155981c659fdb68 c0fcdbd7ba9e972f"
+    },
+    {
+      "group": "holdout",
+      "input": "402927.99045006,-952988.77068339",
+      "expected": "DOWN 411897bff6388a60 c12d15398a970367"
+    },
+    {
+      "group": "holdout",
+      "input": "-89699.718479100,18482.142650907",
+      "expected": "UP c0f5e63b7ee3f0d6 40d20c8921314514"
+    },
+    {
+      "group": "holdout",
+      "input": "-6457.8998123047,-1404.1036184730",
+      "expected": "UP c0b939e65a19653a c095f06a1af60330"
+    },
+    {
+      "group": "holdout",
+      "input": "345.34559490434,-298.44740961988",
+      "expected": "DOWN 407595878e85bcdf c072a72896fd54ce"
+    },
+    {
+      "group": "holdout",
+      "input": "29667396028.504,-46737433593.050",
+      "expected": "DOWN 421ba14226f20419 c225c38947f2199a"
+    },
+    {
+      "group": "holdout",
+      "input": "-3870626020.2703,-92337103.9756",
+      "expected": "UP c1ecd6a21c88a64c c19603cf3fe703b0"
+    },
+    {
+      "group": "holdout",
+      "input": "1951180.59252,705669377.07867",
+      "expected": "UP 413dc5cc97af6406 41c507d4808a11dc"
+    },
+    {
+      "group": "holdout",
+      "input": "-39977760.776830,-51133672.948599",
+      "expected": "DOWN c18310190636f2a6 c18861e74796bb13"
+    },
+    {
+      "group": "holdout",
+      "input": "-9651852.2386720,8133750.3292606",
+      "expected": "UP c16268d187a33376 415f071d95129b0d"
+    },
+    {
+      "group": "holdout",
+      "input": "463000.21403289,-418311.35356083",
+      "expected": "DOWN 411c4260db2b701b c119881d6a0bd9a8"
+    },
+    {
+      "group": "holdout",
+      "input": "82431.485435459,61373.114443775",
+      "expected": "DOWN 40f41ff7c457f8cc 40edf7a3a985fddb"
+    },
+    {
+      "group": "holdout",
+      "input": "1924.5980868132,-1101.4326186425",
+      "expected": "DOWN 409e126470de9b74 c09135bb0061a4b6"
+    },
+    {
+      "group": "holdout",
+      "input": "-815.23572522067,196.10406814053",
+      "expected": "UP c08979e2c3e78cf6 4068835486b58438"
+    },
+    {
+      "group": "holdout",
+      "input": "85276692848.963,-35883423176.793",
+      "expected": "DOWN 4233dae31170f687 c220b5a32b919604"
+    },
+    {
+      "group": "holdout",
+      "input": "3064898195.5143,8737806684.5624",
+      "expected": "UP 41e6d5d452707525 42004682cae47fcc"
+    },
+    {
+      "group": "holdout",
+      "input": "626426629.20548,720541349.42538",
+      "expected": "UP 41c2ab41829a4d2b 41c5794b52b672da"
+    },
+    {
+      "group": "holdout",
+      "input": "-60284270.904922,-11608804.029353",
+      "expected": "UP c18cbeeb773d47bf c166245c80f075b4"
+    },
+    {
+      "group": "holdout",
+      "input": "1670695.9406621,411008.0112331",
+      "expected": "DOWN 41397e27f0cf3b3c 411916000b80b095"
+    },
+    {
+      "group": "holdout",
+      "input": "-720271.77643475,-423937.44231886",
+      "expected": "UP c125fb1f8d88db05 c119e005c4ef3c38"
+    },
+    {
+      "group": "holdout",
+      "input": "-37776.996802006,-35439.146148292",
+      "expected": "UP c0e2721fe5cd520b c0e14de4ad3f2ed0"
+    },
+    {
+      "group": "holdout",
+      "input": "-2539.4828077574,-1225.7794416145",
+      "expected": "UP c0a3d6f732941094 c093271e25f14dad"
+    },
+    {
+      "group": "holdout",
+      "input": "-862.22309097745,-408.70866367415",
+      "expected": "UP c08af1c8e3ec2172 c0798b56afb88566"
+    },
+    {
+      "group": "holdout",
+      "input": "26213176166.036,99040661035.574",
+      "expected": "UP 421869b54d9824dd 42370f488e2b92f2"
+    },
+    {
+      "group": "holdout",
+      "input": "5447159742.1512,4010914480.9329",
+      "expected": "DOWN 41f44ad0fbe26b51 41ede236561dda51"
+    },
+    {
+      "group": "holdout",
+      "input": "-878810515.44483,106230753.52071",
+      "expected": "UP c1ca30cac9b8f030 419953cf86153501"
+    },
+    {
+      "group": "holdout",
+      "input": "3090127.429476,42586247.160163",
+      "expected": "UP 41479367b6f911cf 41844e843948038a"
+    },
+    {
+      "group": "holdout",
+      "input": "1413359.4345833,9670181.7264541",
+      "expected": "UP 413590ef6f40d9e5 416271c4b73f1cab"
+    },
+    {
+      "group": "holdout",
+      "input": "-806583.91620509,-863522.81461364",
+      "expected": "DOWN c1289d6fd518d564 c12a5a45a11509fd"
+    },
+    {
+      "group": "holdout",
+      "input": "-52762.543325398,-82794.311896504",
+      "expected": "DOWN c0e9c35162ebf1f0 c0f436a4fd873047"
+    },
+    {
+      "group": "holdout",
+      "input": "401.5505499180,-2936.3989584739",
+      "expected": "DOWN 407918cf0d6e4a02 c0a6f0cc4448fbba"
+    },
+    {
+      "group": "holdout",
+      "input": "258.52159636492,-566.70261484956",
+      "expected": "DOWN 40702858756e10b4 c081b59ef488c45a"
+    },
+    {
+      "group": "holdout",
+      "input": "53986308854.820,-98613497389.776",
+      "expected": "DOWN 422923ab65eda3d7 c236f5d28e2dc6a8"
+    },
+    {
+      "group": "holdout",
+      "input": "9420972979.1589,8773566307.3414",
+      "expected": "DOWN 42018c451d99456d 4200578ffb1abb30"
+    },
+    {
+      "group": "holdout",
+      "input": "-206334389.05410,38156086.59171",
+      "expected": "UP c1a898d36a1bb2ff 418231b9b4bbd274"
+    },
+    {
+      "group": "holdout",
+      "input": "-91732972.006487,-52309773.322618",
+      "expected": "UP c195deefb006a487 c188f1786a94b8bf"
+    },
+    {
+      "group": "holdout",
+      "input": "-6637881.3015422,-9931359.3275277",
+      "expected": "DOWN c159524e534c77a8 c162f14bea7b1b5f"
+    },
+    {
+      "group": "holdout",
+      "input": "425804.94105610,-182380.24666118",
+      "expected": "DOWN 4119fd33c3a435d5 c1064361f9297f2a"
+    },
+    {
+      "group": "holdout",
+      "input": "-78593.842888940,33516.101688867",
+      "expected": "UP c0f3301d7c791cf7 40e05d83410902c4"
+    },
+    {
+      "group": "holdout",
+      "input": "-8493.4842162383,4059.1702432676",
+      "expected": "UP c0c096bdfacc35d8 40afb6572a20256a"
+    },
+    {
+      "group": "holdout",
+      "input": "-888.52179631803,-341.57928649687",
+      "expected": "UP c08bc42ca38c48e6 c0755944c1eaf123"
+    },
+    {
+      "group": "holdout",
+      "input": "41465837282.395,-97247412447.905",
+      "expected": "DOWN 42234f1cedc4ca3d c236a465c0dfe7ae"
+    },
+    {
+      "group": "holdout",
+      "input": "5229089176.8584,-9977595885.9525",
+      "expected": "DOWN 41f37ad9198dbc02 c20295b03f6f9eb8"
+    },
+    {
+      "group": "holdout",
+      "input": "716077475.75883,-399560101.88940",
+      "expected": "DOWN 41c5573cd1e12157 c1b7d0cda5e3afb8"
+    },
+    {
+      "group": "holdout",
+      "input": "-64997224.671759,-94220045.954855",
+      "expected": "DOWN c18efe3b455fc32f c19676bc37d1c582"
+    },
+    {
+      "group": "holdout",
+      "input": "-8925494.7226958,4094525.4360538",
+      "expected": "UP c1610626d72052f1 414f3d1eb7d09c65"
+    },
+    {
+      "group": "holdout",
+      "input": "-199208.63288579,881085.99299301",
+      "expected": "UP c108514510266cd1 412ae37bfc69946e"
+    },
+    {
+      "group": "holdout",
+      "input": "-42513.936632180,31174.833536197",
+      "expected": "UP c0e4c23df8e40caf 40de71b558a83489"
+    },
+    {
+      "group": "holdout",
+      "input": "2006.0484215392,-5364.5515510404",
+      "expected": "DOWN 409f5831956a7d25 c0b4f48d3272f098"
+    },
+    {
+      "group": "holdout",
+      "input": "-990.66671073064,-599.86791967273",
+      "expected": "UP c08ef5556c6f7fee c082bef17fde8f71"
+    },
+    {
+      "group": "holdout",
+      "input": "13455878960.931,84327688839.922",
+      "expected": "UP 42091043598772b0 4233a2526a87ec08"
+    },
+    {
+      "group": "holdout",
+      "input": "3244493011.9291,1583307309.1514",
+      "expected": "DOWN 41e82c611a7dbb30 41d797d68b49b08a"
+    },
+    {
+      "group": "holdout",
+      "input": "-230834972.70874,551873437.65183",
+      "expected": "UP c1ab8486396adff8 41c07275ced36f2a"
+    },
+    {
+      "group": "holdout",
+      "input": "-44992032.776532,5748863.221742",
+      "expected": "UP c185743106365669 4155ee1fce31055c"
+    },
+    {
+      "group": "holdout",
+      "input": "6154133.2107147,-1672576.9234663",
+      "expected": "DOWN 415779e54d7c5982 c1398580ec684995"
+    },
+    {
+      "group": "holdout",
+      "input": "-670575.64092518,648187.46526133",
+      "expected": "UP c12476df4827585f 4123c7f6ee36bba9"
+    },
+    {
+      "group": "holdout",
+      "input": "92443.680448104,31184.283644455",
+      "expected": "DOWN 40f691bae31d8d15 40de7412273b127b"
+    },
+    {
+      "group": "holdout",
+      "input": "7032.4811663772,2731.8390456621",
+      "expected": "DOWN 40bb787b2db83e02 40a557ad97649d24"
+    },
+    {
+      "group": "holdout",
+      "input": "-831.88457267346,497.66574383004",
+      "expected": "UP c089ff139ad67b91 407f1aa6e3009892"
+    },
+    {
+      "group": "holdout",
+      "input": "-73546805593.213,-39234263358.587",
+      "expected": "UP c2311fbb31593687 c2224516b27d2c8b"
+    },
+    {
+      "group": "holdout",
+      "input": "4981021808.4288,-4266484037.8811",
+      "expected": "DOWN 41f28e45c706dc5d c1efc9ac28bc31f9"
+    },
+    {
+      "group": "holdout",
+      "input": "950659194.86968,682132041.59904",
+      "expected": "DOWN 41cc54f43d6f51ad 41c4544124ccad58"
+    },
+    {
+      "group": "holdout",
+      "input": "-62757692.838083,-95747418.866575",
+      "expected": "DOWN c18decd9e6b464dc c196d3f56b775f70"
+    },
+    {
+      "group": "holdout",
+      "input": "7602583.8020140,-4644478.1544460",
+      "expected": "DOWN 415d0065f3543287 c151b79f89e2717a"
+    },
+    {
+      "group": "holdout",
+      "input": "-798056.98397523,-367524.74742861",
+      "expected": "UP c1285ad1f7cb99f2 c1166e92fd5decf0"
+    },
+    {
+      "group": "invalid",
+      "input": "1,",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": ",2",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "3",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "bad,2",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1,z",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1,2x",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "2,3,4",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "nan,2",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "4,inf",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1e999,1",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "4,-1e999",
+      "expected": "INVALID"
+    },
+    {
+      "group": "invalid",
+      "input": "1e+,2",
+      "expected": "INVALID"
+    }
+  ]
+}

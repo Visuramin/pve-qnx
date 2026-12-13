@@ -1,0 +1,105 @@
+{
+  "database": [
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "main.c"
+      ],
+      "directory": ".",
+      "file": "main.c"
+    },
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "channel0.c"
+      ],
+      "directory": ".",
+      "file": "channel0.c"
+    },
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "channel1.c"
+      ],
+      "directory": ".",
+      "file": "channel1.c"
+    },
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "channel2.c"
+      ],
+      "directory": ".",
+      "file": "channel2.c"
+    },
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "channel3.c"
+      ],
+      "directory": ".",
+      "file": "channel3.c"
+    },
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "channel4.c"
+      ],
+      "directory": ".",
+      "file": "channel4.c"
+    },
+    {
+      "arguments": [
+        "clang-17",
+        "-std=c11",
+        "-O2",
+        "-c",
+        "channel5.c"
+      ],
+      "directory": ".",
+      "file": "channel5.c"
+    }
+  ],
+  "files": {
+    "channel0.c": "6dcbb16fe8c64b16fd70b51d2675130b02c5e625c9de92d2564e3eb754b4fe33",
+    "channel1.c": "27717c3f3ed45ebd5162ac1266a2f3c45cecfac257eb52364abf41a833f8f0e3",
+    "channel2.c": "9be90e5afa48162dc9aec4aacad02e31d543cd009b620de59ee8cf7433dd907e",
+    "channel3.c": "0369f081863c035940be55ebf886f2e60daa00a428035afde815b42599904b1f",
+    "channel4.c": "1d541cef11bc775e6c1a1ed15e4a99d489a46c5224408fa3a7ba520f142dbe91",
+    "channel5.c": "78a2187899542f7a5af45e0a5d69928cd980c76c16c31d742579ca40e03b3814",
+    "main.c": "507ef18a7cb052d097854430cd817099a9769ca2bfed1c2ca1e29de1c88ebec1"
+  },
+  "libraries": [
+    "m"
+  ],
+  "link_order": [
+    "main.c",
+    "channel0.c",
+    "channel1.c",
+    "channel2.c",
+    "channel3.c",
+    "channel4.c",
+    "channel5.c"
+  ],
+  "root": "sample6",
+  "title": "sample6",
+  "version": 1
+}

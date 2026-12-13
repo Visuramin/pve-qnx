@@ -1,0 +1,21 @@
+{
+  "engine": {
+    "guide/lua/decimal-plan.json": "d77d0090f03572218d4f72fa1762d8ab078865a08aa61a4928fab63893d11fcf",
+    "guide/lua/qualify_decimal.py": "69e55cb9cc11f4db572a75580dde200d2281995ba7ab8aa74158d895d290ff93",
+    "portlab/target.py": "72abea6027f343662bff50a50e9ef52c6d8665913819df664b4a1a2facc66648",
+    "qualification/cases.py": "6b84f1de1d9768ef25f901391bb09d70cc1b5e10ac4832412e0ad359251d0d55",
+    "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1"
+  },
+  "files": {
+    "LUA-LICENSE": "a2de7bf6ddfdde7b8f9d014308a8f820deff40e745754a32783433a54cece894",
+    "build.json": "5716d7a7c33598f69f10750248e2ca0864b0fcfcc99ba254f186564fb99f9357",
+    "executions.json": "e8dc6a03abf41f7e206490c286279f3ae8a2fa7d7b071419c16c07c9f23a63d9",
+    "identity.txt": "943e51f9e69610216f67d998a023e6169d9d8f4305f5ee8767c3eea5c97ef012",
+    "inputs": "bf43fcf745370d8b6aaa0959666d65b27aceb7d003d05ba3327830e5d0fc2cc6",
+    "linux-adapted.txt": "b37a8967d228dd81197f4b79be1d9bdeb01c893456629781a51e28817e095823",
+    "linux-original.txt": "b37a8967d228dd81197f4b79be1d9bdeb01c893456629781a51e28817e095823",
+    "qnx-adapted.txt": "01b2cf2b70f97fd9d4f147ef4ebab8c6f4a2ffae35ed16b661af2fed1b11fa53",
+    "qnx-original.txt": "d965a4638ce7c7278e7e4040255aaacef8aca7d8f14abdab8b496702f0cb9551",
+    "source.patch": "1e64538953466ab0134c9633f88c4047684cb6a17869717807eba301c0c1d57e"
+  }
+}

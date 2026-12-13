@@ -1,0 +1,18 @@
+{
+  "scope": "Lua 5.4.8 generic double build, upstream CLI, C locale, default rounding. Only the decimal branch of l_str2dloc is eligible.",
+  "archive_sha256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae",
+  "lobject_sha256": "7a9748e38c52e45bc468cae74ccea08b98f8c53a523c1b0f9a117e5cf162c921",
+  "luaconf_sha256": "af243c94bee6d2601383e8b65ed66a0d1b4ab3b7418ff903fcd0679912160e3a",
+  "legacy": ["384.941", "5e+22", "-0.0", "2.5", "0.1", "1e-308", "9007199254740993.0", "0x1.8p+2"],
+  "decimal": ["-384.941", "1.7976931348623157e308", "-1.7976931348623157e308", "4.9406564584124654e-324", "2.2250738585072014e-308", "1.00000000000000011102230246251565404236316680908203125", "  +384.941 ", "42.0"],
+  "independent": "For i=0..23 use the first 64 bits of SHA256 ASCII(pve-lua-decimal-v9/<i>) as unsigned big-endian, modulo 99999999999999 plus 1, negative for odd i, append e-7.",
+  "hex": ["0x1.4p-1", "-0x1.8p+2", "0X1.0P+0", "0x1.0p+20"],
+  "invalid": ["", "--3", "1.2tail", ".", "inf", "nan"],
+  "acceptance": [
+    "All four processes must exit successfully, return complete rows in order and reject every malformed token with nil.",
+    "Linux native and both adapted builds must match every binary64 reference. Decimal expectations use exact rational rounding and a separate CPython check.",
+    "Native QNX must show at least one decimal mismatch. All hexadecimal controls must be correct across both builds on both systems.",
+    "Recheck the eight historical rows including six-place formatting. No originally correct printed string may regress. Report residual formatting differences independently.",
+    "A missing or altered result, changed pinned source, compile failure or failed check forbids releasing an overlay."
+  ]
+}

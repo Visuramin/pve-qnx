@@ -1,0 +1,162 @@
+[
+  {
+    "expected": "c191300882ae0923",
+    "group": "decimal",
+    "input": "[-72090144.669956725992153]"
+  },
+  {
+    "expected": "41b41725d7faf233",
+    "group": "decimal",
+    "input": "[337061335.98025815867079]"
+  },
+  {
+    "expected": "3a51cdbe3b5c2183",
+    "group": "scientific",
+    "input": "[898856335.57847154191689e-36]"
+  },
+  {
+    "expected": "c0b5458f711c8428",
+    "group": "halfway",
+    "input": "[-5445.56031969286459570867009460926055908203125]"
+  },
+  {
+    "expected": "c01a3f99b9c8f8ae",
+    "group": "halfway",
+    "input": "[-6.562109854594536439975627217791043221950531005859375]"
+  },
+  {
+    "expected": "41843615ddfeb6c4",
+    "group": "decimal",
+    "input": "[42386107.749372035179350]"
+  },
+  {
+    "expected": "c13a8eabb73ca68a",
+    "group": "decimal",
+    "input": "[-1740459.7157692038805878]"
+  },
+  {
+    "expected": "4117df50ae886ff6",
+    "group": "decimal",
+    "input": "[391124.17044234219009395]"
+  },
+  {
+    "expected": "c1298c3d00000000",
+    "group": "dyadic",
+    "input": "[-837150.5]"
+  },
+  {
+    "expected": "cae823f07aff4420",
+    "group": "scientific",
+    "input": "[-7225593214224.3004707192e+40]"
+  },
+  {
+    "expected": "41132b9600000000",
+    "group": "dyadic",
+    "input": "[314085.5]"
+  },
+  {
+    "expected": "c0609665914ebe64",
+    "group": "halfway",
+    "input": "[-132.6998983896220209999228245578706264495849609375]"
+  },
+  {
+    "expected": "c118124700000000",
+    "group": "dyadic",
+    "input": "[-394385.75]"
+  },
+  {
+    "expected": "c093171d2224a15a",
+    "group": "halfway",
+    "input": "[-1221.7784505580406175795360468327999114990234375]"
+  },
+  {
+    "expected": "b6788a0eedad8d45",
+    "group": "scientific",
+    "input": "[-268647420.30199843655557e-54]"
+  },
+  {
+    "expected": "cbbbe6a4d693728a",
+    "group": "scientific",
+    "input": "[-6841293.7034187917435786e+50]"
+  },
+  {
+    "expected": "4201b5b2d18eaa2f",
+    "group": "decimal",
+    "input": "[9507854897.8330970250123]"
+  },
+  {
+    "expected": "40aed2efcae592a2",
+    "group": "halfway",
+    "input": "[3945.468344854497217966127209365367889404296875]"
+  },
+  {
+    "expected": "4644e3e2d9fc48d7",
+    "group": "scientific",
+    "input": "[3310181188314639.8276146e+15]"
+  },
+  {
+    "expected": "c21f92b6d6d049a4",
+    "group": "decimal",
+    "input": "[-33901360564.071915806978]"
+  },
+  {
+    "expected": "406b29cbfb93bae0",
+    "group": "halfway",
+    "input": "[217.3061502347327547113309265114367008209228515625]"
+  },
+  {
+    "expected": "412b2fe900000000",
+    "group": "dyadic",
+    "input": "[890868.5]"
+  },
+  {
+    "expected": "c0a22b5b46f51474",
+    "group": "halfway",
+    "input": "[-2325.678275736567456988268531858921051025390625]"
+  },
+  {
+    "expected": "4127d71180000000",
+    "group": "dyadic",
+    "input": "[781192.75]"
+  },
+  {
+    "expected": "c06d7d519d1d67fc",
+    "group": "halfway",
+    "input": "[-235.9162126135196189125053933821618556976318359375]"
+  },
+  {
+    "expected": "d3ab342968fc517b",
+    "group": "scientific",
+    "input": "[-1134899843717853.0225575e+80]"
+  },
+  {
+    "expected": "bd668b5667f3517f",
+    "group": "scientific",
+    "input": "[-640747180.16484425885213e-21]"
+  },
+  {
+    "expected": "c10b14c400000000",
+    "group": "dyadic",
+    "input": "[-221848.5]"
+  },
+  {
+    "expected": "4107fae500000000",
+    "group": "dyadic",
+    "input": "[196444.625]"
+  },
+  {
+    "expected": "4e4135b4e168cbb5",
+    "group": "scientific",
+    "input": "[9279501094478.9458194235e+56]"
+  },
+  {
+    "expected": "41e69af554299c2d",
+    "group": "decimal",
+    "input": "[3034032801.3003145619844]"
+  },
+  {
+    "expected": "410541df00000000",
+    "group": "dyadic",
+    "input": "[174139.875]"
+  }
+]

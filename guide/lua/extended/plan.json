@@ -1,0 +1,17 @@
+{
+  "project": "Lua 5.4.8 default double CLI, V10 fixed vs extended decimal format in the validated str_format arm",
+  "origin": "V10 eaa38f1 descendant 3388d2d53e2bccf7c31eb6f198085f01d2b4a90c",
+  "seed": "pve/v11/lua/precision/signed/round-1",
+  "distribution": "Per f,e,E,g,G and decimal precision 0..99 draw one independent signed binary64 word from SHA256(seed/family/p). Cycle exponent buckets through full finite range, integral magnitudes, near one, tiny and very large. Rotate flag and field patterns. Use independent controls for carries and width. Run all rows in both interpreters on both operating systems.",
+  "flags": ["+", " ", "-", "0", "#", "+0", "-+", " #", "0#", "-0#", "+ #", " +", " #0", "-+0#", "#+", "- ", "# 0-", "0+", "-#", ""],
+  "width": [0, 1, 2, 6, 10, 19, 27, 33, 54, 80, 98, 99],
+  "boundary_words": ["0000000000000000","8000000000000000","0000000000000001","8000000000000001","000fffffffffffff","0010000000000000","7fefffffffffffff","ffefffffffffffff","4004000000000000","c00c000000000000","3ff8000000000000","4023ffffffffffff","3ff0000000000000","40c387ffffffffff","3f1a36e2eb1c432c","3ee4f8b588e368f1"],
+  "boundary_forms": ["%+f", "% #11.0f", "%-010.2f", "%+099.18f", "%#.99f", "% 010.0e", "%#12.2E", "%#.4g", "%.4G", "%+.0g", "%a", "%A"],
+  "native_forms": ["%a","%A","%.4a","%.4A","%+#22.13a","% #.13A"],
+  "nonfinite": ["7ff0000000000000","fff0000000000000","7ff8000000000000"],
+  "nonfinite_forms": ["%+f", "% f", "%012.2f", "%e", "%G", "%a", "%A"],
+  "invalid": ["%F", "%*f", "%.*f", "%*.*f", "%.100f", "%100f","%Lf", "%z","%.1.1f"],
+  "known": [{"text":"5e+22","bits":"44a52d02c7e14af6"},{"text":"9007199254740993.0","bits":"4340000000000000"}],
+  "compare": "Exact ASCII output and byte count for f,e,E,g,G. Oracle uses independent integer ratios and Decimal or Python formatting. For unmodified bare a,A accept mathematically equivalent hexadecimal forms on unchanged native outputs. Explicit hex precisions and nonfinite values are same-platform preservation controls only. Lua-invalid forms must remain errors.",
+  "accept": "All V10 input and plain fixed decisions preserved. All newly admitted finite decimal outputs and lengths exact on both platforms, including both known signed failures. Zero new regressions and zero errors in native-preservation controls. Guard probes must pass. Preserve failing evidence and change the final holdout seed for any new qualification attempt after validation changes."
+}

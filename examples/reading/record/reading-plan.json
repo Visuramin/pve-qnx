@@ -1,0 +1,8 @@
+{
+  "scenario": "Illustrative offset bucketing in an inclusive +/-384.941 mm band. The boundary and inputs deliberately include a known one-step difference from the V8 catalog and Lua observations.",
+  "source": "examples/reading/reading.c",
+  "inputs": "examples/reading/cases.txt",
+  "trial": "python3 -B workflow.py inspect --input examples/reading/reading.c --out NEW",
+  "required": "Only the automatically generated adapted.c and exact.h from inspect --out. Compile original and trial C11 -O2 -D_XOPEN_SOURCE=700 -lm with Linux Clang 17 and qcc -Vgcc_ntox86_64 -D_QNX_SOURCE, run in C locale. Measure QNX OS 8.0.0 in x86-64 QEMU. Compare the ten valid words against exact signed decimal rational conversion, including negative zero. Compare classifications against rational +/-384.941. All valid outputs in original Linux and both trial builds must match the independent reference. On both platforms, both binaries must reject all five invalid lines including overflow. For all 15 rows on each system, consumed character counts and errno must be unchanged between original and candidate. Require at least one QNX application classification improvement with no new failures to claim a decision improvement. Missing evidence, unexpected status or a failed program invalidates the result.",
+  "limits": "No blanket approval for external projects. The generated preview remains a host TRIAL. No timing claim."
+}

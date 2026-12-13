@@ -2,6 +2,7 @@
 import difflib
 import json
 import math
+import re
 import os
 from pathlib import Path
 import secrets
@@ -10,7 +11,7 @@ import statistics
 import subprocess
 import tempfile
 from .build import ROOT,compile_c
-from .numeric_trial import checked,read,save
+from .numeric_trial import check_engine,checked,read,save
 from .source_review import inspect_source as inspect_file
 from .target import capture,digest
 from qualification.cases import edges,word,floatword,config_rows
@@ -110,22 +111,33 @@ def edge_result(file,seed=None):
     rows=contract_rows(seed); items={}; local={}; globs=[]; skipped=[]; pairs={};std_mask=None
     for line in file.read_text().splitlines():
         kind,*v=line.split()
+        checked(len(v)=={"E":7,"G":2,"S":1,"F":1,"P":9,"L":3}.get(kind),
+                "malformed boundary observation")
         if kind=="E":
             m,i,k=map(int,v[:3]); key=(m,i,k)
-            checked(key not in items,"duplicate number observation")
+            checked(key not in items and m in range(4) and i in range(len(rows)) and k in range(3),
+                    "duplicate or unexpected number observation")
             items[key]=(int(v[3],16),*map(int,v[4:]))
         elif kind=="G":
             checked(int(v[0])==len(globs),"pattern order");globs.append(int(v[1]))
         elif kind=="S":skipped.append(int(v[0]))
-        elif kind=="F":std_mask=int(v[0])
+        elif kind=="F":
+            checked(std_mask is None and int(v[0])>0,"invalid or repeated FP mask")
+            std_mask=int(v[0])
         elif kind=="P":
-            m,i,ea,eb,fa,fb=map(int,v[:6]);checked((m,i) not in pairs,"duplicate paired sample")
+            m,i,ea,eb,fa,fb=map(int,v[:6])
+            checked((m,i) not in pairs and m in range(4) and i in range(len(rows)),
+                    "duplicate or unexpected paired sample")
             pairs[m,i]=(ea,eb,fa,fb,int(v[6],16),int(v[7]),int(v[8],16))
-        elif kind=="L":local[int(v[0])]=v[1:]
+        elif kind=="L":
+            checked(int(v[0]) not in local and v[1] in ("0","1") and (v[1]=="0")== (v[2]=="-"),
+                    "invalid or repeated locale")
+            local[int(v[0])]=v[1:]
         else:raise ValueError("unknown boundary record")
     checked(globs==[1,0,0,1,0,1,1,0,1,0,1,1],"fnmatch control needs review")
-    checked(0 not in skipped and set(local)==set(range(4)),"locale or rounding identity missing")
-    counts={"selection":[0,0,0],"holdout":[0,0,0]}; meta=[0,0,0];flags=[0,0,0]; mismatch=[];modes=[m for m in range(4) if m not in skipped]
+    checked(not skipped, "all four rounding modes are required for target qualification")
+    checked(set(local)==set(range(4)) and local[0]==["1","."],"C locale evidence missing")
+    counts={"selection":[0,0,0],"holdout":[0,0,0]}; meta=[0,0,0];flags=[0,0,0]; mismatch=[];modes=list(range(4))
     checked(len(items)==len(rows)*3*len(modes) and len(pairs)==len(rows)*len(modes) and std_mask,"incomplete boundary evidence")
     standard=[0,0,0];paired=0;repeat_flags=0
     for m in modes:
@@ -153,12 +165,16 @@ def ipc_result(file):
     freq=None; times={1:[],16:[]}; rates={1:[],16:[]}; cpus={1:[],16:[]};seen=set();timeout=None
     for line in file.read_text().splitlines():
         label,*tokens=line.split();v=list(map(int,tokens))
-        if label=="H":freq,=v;checked(freq>0,"invalid clock rate")
+        if label=="H":
+            checked(freq is None and len(v)==1 and v[0]>0,"invalid or repeated clock rate")
+            freq=v[0]
         elif label=="T":
-            checked(v[0]==1 and freq and v[1]>0,"empty channel did not time out");timeout=1000*v[1]/freq
+            checked(timeout is None and len(v)==2 and v[0]==1 and freq and v[1]>0,
+                    "invalid or repeated timeout")
+            timeout=1000*v[1]/freq
         elif label=="R":
             rep,b,n,elapsed,cpu,*samples=v
-            checked((rep,b) not in seen and b in times and n==(390+b-1)//b and len(samples)==n and min(samples)>0 and elapsed>=sum(samples),"invalid IPC sample")
+            checked(freq and timeout is None and cpu>=0 and (rep,b) not in seen and b in times and n==(390+b-1)//b and len(samples)==n and min(samples)>0 and elapsed>=sum(samples),"invalid IPC sample")
             seen.add((rep,b))
             if rep:
                 times[b].extend(1e6*x/freq for x in samples);rates[b].append(390*freq/elapsed);cpus[b].append(cpu/1e6)
@@ -175,17 +191,27 @@ def ipc_result(file):
 def evaluate_qualification(rec):
     pins=checked_pins();trial=read(rec/"trial.json")
     checked(read(rec/"manifest.json")=={f.name:digest(f.read_bytes()) for f in rec.iterdir() if f.name!="manifest.json"},"qualification digest mismatch")
-    current = {f:digest((ROOT/f).read_bytes()) for f in FILES}
-    if trial["engine"] != current:
-        # The shipped V7 record used the earlier source locator with the same emitter.
-        # Admit only its exact published engine map and compare every shared dependency.
-        old = trial["engine"]
-        stamp = digest(json.dumps(old,sort_keys=True,separators=(",",":")).encode())
-        checked(stamp=="763d8ef0dd00e820b5c48160f4a168ca311a8768a18ed155e0a552c52107a892"
-                and all(current.get(f)==v for f,v in old.items() if f!="portlab/qualification.py"),
-                "qualification engine or input changed")
+    check_engine(trial["engine"],FILES,
+                 {"763d8ef0dd00e820b5c48160f4a168ca311a8768a18ed155e0a552c52107a892",
+                  "20546e56f1ea8fa2bcbcd6ec2b9a4ca5dfbcfeba673b83be47108dec22dfd9cd"},
+                 {"portlab/qualification.py","portlab/numeric_trial.py","portlab/source_review.py"})
     checked(trial["pins"]==pins,"qualification input changed")
+    builds=trial["builds"]
+    programs=("edge","told","tnew","tbounded","sampleo","samplen","mold","mnew","demoold","demonew")
+    checked(set(builds)=={os+"-"+name for os in ("linux","qnx") for name in programs},
+            "incomplete TOML build record")
+    digests=set()
+    for key, info in builds.items():
+        sha=info["sha256"]
+        checked(type(info["bytes"]) is int and info["bytes"]>0 and
+                re.fullmatch("[a-f0-9]{64}",sha) and sha not in digests,
+                "invalid or repeated TOML build digest for "+key)
+        digests.add(sha)
     checked(trial["sites"]["tinyexpr"]["decision"]=="REVIEW","unexpected tinyexpr qualification")
+    for library, caller in (("tomlc99","toml_rtod_ex"), ("tomlc17","scan_float")):
+        binding=trial["sites"][library]
+        checked(binding["decision"]=="TRIAL" and binding["site"]["caller"]==caller,
+                "the recorded TOML source did not pass inspection")
     site=trial["sites"]["tomlc99"]["site"];raw=(UP/"tomlc99/toml.c").read_bytes()
     source=changed(raw,site)
     delta="".join(difflib.unified_diff(raw.decode().splitlines(True),source.decode().splitlines(True),fromfile="upstream/toml.c",tofile="candidate/toml.c"))

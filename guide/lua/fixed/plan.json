@@ -1,0 +1,25 @@
+{
+  "subject": "Lua 5.4.8 generic double CLI with the accepted decimal branch. Change one validated str_format call in lstrlib.c.",
+  "lstrlib_sha256": "3257cd857653560773947d70b65c8b8bf8ef43f920ed449587fa662224d859e1",
+  "scope": "Finite binary64, round to nearest, period radix, unmodified %f or canonical %.0f through %.18f.",
+  "holdout": "pve-lua-fixed/v10/independent/2026-12",
+  "design": "For each precision 0..18, select four signed words by SHA256(seed/index), one full exponent and three targeted regions including high-magnitude integral and near-unity values. Bypass decimal parsing with string.unpack. Record and check the observed packed word.",
+  "boundaries": [
+    ["0000000000000000", "%f"], ["8000000000000000", "%.18f"],
+    ["0000000000000001", "%.18f"], ["800fffffffffffff", "%.0f"],
+    ["0010000000000000", "%.6f"], ["7fefffffffffffff", "%.18f"],
+    ["ffefffffffffffff", "%.18f"], ["4004000000000000", "%.0f"],
+    ["c00c000000000000", "%.0f"], ["3fefffffffffffff", "%.15f"],
+    ["44a52d02c7e14af6", "%f"], ["4340000000000000", "%f"]
+  ],
+  "native_formats": ["%e", "%E", "%.5g", "%G", "%a", "%A", "%+f", "% f", "%33.6f", "%-33.6f", "%033.6f", "%#f", "%.f", "%.06f", "%.19f", "%.99f"],
+  "native_words": ["44a52d02c7e14af6", "c340000000000000"],
+  "nonfinite": ["7ff0000000000000", "fff0000000000000", "7ff8000000000000"],
+  "invalid_formats": ["%F", "%*f", "%.100f", "%100f", "%Lf", "%z"],
+  "acceptance": [
+    "Both decimal baselines must reproduce the prior 50 rows including both QNX formatting discrepancies.",
+    "All four CLIs must retain 39 decimal words, 5 hexadecimal words and six nil results. Both candidates must match every legacy and independent fixed result. Original Linux must already match.",
+    "Native control strings must remain identical per platform. Invalid formats must fail. Both guard probes must pass.",
+    "Verify the source, command, executable and capture identities. Reject incomplete, duplicated, changed or out-of-order results. Emit a new overlay only on full acceptance."
+  ]
+}

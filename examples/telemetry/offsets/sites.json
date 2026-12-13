@@ -1,0 +1,18 @@
+{
+  "original": "reading.c",
+  "selected": [
+    1
+  ],
+  "sites": [
+    {
+      "caller": "read_offset",
+      "decision": "TRIAL",
+      "end": 390,
+      "id": 1,
+      "line": 14,
+      "offset": 384,
+      "reason": "Direct double strtod(const char *, char **). Measure rounding on target."
+    }
+  ],
+  "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989"
+}

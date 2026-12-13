@@ -1,0 +1,1532 @@
+{
+  "calls": 6,
+  "explored": 64,
+  "inputs": 8,
+  "overlap": null,
+  "patch_sha256": "2baf21551b59d4eb642197e841c30afb86b1153357abac0beadf46ff58050d75",
+  "policy": "398ca4661278349a4f0431256870524b42fab9a203490aa1b3b21108a65c4114",
+  "proof": [
+    {
+      "changes": [
+        7
+      ],
+      "site": 1,
+      "without": 24,
+      "witness": [
+        7
+      ],
+      "wrong_without": [
+        7
+      ]
+    },
+    {
+      "changes": [
+        7
+      ],
+      "site": 3,
+      "without": 18,
+      "witness": [
+        7
+      ],
+      "wrong_without": [
+        7
+      ]
+    },
+    {
+      "changes": [
+        7
+      ],
+      "site": 4,
+      "without": 10,
+      "witness": [
+        7
+      ],
+      "wrong_without": [
+        7
+      ]
+    }
+  ],
+  "reason": "Lock this candidate. Confirm on separate, independently checked cases.",
+  "schema": 2,
+  "scope": "exhaustive on search cases",
+  "selection": null,
+  "space": 64,
+  "status": "PROPOSED",
+  "table": [
+    {
+      "cost": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 0,
+      "regressed": [],
+      "sites": [],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        287,
+        1
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 1,
+      "regressed": [],
+      "sites": [
+        0
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        287,
+        2
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 2,
+      "regressed": [],
+      "sites": [
+        1
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        287,
+        4
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 4,
+      "regressed": [],
+      "sites": [
+        2
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        287,
+        8
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 8,
+      "regressed": [],
+      "sites": [
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        287,
+        16
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 16,
+      "regressed": [],
+      "sites": [
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        287,
+        32
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 32,
+      "regressed": [],
+      "sites": [
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        3
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 3,
+      "regressed": [],
+      "sites": [
+        0,
+        1
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        5
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 5,
+      "regressed": [],
+      "sites": [
+        0,
+        2
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        6
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 6,
+      "regressed": [],
+      "sites": [
+        1,
+        2
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        9
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 9,
+      "regressed": [],
+      "sites": [
+        0,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        10
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 10,
+      "regressed": [],
+      "sites": [
+        1,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        12
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 12,
+      "regressed": [],
+      "sites": [
+        2,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        17
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 17,
+      "regressed": [],
+      "sites": [
+        0,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        18
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 18,
+      "regressed": [],
+      "sites": [
+        1,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        20
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 20,
+      "regressed": [],
+      "sites": [
+        2,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        24
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 24,
+      "regressed": [],
+      "sites": [
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        33
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 33,
+      "regressed": [],
+      "sites": [
+        0,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        34
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 34,
+      "regressed": [],
+      "sites": [
+        1,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        36
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 36,
+      "regressed": [],
+      "sites": [
+        2,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        40
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 40,
+      "regressed": [],
+      "sites": [
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        48
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 48,
+      "regressed": [],
+      "sites": [
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        7
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 7,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        11
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 11,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        13
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 13,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        14
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 14,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        19
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 19,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        21
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 21,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        22
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 22,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        25
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 25,
+      "regressed": [],
+      "sites": [
+        0,
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        26
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        7
+      ],
+      "mask": 26,
+      "regressed": [],
+      "sites": [
+        1,
+        3,
+        4
+      ],
+      "verdict": "MATCH"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        27
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        7
+      ],
+      "mask": 27,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "verdict": "MATCH"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        30
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 30,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        58
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        7
+      ],
+      "mask": 58,
+      "regressed": [],
+      "sites": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "verdict": "MATCH"
+    },
+    {
+      "cost": [
+        5,
+        5,
+        1435,
+        31
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 31,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        5,
+        5,
+        1435,
+        59
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        7
+      ],
+      "mask": 59,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "verdict": "MATCH"
+    },
+    {
+      "cost": [
+        5,
+        5,
+        1435,
+        62
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 62,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        6,
+        6,
+        1722,
+        63
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 63,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        28
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 28,
+      "regressed": [],
+      "sites": [
+        2,
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        35
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 35,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        37
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 37,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        38
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 38,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        41
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 41,
+      "regressed": [],
+      "sites": [
+        0,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        42
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 42,
+      "regressed": [],
+      "sites": [
+        1,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        44
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 44,
+      "regressed": [],
+      "sites": [
+        2,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        49
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 49,
+      "regressed": [],
+      "sites": [
+        0,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        50
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 50,
+      "regressed": [],
+      "sites": [
+        1,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        52
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 52,
+      "regressed": [],
+      "sites": [
+        2,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        56
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 56,
+      "regressed": [],
+      "sites": [
+        3,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        15
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 15,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        23
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 23,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        29
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 29,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        39
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 39,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        43
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 43,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        45
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 45,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        46
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 46,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        51
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 51,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        53
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 53,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        54
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 54,
+      "regressed": [],
+      "sites": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        57
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 57,
+      "regressed": [],
+      "sites": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        4,
+        4,
+        1148,
+        60
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 60,
+      "regressed": [],
+      "sites": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        5,
+        5,
+        1435,
+        47
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 47,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        5,
+        5,
+        1435,
+        55
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 55,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        5,
+        5,
+        1435,
+        61
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          7
+        ]
+      },
+      "fixed": [],
+      "mask": 61,
+      "regressed": [],
+      "sites": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "verdict": "REJECT"
+    }
+  ],
+  "trace": 26,
+  "unmeasured": 0,
+  "waves": 2,
+  "winner": 26
+}

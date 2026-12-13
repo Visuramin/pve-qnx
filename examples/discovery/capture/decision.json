@@ -1,0 +1,188 @@
+{
+  "calls": 3,
+  "inputs": 96,
+  "patch_sha256": "4c180e2fd67f07bea4a509ea7553986180c5510892860ae4fb19113fb49f29f6",
+  "policy": "67a2960b6d08daadad8b4bcdc1629f158a00d5e7c97bc0b996797a8fc150f4ce",
+  "proof": [
+    {
+      "changes": [
+        1,
+        2,
+        7,
+        8,
+        12,
+        14,
+        20,
+        26,
+        33,
+        44,
+        50,
+        53,
+        61,
+        67,
+        72,
+        81,
+        82,
+        89,
+        95
+      ],
+      "site": 0,
+      "without": 6,
+      "witness": [],
+      "wrong_without": []
+    },
+    {
+      "changes": [
+        5,
+        22,
+        31,
+        50,
+        64,
+        69,
+        83,
+        84,
+        94
+      ],
+      "site": 1,
+      "without": 5,
+      "witness": [],
+      "wrong_without": []
+    },
+    {
+      "changes": [
+        20,
+        32,
+        50,
+        52,
+        54,
+        65,
+        68,
+        76,
+        87,
+        91
+      ],
+      "site": 2,
+      "without": 3,
+      "witness": [],
+      "wrong_without": []
+    }
+  ],
+  "reason": "Independent cases passed on both systems with unchanged production builds.",
+  "schema": 1,
+  "scope": "confirmation",
+  "selection": "c9b1371d309a82704e0d5229e3640602e3e59660b1a8d1c506fff78ca836df38",
+  "status": "ACCEPT",
+  "table": [
+    {
+      "cost": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          12,
+          14,
+          20,
+          22,
+          26,
+          31,
+          32,
+          33,
+          44,
+          50,
+          52,
+          53,
+          54,
+          61,
+          64,
+          65,
+          67,
+          68,
+          69,
+          72,
+          76,
+          81,
+          82,
+          83,
+          84,
+          87,
+          89,
+          91,
+          94,
+          95
+        ]
+      },
+      "fixed": [],
+      "mask": 0,
+      "regressed": [],
+      "sites": [],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        1437,
+        7
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        12,
+        14,
+        20,
+        22,
+        26,
+        31,
+        32,
+        33,
+        44,
+        50,
+        52,
+        53,
+        54,
+        61,
+        64,
+        65,
+        67,
+        68,
+        69,
+        72,
+        76,
+        81,
+        82,
+        83,
+        84,
+        87,
+        89,
+        91,
+        94,
+        95
+      ],
+      "mask": 7,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2
+      ],
+      "verdict": "MATCH"
+    }
+  ],
+  "winner": 7
+}

@@ -14,21 +14,27 @@ def review(reason, **details):
 
 def standard_signature(declaration):
     spelling = declaration.get("type", {}).get("qualType", "")
-    normalized = re.sub(r"\s+|\b(?:__restrict__|__restrict|restrict)\b", "", spelling)
-    return normalized == "double(constchar*,char**)"
+    # Preserve identifier boundaries. A typedef called "constchar" can name a
+    # writable byte, whereas "const char" is the required read-only input.
+    normalized = re.sub(r"\b(?:__restrict__|__restrict|restrict)\b", "", spelling)
+    return re.fullmatch(r"double\s*\(\s*const\s+char\s*\*\s*,\s*char\s*\*\s*\*\s*\)", normalized) is not None
+
+
+def compiler_flags(includes, defines):
+    return ["-std=c11", "-D_XOPEN_SOURCE=700", *["-I"+str(Path(p).resolve()) for p in includes],
+            *["-D"+v for v in defines]]
 
 
 def inspect_source(path, *, includes=(), defines=()):
     path = Path(path)
-    if path.is_symlink() or not path.is_file() or path.suffix.lower() != ".c":
+    if path.is_symlink() or not path.is_file() or path.suffix != ".c":
         return review("Select a regular C translation unit.")
     if any(not Path(folder).is_dir() for folder in includes):
         return review("An include directory does not exist.")
     if any(not re.fullmatch(r"[A-Za-z_]\w*(?:=[A-Za-z0-9_]+)?", value, re.ASCII) for value in defines):
         return review("Use a macro name or NAME=value with an identifier or integer value.")
     raw = path.read_bytes()
-    flags = ["-std=c11", "-D_XOPEN_SOURCE=700", *["-I"+str(Path(p).resolve()) for p in includes],
-             *["-D"+v for v in defines]]
+    flags = compiler_flags(includes, defines)
     result = subprocess.run(["clang-17", *flags, "-Xclang", "-ast-dump=json", "-fsyntax-only",
                              str(path.resolve())], capture_output=True, timeout=45)
     if result.returncode:
@@ -38,6 +44,10 @@ def inspect_source(path, *, includes=(), defines=()):
     tree = json.loads(result.stdout)
     for f in tree["inner"]:
         if f.get("kind") == "FunctionDecl" and f.get("name") == "strtod":
+            if f.get("storageClass") == "static" or any(
+                n.get("kind") == "AsmLabelAttr" for n in f.get("inner", [])
+            ):
+                return review("A redirected or internal strtod symbol needs manual tracing.")
             if any(n.get("kind") == "CompoundStmt" for n in f.get("inner", [])):
                 return review("The translation unit defines its own strtod.")
             if not standard_signature(f):
@@ -45,6 +55,8 @@ def inspect_source(path, *, includes=(), defines=()):
     refs, calls = set(), []
     for function in tree["inner"]:
         if function.get("loc", {}).get("includedFrom"):
+            if any(node.get("referencedDecl", {}).get("name") == "strtod" for node in tree_nodes(function)):
+                return review("An included file also references strtod. Inspect its conversion separately.")
             continue
         if function.get("kind") == "VarDecl":
             if any(n.get("referencedDecl", {}).get("name") == "strtod" for n in tree_nodes(function)):
@@ -55,6 +67,8 @@ def inspect_source(path, *, includes=(), defines=()):
         if body is None:
             continue
         for node in tree_nodes(body):
+            if node.get("kind") == "FunctionDecl" and node.get("name") == "strtod":
+                return review("A block-scope declaration of strtod needs manual tracing.")
             decl = node.get("referencedDecl", {})
             if node.get("kind") == "DeclRefExpr" and decl.get("name") == "strtod":
                 refs.add(node["id"])

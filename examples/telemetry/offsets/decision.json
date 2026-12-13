@@ -1,0 +1,31 @@
+{
+  "decision": "ACCEPT",
+  "manifest_sha256": "8ae2f88e8c4e18b387afb091ec3402db31335c772deb5c8517fd39372cb41094",
+  "mismatch_rows": {
+    "linux_native": [],
+    "linux_trial": [],
+    "qnx_native": [
+      7,
+      12,
+      15,
+      18,
+      19,
+      21,
+      22,
+      25,
+      26,
+      27,
+      30,
+      31,
+      41,
+      42
+    ],
+    "qnx_trial": []
+  },
+  "regressions": [],
+  "rows": 48,
+  "selected": [
+    1
+  ],
+  "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989"
+}

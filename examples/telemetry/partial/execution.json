@@ -1,0 +1,30 @@
+{
+  "linux_native": {
+    "binary_sha256": "c2d69d95172640fba0bfaf7e1172672782f07867fe3a8c8ea10b9b4218eae0e8",
+    "exit": 0,
+    "input_sha256": "e02b2a39c38e4f4fbe4a6d70dfde3f92da651847691fcbd24056ed32d100501d",
+    "output_sha256": "d389045740a19808d132358fad613b7a8709b138ec2270ef6f510deea43dfef3",
+    "system": "linux"
+  },
+  "linux_trial": {
+    "binary_sha256": "08050f41ad08435d17055a1a20e8484e8b5164e195b71d73eb719478fb1ba0c0",
+    "exit": 0,
+    "input_sha256": "e02b2a39c38e4f4fbe4a6d70dfde3f92da651847691fcbd24056ed32d100501d",
+    "output_sha256": "d389045740a19808d132358fad613b7a8709b138ec2270ef6f510deea43dfef3",
+    "system": "linux"
+  },
+  "qnx_native": {
+    "binary_sha256": "f8c7037e9c9799e0497852d72d2b8644f2cf941da1a82ec446b8f23bf9bbf435",
+    "exit": 0,
+    "input_sha256": "e02b2a39c38e4f4fbe4a6d70dfde3f92da651847691fcbd24056ed32d100501d",
+    "output_sha256": "c92439272f309d098954e43f3f0691c8d9969e040286d0f3b4de9f81c1c44590",
+    "system": "QNX 8.0.0 x86pc"
+  },
+  "qnx_trial": {
+    "binary_sha256": "4156c5bfc11929220bfdffe3b2ef01d4c0903a14aed4a5f6abc39aaf9cefb732",
+    "exit": 0,
+    "input_sha256": "e02b2a39c38e4f4fbe4a6d70dfde3f92da651847691fcbd24056ed32d100501d",
+    "output_sha256": "f6cbf74086aae3b9379725c02cdb1d61a55a1a4650115542a895c441774f7f5d",
+    "system": "QNX 8.0.0 x86pc"
+  }
+}

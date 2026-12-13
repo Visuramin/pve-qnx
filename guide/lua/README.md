@@ -1,5 +1,7 @@
 # Reproduce an unchanged application's result
 
+This page preserves the original observation. The [separate follow-up](decimal.md) qualifies a change to the decimal branch and measures the two outstanding display differences.
+
 The protocol fixed Lua 5.4.8 and eight literal inputs before fetching or building the interpreter. The inputs cover known behaviours and controls. Lua was new to this evaluation. The operating systems used the same C sources, C locale and default rounding. The script calls tonumber, serializes the stored double in big-endian form, then requests six fractional places. Python float/fromhex, struct.pack and format provide the reference.
 
 Download the [original Lua 5.4.8 tarball](https://www.lua.org/ftp/lua-5.4.8.tar.gz). Its [published SHA-256](https://www.lua.org/ftp/) is `4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae`. On the Linux host from the codelab, with the SDK sourced, run from the repository root using Python 3.12 or newer.

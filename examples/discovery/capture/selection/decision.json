@@ -1,0 +1,331 @@
+{
+  "calls": 3,
+  "inputs": 48,
+  "patch_sha256": "4c180e2fd67f07bea4a509ea7553986180c5510892860ae4fb19113fb49f29f6",
+  "policy": "67a2960b6d08daadad8b4bcdc1629f158a00d5e7c97bc0b996797a8fc150f4ce",
+  "proof": [
+    {
+      "changes": [
+        30,
+        31,
+        42,
+        44
+      ],
+      "site": 0,
+      "without": 6,
+      "witness": [
+        30,
+        31,
+        42,
+        44
+      ],
+      "wrong_without": [
+        30,
+        31,
+        42,
+        44
+      ]
+    },
+    {
+      "changes": [
+        34,
+        38,
+        41,
+        42,
+        43
+      ],
+      "site": 1,
+      "without": 5,
+      "witness": [
+        34,
+        38,
+        41,
+        42,
+        43
+      ],
+      "wrong_without": [
+        34,
+        38,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "changes": [
+        33,
+        36,
+        44
+      ],
+      "site": 2,
+      "without": 3,
+      "witness": [
+        33,
+        36,
+        44
+      ],
+      "wrong_without": [
+        33,
+        36,
+        44
+      ]
+    }
+  ],
+  "reason": "Lock this candidate. Confirm on separate, independently checked cases.",
+  "schema": 1,
+  "scope": "exhaustive on search cases",
+  "selection": null,
+  "status": "PROPOSED",
+  "table": [
+    {
+      "cost": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          30,
+          31,
+          33,
+          34,
+          36,
+          38,
+          41,
+          42,
+          43,
+          44
+        ]
+      },
+      "fixed": [],
+      "mask": 0,
+      "regressed": [],
+      "sites": [],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        516,
+        1
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          33,
+          34,
+          36,
+          38,
+          41,
+          42,
+          43,
+          44
+        ]
+      },
+      "fixed": [
+        30,
+        31
+      ],
+      "mask": 1,
+      "regressed": [],
+      "sites": [
+        0
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        476,
+        2
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          30,
+          31,
+          33,
+          36,
+          42,
+          44
+        ]
+      },
+      "fixed": [
+        34,
+        38,
+        41,
+        43
+      ],
+      "mask": 2,
+      "regressed": [],
+      "sites": [
+        1
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        1,
+        1,
+        445,
+        4
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          30,
+          31,
+          34,
+          38,
+          41,
+          42,
+          43,
+          44
+        ]
+      },
+      "fixed": [
+        33,
+        36
+      ],
+      "mask": 4,
+      "regressed": [],
+      "sites": [
+        2
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        1437,
+        7
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        30,
+        31,
+        33,
+        34,
+        36,
+        38,
+        41,
+        42,
+        43,
+        44
+      ],
+      "mask": 7,
+      "regressed": [],
+      "sites": [
+        0,
+        1,
+        2
+      ],
+      "verdict": "MATCH"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        992,
+        3
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          33,
+          36,
+          44
+        ]
+      },
+      "fixed": [
+        30,
+        31,
+        34,
+        38,
+        41,
+        42,
+        43
+      ],
+      "mask": 3,
+      "regressed": [],
+      "sites": [
+        0,
+        1
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        921,
+        6
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          30,
+          31,
+          42,
+          44
+        ]
+      },
+      "fixed": [
+        33,
+        34,
+        36,
+        38,
+        41,
+        43
+      ],
+      "mask": 6,
+      "regressed": [],
+      "sites": [
+        1,
+        2
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        961,
+        5
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          34,
+          38,
+          41,
+          42,
+          43
+        ]
+      },
+      "fixed": [
+        30,
+        31,
+        33,
+        36,
+        44
+      ],
+      "mask": 5,
+      "regressed": [],
+      "sites": [
+        0,
+        2
+      ],
+      "verdict": "REJECT"
+    }
+  ],
+  "winner": 7
+}

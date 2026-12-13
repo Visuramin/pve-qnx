@@ -1,0 +1,22 @@
+--- original/src/lobject.c
++++ adapted/src/lobject.c
+@@ -18,6 +18,10 @@
+ #include <string.h>
+ 
+ #include "lua.h"
++/* PVE decimal conversion */
++#include "exact.h"
++_Static_assert(_Generic((lua_Number)0, double: 1, default: 0), "Lua double required");
++
+ 
+ #include "lctype.h"
+ #include "ldebug.h"
+@@ -228,7 +232,7 @@
+ static const char *l_str2dloc (const char *s, lua_Number *result, int mode) {
+   char *endptr;
+   *result = (mode == 'x') ? lua_strx2number(s, &endptr)  /* try to convert */
+-                          : lua_str2number(s, &endptr);
++                          : pve_exact(s, &endptr);
+   if (endptr == s) return NULL;  /* nothing recognized? */
+   while (lisspace(cast_uchar(*endptr))) endptr++;  /* skip trailing spaces */
+   return (*endptr == '\0') ? endptr : NULL;  /* OK iff no trailing chars */

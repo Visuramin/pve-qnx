@@ -1,113 +1,250 @@
-# Trace a configuration value from text to QNX memory
+# Can you trust a passing output test?
 
-**Audience** · A C developer porting a parser or comparing serialized results. **Time** · Allow 10–15 minutes for replay. Fresh execution additionally requires a configured Linux/QNX host. **Outcome** · Read a binary64 mismatch, reject a failed candidate and produce a source overlay you can inspect.
+[Start offline](#1-compare-the-digits) · [Inspect a C file](#3-inspect-a-c-file) · [Run on QNX 8](#4-run-on-qnx-8) · [Explore other projects](#more-labs)
 
-## 1. Read the same value on two systems
+You are reviewing a change to a C program that prints JSON numbers. Its output matches the reference. Would you ship it?
 
-Extract the package into a new directory. Open a shell beside `workflow.py`. Use Python 3.11 or newer. On Windows, `py` may replace `python`.
+By the end of this lab you will be able to tell a conversion error from a display error, decide which call sites need edits, and check a proposed change on inputs kept separate from selection.
 
-```sh
-python -B workflow.py doctor
-python -B workflow.py review --out first-review
-```
+| Path | What you need | What you get |
+|---|---|---|
+| 1–2 · Offline | Complete source checkout, Python 3.11+ | Recalculate a recorded decision. No SDK, extra packages or network access required. |
+| 3 · Inspect | Linux x86-64, Clang 17 and C development headers | Preview a source change without running the application. |
+| 4 · Measure | The reviewed YAJL sources, Linux tools and your own licensed QNX environment | Build and run both platforms. Only a successful confirmation delivers a separate source tree. |
 
-Open **first-review/evidence.html**. The sibling **approved** directory contains the matching source overlay. Both outputs become visible together after the checks finish. Under **TOML configuration**, select **tomlc17**. Enter **384.941** in the search box. Read the original and adapted hexadecimal words. If the box is empty, clear the differences-only filter. Change the library to **tomlc99**. Both versions parse entire configuration documents. The additional 64 generated values use different seeds for each version. In **JSON catalog**, find the same decimal in the depth field of event **us6000m0w6**. Its reference ends in **1893** and the original QNX word ends in **1894**. The difference matters to byte-for-byte replay. Its geophysical impact was not measured.
+Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. The recordings come from the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`), running on Linux and QNX OS 8.0.0 in an x86-64 QEMU guest.
 
-![The interactive configuration evidence](guide/config-replay.png)
+## 1. Compare the digits
 
-## 2. Ask the source what it calls
+Run the text-only view. Focus on **Input 2** in array 1.
 
-On a Linux host with Clang 17, run the following commands. Offline learners can open `qualification-record/trial.json` for the saved decisions and `qualification-record/modern.patch` for the exact edit.
+~~~sh
+python3 -B replay/check.py --row 1 --text-only
+~~~
 
-```sh
-python3 -B workflow.py inspect --input qualification/upstream/tomlc17/src/tomlc17.c
-python3 -B workflow.py inspect --input qualification/upstream/tinyexpr/tinyexpr.c
-```
+~~~text
+Build                     Printed
+a0 Original               -263466
+a1 Reader only            -263467
+a8 Display only           -263466
+a9 Both edits             -263466
+~~~
 
-The first command yields **TRIAL**, the containing function, a byte range and the source digest. The second yields **REVIEW**. Predict what an automatic text replacement might do to a different parser. PVE changes only admitted calls in the supported pinned sources. The original arguments including the end pointer stay in place.
+The expected text is `-263466`. **Write down which versions you would keep.** If the reader edit makes the digits wrong, would you discard it?
 
-![How observation and source acceptance fit together](guide/qualification-path.png)
+Now look one step earlier. A binary64 word is the 64 bits of the number passed to the display, shown here as 16 hexadecimal digits. The uninstrumented program supplied the text. A separate traced build supplied the words. The ordinary output had to agree across both builds.
 
-## 3. Make the tempting repair fail
+~~~sh
+python3 -B replay/check.py --row 1
+~~~
 
-```sh
-python -B workflow.py overlay --try-wide --out rejected-wide
-python -B workflow.py overlay --out approved
-```
+<details>
+<summary>Check your answer</summary>
 
-The first command exits 2. Check that the output directory was never created. Doubling the conversion precision still missed eight of 110 JSON calibration inputs. The second command prints **ACCEPT**. Open `approved/decision.json`, `approved/tomlc17/tomlc17.c` and the corresponding original. Check that the four library directories carry their licenses. To compile the changed TOML source, include the overlay root in your header search path. The TOML and JSON helpers have different validated domains.
+| Build | Printed | Binary64 word | What happened |
+|---|---:|---|---|
+| a0 | -263466 | `c11014a9ffffffff` | The text hid a value difference. |
+| a1 | -263467 | `c11014aa00000000` | The reader supplied the expected value. The display rounded it differently. |
+| a8 | -263466 | `c11014a9ffffffff` | Changing the display alone left the value wrong. |
+| a9 | -263466 | `c11014aa00000000` | Both checks passed. |
 
-## 4. Test the numerical contract
+**Keep a9 for this comparison.** The two words are adjacent representable values. Six significant digits cannot reveal every such difference. The same initial and final text concealed two different computations.
 
-In **Conversion limits**, compare the native, earlier bounded and integer-ratio results on 128 held-out strings. The six selection inputs were separate. The integer path rounds to nearest, ties to even, for supported decimal tokens, including subnormals. The probe captures the consumed prefix, errno and flags. Other rounding modes, an unsupported radix or an unsupported token use the native result. Up to 800 coefficient digits and the bounded token length apply. Read `qualification/exact.h` for its guards. Separate libc calls can differ in raw flag bits. Inspect the same-call measurements to see what the wrapper changed. In Linux with Clang 17 and the MPFR runtime, optionally cross-check the conversion and host oracle:
+</details>
 
-```sh
-python3 -B -m qualification.crosscheck --count 4096
-```
+For an interactive view, choose an unused file name, run the optional command below and open `walkthrough.html` in a browser.
 
-## 5. Boot the target and reproduce the decision
+~~~sh
+python3 -B replay/view.py --out walkthrough.html
+~~~
 
-Use a licensed QNX OS 8.0.0 x86-64 raw disk, QNX SDP 8 and Ubuntu with Clang 17, Linux development headers, qemu-img and qemu-system-x86_64. See the [guest setup and baseline exercises](guide/calendar-lab.md). The image must boot to the documented serial shell and provide the required utilities. Use a new output directory on the Linux filesystem.
+Choose **Original**, select **1** and **Second value**, then choose **Show bits**. Switch between **Reader only**, **Display only** and **Both edits**. Keep the selected array fixed while you watch the two checks change.
 
-```sh
-. "$HOME/qnx800/qnxsdp-env.sh"
-DISK="$HOME/cci-qnx-target/output/disk-qemu"
-RUN="$(mktemp -d)/run"
-python3 -B workflow.py run --disk "$DISK" --out "$RUN" --seed lab-independent-2
-python3 -B workflow.py replay --record "$RUN/record"
-python3 -B workflow.py report --record "$RUN/record" --out "$RUN/report.html"
-python3 -B -m unittest discover -s tests -v
-```
+## 2. Decide which edits matter
 
-The runner builds for both systems and boots four disposable overlays. It decides among calendar recipes, tries numerical candidates and tests library calls, then qualifies the TOML programs and measures messaging. Only a successful run creates `accepted/`. Remove the seed option to obtain new held-out data. Counts for the generated inputs and timings can change. The archived USGS inputs stay fixed.
+Check all 12 combinations and the 17 source and license files bound to the recorded controller.
 
-## 6. Interpret the QNX timing
+~~~sh
+python3 -B replay/check.py --all --source
+~~~
 
-Open **QNX messaging**. Compare median, p95 and p99 round-trip latency with throughput in values per second. Batching 390 values requires 25 exchanges at up to 16 per message. This is 93.6% fewer exchanges. The timing experiment alternates batch order, discards the first pair, validates payloads in another process, and tests an empty-channel timeout. The guest scheduler and host affect the tails.
+Each row in the input contains **two numbers**. A column earns one match only when both numbers meet that condition. The following four builds used the same 48 confirmation arrays.
 
-**Knowledge check** · Why can a candidate match the whole catalog and still fail? The catalog does not span the midpoint cases. Why does a successful Clang discovery say TRIAL? Only execution and independent comparisons can admit the resulting source. How would you test safety on a different architecture? Rebuild both variants, run the same target and application controls, then compare the actual records.
+| QNX build | Correct words | Correct text | Both |
+|---|---:|---:|---:|
+| a0 · Original | 10 | 34 | 9 |
+| a1 · Reader only | 48 | 28 | 28 |
+| a8 · Display only | 10 | 40 | 10 |
+| a9 · Both edits | 48 | 48 | 48 |
 
-## 7. Return to the original and clean up
+**Your turn.** How many arrays passed a text comparison while hiding a value difference? Starting from a9, how many arrays would fail if you removed each edit separately?
 
-If you compiled a separate application with the overlay, select the original upstream source and include paths in its build configuration and rebuild. PVE leaves those originals in the package. Before reclaiming space, keep the run's four evidence directories together: `record/`, `numeric-record/`, `qualification-record/` and `format-record/`. To check the saved copy, run `python3 -B workflow.py review --record /path/to/saved/record --out restored-review` from the project root. Open `restored-review/evidence.html` before removing any original captures. The run directory contains generated builds and captures. Once you have checked its path and retained the evidence you need, you can remove that experiment's directory and the offline report you created. The licensed SDK and original QNX disk are separate.
+<details>
+<summary>Work through the numbers</summary>
 
-The calendar rollback rule comes from the scheduling caller. A rejected update must retain its previously accepted shift. In that test the expected times are 07:45 and 17:30:00. A different caller can have a different contract. The QNX and Linux observations alone do not establish a C or POSIX standards violation.
+- **34 − 9 = 25** arrays passed the text check and failed the word check in a0.
+- Remove the reader edit and a8 passes 10. **48 − 10 = 38** arrays fail.
+- Remove the display edit and a1 passes 28. **48 − 28 = 20** arrays fail.
 
-## 8. Reproduce a fixed-output difference
+Some arrays belong to both failure sets. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These deliberately difficult rounding cases describe this batch alone.
 
-Open **Fixed output** in the report. The same binary64 bits for `5e+22` produce different native `%f` text. The original QNX result ends in 5695. The exact integer encoded by the bits ends in 5696. The native `%e` and `%g` columns provide supplementary controls.
+</details>
 
-```sh
-python3 -B workflow.py overlay --out fixed-overlay
-clang-17 -std=c11 -D_XOPEN_SOURCE=700 -Ifixed-overlay -Ifixed-overlay/tomlc99 fixed-overlay/tomlc99/toml_cat.c fixed-overlay/tomlc99/toml.c -lm -o fixed-cat
-./fixed-cat qualification/upstream/tomlc99/stdex/float1.toml
-```
+**Try a new example.** In array 11, look at the second number. Which stage would you investigate? Then compare array 3.
 
-The line for `flt4` should contain `49999999999999995805696.000000`. The fourth QNX guest repeats this check. Inspect `format-record/qnx-fixed.txt` for candidate and native strings. The exact reference reconstructs each finite value as a rational and rounds it once at the requested precision. The helper handles up to 18 places and a dot radix. The two adapted sites use six places. Infinity and NaN use lowercase spellings and retain the sign bit. Other call sites keep their original behavior.
+~~~sh
+python3 -B replay/check.py --row 11
+python3 -B replay/check.py --row 3
+~~~
 
-| Symptom | Next action |
+<details>
+<summary>See the two diagnoses</summary>
+
+Array 11 already has the expected word `4116b77a00000000`. The display prints `372191` where the reference calls for `372190`. Changing the reader alone cannot fix this digit.
+
+Array 3 has a different cause. The original word is `411d4eddffffffff` and the expected word is `411d4ede00000000`, exactly `480183.5`. At six significant digits that tie rounds to the even integer `480184`. The reader edit alone corrects this number from `480183`. The other arrays establish why the display edit also matters.
+
+</details>
+
+**Check a refusal.** Predict the exit code for malformed input `[20,}`.
+
+~~~sh
+python3 -B replay/check.py --negative 1
+~~~
+
+The program exits with **0** and writes a parse error to standard error. A test that checked only the exit code would lose that distinction. The replay checks standard output, standard error and status for eight separate malformed inputs. The valid arrays run together in one process.
+
+**Where does the reference come from?** The [offline checker](replay/check.py) uses rational arithmetic to reconstruct the nearest binary64 word, then decimal arithmetic to round the stored value for display. Linux is a second measured platform. The checker reconstructs and compares the digests of the recorded streams and verifies the decision. See the [record format and limits](replay/README.md), [selection](replay/select.json), [confirmation](replay/confirm.json) and [build records](replay/runs.json). A successful replay ends with `Offline check passed  |  a9  |  No guest started`. It cannot issue a new approval.
+
+## 3. Inspect a C file
+
+In a Linux Bash shell, inspect [a meter that reads millimetres](examples/reading/reading.c). This example uses a **text contract**. It teaches you to inspect a reader before moving to the two-stage terminal contract in step 4. Under WSL, use a native Linux directory for working files.
+
+~~~sh
+WORK=$(mktemp -d)
+python3 -B -m portlab.guide init examples/reading/reading.c \
+  --sample "384.941 mm" "IN 40780f0e56041893 7 0" --out "$WORK/profile"
+python3 -B -m portlab.guide preview --profile "$WORK/profile" --out "$WORK/plan"
+cat "$WORK/plan/preview.patch"
+python3 -B -m portlab.guide verify \
+  --project examples/reading/reading.c --profile "$WORK/profile"
+~~~
+
+Expect `PLAN`. Locate this proposed change.
+
+~~~diff
+-    double value = strtod(line, &end);
++    double value = pve_exact(line, &end);
+~~~
+
+The second argument still points to `end`. The program needs it to distinguish the unit suffix from the number. The final command checks that the original and snapshot still match their saved digests. This exercise measures no target behavior.
+
+**Try your own file.** Start with a reviewed, standalone C11 program that takes one line from standard input. Use a fresh `WORK` directory. Replace both occurrences of the file name and supply one input and its exact expected output without the final newline. Read `$WORK/profile/CONTRACT.md` and inspect `$WORK/plan/plan.json` before any execution. For multiple translation units, start with the [project importer](guide/import-project.md).
+
+**Practice rejecting a change.** A separate historical cJSON test tries a wider conversion.
+
+~~~sh
+python3 -B workflow.py overlay --try-wide --out "$WORK/rejected"
+~~~
+
+Expect `REVIEW | REJECT wide at cJSON`, exit 2 and no `rejected` directory. That example belongs to the older library workflow. Its counts and status codes are separate from the terminal experiment.
+
+## 4. Run on QNX 8
+
+This path starts from the original diagnostic program. The tool compares source changes in temporary copies. A live run will execute reviewed C code on the host and in the guest.
+
+### Prepare and preview
+
+Use a native Linux working directory. The host exercises were checked with Ubuntu 24.04, Python 3.12.3, Clang 17.0.6 and C development headers. Use Python 3.11+ with the `tarfile` data filter available. Supply your own [YAJL 2.1.0 source archive](https://github.com/lloyd/yajl/tree/2.1.0) and retain the [ISC notice](guide/console/YAJL-COPYING.txt). The lab links the upstream diagnostic and library C files directly with C11, `-O2` and libm.
+
+In the same Bash shell, enter the absolute archive path when prompted. Compare the digest with the [pinned archive identity](THIRD_PARTY.md). The preparation tool refuses a different archive.
+
+~~~sh
+read -r -p "YAJL 2.1.0 archive path: " YAJL_ARCHIVE
+sha256sum "$YAJL_ARCHIVE"
+T=$(mktemp -d)
+python3 -B guide/console/projects.py yajl "$YAJL_ARCHIVE" "$T/app"
+python3 -B guide/console/cases.py yajl "$T/cases" --seed 2150301
+python3 -B -m portlab.console preview --build "$T/app/build.json"
+~~~
+
+Expect two possible readers and one display. Two choices per reader and three display methods give **2 × 2 × 3 = 12** combinations. Inspect the original locations before running anything.
+
+| File | Line | Question |
+|---|---:|---|
+| `src/yajl_parser.c` | 315 | Does changing the parser’s direct `strtod` call affect these inputs? |
+| `src/yajl_tree.c` | 320 | Does this second reader need the same edit? |
+| `test/parsing/yajl_test.c` | 88 | Which output method reproduces the transcript? |
+
+<details>
+<summary>How would I describe another terminal application?</summary>
+
+Use `$T/app/build.json` as a template beside your source directory. Declare the source inventory, ordered compiler arguments, link order and libraries. The build file supplies no repair locations. The [preparation code](guide/console/projects.py) and [case generator](guide/console/cases.py) show the exact schemas.
+
+Use the `terminal6-v1` profile, with `argv` set to `[]` or `["-m"]`. Each valid row has a single-line `input`, exact `stdout` fragment and ordered `words` array of 16-digit lowercase hexadecimal values. Put the final prompt or suffix in `tail`. Each negative entry supplies `input`, `stdout`, `stderr` and integer `exit`. Include both kinds of case. Prepare distinct selection and confirmation sets before choosing a solution.
+
+This profile recognizes direct standard `strtod` calls and standalone literal `%f` or `%g` statements such as `printf("double: %g\n", value);` with a single `double`. Use the C locale, finite binary64, nearest-even rounding and masked traps. The caller must ignore the display call’s return value and floating-point flags. Dynamic formats, arbitrary command lines and programs requiring identical side effects across independent conversions need separate review. See the [terminal contract](guide/console/README.md) and [optional single-call API](guide/cformat/profiles/DECIMAL15.md).
+
+</details>
+
+### Select on 24 arrays
+
+Activate your licensed QNX SDP 8 environment with `qcc`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Check the [guest prerequisites](guide/calendar-lab.md) including serial shell, FAT transfer and guest utilities. Use a single agreed lock path for all runs sharing the guest. Keep the lock outside the project. Each guest uses a temporary disk overlay with networking disabled.
+
+**Stop and inspect the sources, build and both case files.** Only use `--execute-reviewed` after review. Keep the same shell for the remaining steps.
+
+~~~sh
+read -r -p "QNX raw disk path: " DISK
+read -r -p "Shared guest lock path: " LOCK
+python3 -B -m portlab.console select --build "$T/app/build.json" \
+  --data "$T/cases/select.json" --out "$T/search" --disk "$DISK" \
+  --lock "$LOCK" --objective code --execute-reviewed
+~~~
+
+Proceed only after `PROPOSED`. Read `$T/search/review.json` and compare the proposed diff with the original. Save the full 64-character `review` digest printed by **your selection** separately. In the recorded run the winner was `a9`. Adding `--host-only` to selection with a different output directory builds both targets and runs Linux only. Its `HOST_TEST` result cannot advance to confirmation.
+
+### Confirm on 48 separate arrays
+
+Enter the saved selection digest as `PIN`. The command verifies the selection and rejects reused input or overlapping binary64 words. This public seed reproduces a known fixture. For a new engineering decision, reserve new data before selection.
+
+~~~sh
+read -r -p "Selection review digest: " PIN
+python3 -B -m portlab.console confirm --build "$T/app/build.json" \
+  --selection "$T/search" --pin "$PIN" --data "$T/cases/confirm.json" \
+  --out "$T/check" --disk "$DISK" --lock "$LOCK" --objective code --execute-reviewed
+~~~
+
+On `ACCEPT`, retain the newly printed **confirmation** `review` digest separately. Use that value for `CONFIRM_PIN`. The `selection` and `export` fields identify different objects.
+
+~~~sh
+read -r -p "Confirmation review digest: " CONFIRM_PIN
+python3 -B -m portlab.console verify-delivery --selection "$T/search" \
+  --selection-pin "$PIN" --record "$T/check" --pin "$CONFIRM_PIN"
+~~~
+
+Expect `OFFLINE_RECHECK` with `delivery_intact: true` and `approval_issued: false`. This last command checks both decisions and the delivered source bytes without starting a guest.
+
+### Inspect the result and roll back
+
+Open `$T/check/a9.diff` if your winner was a9. The parser and display changed. The tree reader stayed untouched because adding that edit passed no extra arrays. Among correct two-edit options, a5 and a9 tied at **55,712 file bytes**. The `code` objective preferred a9 because its allocated executable sections used **30,946 bytes** versus **31,730**. This choice optimizes a size metric. File length and execution time are separate measurements.
+
+| Terminal result | Next step |
 |---|---|
-| Output path exists | Choose a fresh path. Retain the earlier output for comparison. |
-| Source or record digest disagrees | Recover the pinned copy and examine the difference before running again. |
-| Clang, qcc or QEMU missing | Run doctor in the same Linux shell after sourcing the SDK. Offline replay works independently. |
-| Serial boot times out | Check image architecture, startup marker and guest utilities in the calendar lab. Retain the serial log. |
-| No row appears | Clear the text search or differences-only checkbox. Use the fixed USGS document for a deterministic example. |
+| `KEEP` | The original met the selection contract. Leave it in place. |
+| `REVIEW` | Read the reason. Check the input, reviewed hashes and unused destinations. Do not export. |
+| `PROPOSED` | Save the selection digest and use separate confirmation cases. |
+| `ACCEPT` | Keep `$T/check/delivery/source` with `$T/check/delivery/decision.json`. |
+| `OFFLINE_RECHECK` | Inspect integrity of an existing record. No new decision is issued. |
 
-[JSON and source exercises](guide/json-lab.md) · [Calendar exercises and guest prerequisites](guide/calendar-lab.md) · [Upstream licenses](THIRD_PARTY.md)
+For a separate rebuild, inspect the compiler and link arrays under the winning key in `$T/check/builds.json`. For recovery, rebuild the untouched `$T/app/parser` using the `a0` recipe. No reverse patch to your working files is required. Keep the evidence and digests you need, then discard only temporary working copies you created. Choose a fresh output path for another run.
 
+## More labs
 
-## Read a fresh target result and know when to stop
+- [JSON and TOML](guide/json-lab.md) · From the source root, run `python3 -B workflow.py review --out first-review` with an unused output directory. Open `first-review/evidence.html`, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit. Review the [Jansson document checks](guide/jansson/README.md) separately.
+- [Calendar](guide/calendar-lab.md) · See how a date can parse successfully and route a request to the wrong queue.
+- [Paired readings](examples/telemetry/README.md) · Trace more than one conversion in an application.
+- [Discovery](guide/discovery.md) · Explore measured subsets and a separate confirmation. The [mixed-document exercise](guide/mixed/README.md) checks Jansson successes and refusals together.
+- [Shared sources](guide/linked-build.md) · Build two programs with Make or CMake and preserve the neighboring target.
+- [Support matrix](guide/support.md) · Check which examples share inputs, where the limits lie and which tests apply to your project.
 
-Obtain the licensed [QNX SDP and target image through QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere). Follow the [QNX SDP 8 quick start](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/about.html) before the fresh-run exercise.
-
-In **Fixed output**, compare the Linux and QNX rows for `5e+22`. Check the stored word, then the last integer digit. In the newer **Lua experiment**, the same input also prints a different last digit. Follow the [eight-input exercise](guide/lua/README.md) and inspect all rows. Which discrepancy disappears when reading only the printed six-place value?
-
-Use this sequence when reviewing a result. **REVIEW** keeps unsupported code for manual analysis. **TRIAL** identifies a source location. A generated overlay or diff identifies the change. Build records identify compiler success. The QNX capture, independent expected output and acceptance receipt together establish target qualification. A rejected alternative leaves the original source available. Work in a new directory for each run. To roll back, point your build back to the original tree. If a fresh run is interrupted, retain its partial directory for diagnosis and retry in a new directory. An incomplete run cannot supply a complete review bundle.
-
-The three-command replay, report and overlay workflow and the single review command produced identical bytes in 19 files across three paired runs. The medians were 2.05 and 0.76 seconds on the same Linux host. Both paths used existing QNX observations. Neither ran a compiler or transferred files. [Individual measurements and output digests](guide/review-comparison.json).
-
-## Follow one JSON number through the original application
-
-Use the [Jansson exercise](guide/jansson/README.md) to trace the largest finite binary64 value. Compare the upstream process exit code, the word stored by each loading API and the decimals emitted by each serializer. The exercise includes the capture, the exact upstream revision, instructions for a new guest run, and the accepted one-call source change.
-
-Run `python -B workflow.py jansson --record jansson-record`. In the QNX output, find the 16 finite documents for which the original CLI wrote an incorrect value and the four for which it returned a parse error. The qualified CLI produces the expected value for all 44 finite documents. To check the other eight cases, open the [decision record](jansson-record/decision.json) and find `cli_overflow_rejected` and `cli_syntax_rejected` under the QNX candidate. Each count is four. Compare the CLI rows with the values stored by the file, string and buffer loaders in the [guest transcript](jansson-record/qnx.txt).
+[Back to PVE](README.md) · [Source notices](THIRD_PARTY.md)

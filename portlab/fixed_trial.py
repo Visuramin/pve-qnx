@@ -3,11 +3,12 @@ from itertools import product
 from pathlib import Path
 import os
 import random
+import re
 import shutil
 import struct
 import subprocess
 from .build import ROOT, compile_c
-from .numeric_trial import checked, read, save
+from .numeric_trial import check_engine, checked, read, save
 from .target import target, capture, digest
 
 Q = ROOT/"qualification"
@@ -54,14 +55,33 @@ def oracle(bits,p,mode):
     s=str(q).zfill(p+1)
     return sign+(s[:-p]+"."+s[-p:] if p else s)
 
+def application_outputs():
+    """Recover the two application contracts directly from the fixed TOML fixtures."""
+    groups = []
+    for n in (1, 5):
+        lines = (UP/f"stdex/float{n}.toml").read_text().splitlines()
+        groups.append([tuple(field.strip().replace("_","") for field in line.split("="))
+                       for line in lines if line.strip() and not line.startswith("#")])
+    text = "".join("{\n" + "".join(f"  {key} = {float(token):.6f},\n" for key,token in group)
+                   + "}\n" for group in groups)
+    documents = "".join("{" + ",".join('"%s":{"type":"float","value":"%s"}' % pair for pair in group)
+                        + "}\n" for group in groups)
+    return text.encode(), documents.encode()
+
+
 def evaluate(rec):
     info=read(rec/"trial.json")
-    checked(info["engine"]=={f:digest((ROOT/f).read_bytes()) for f in FILES},"format qualification engine changed")
+    check_engine(info["engine"], FILES,
+                 {"789442490ec77cb77918005bbead306f287b966a21bf8e03de0d12c2792e8f8a"},
+                 {"portlab/fixed_trial.py"})
     checked(read(rec/"manifest.json")=={p.name:digest(p.read_bytes()) for p in rec.iterdir() if p.name!="manifest.json"},
             "format qualification digest changed")
     checked(info["source"]==digest(source()),"format source identity changed")
-    expected=[(m,i,oracle(b,p,m)) for m in range(4) for i,(b,p) in enumerate(rows(info["seed"]))]
+    inputs=rows(info["seed"])
+    control_index=inputs.index((0x44a52d02c7e14af6,6))
+    expected=[(m,i,oracle(b,p,m)) for m in range(4) for i,(b,p) in enumerate(inputs)]
     results={}
+    text, documents=application_outputs()
     for osname in ("linux","qnx"):
         lines=(rec/(osname+"-fixed.txt")).read_text().splitlines()
         checked(len(lines)==len(expected)+1 and lines[-1].startswith("control "),"incomplete formatting stream")
@@ -69,12 +89,23 @@ def evaluate(rec):
         for line,(m,i,want) in zip(lines,expected):
             fields,original=line.split("|")
             checked(fields==f"{m} {i} {want}","candidate differs from exact fixed-point oracle")
+            places=inputs[i][1]
+            fraction=rf"\.[0-9]{{{places}}}" if places else ""
+            checked(re.fullmatch(r"-?(?:inf|nan|[0-9]+"+fraction+r")", original),
+                    "missing or malformed native fixed output")
             native+=want!=original
-        results[osname]={"native_errors":native,"candidate_errors":0,"fixed_e_g":lines[-1][8:].split("|")}
-    for executable in ("acat","ojson","ajson"):
-        checked((rec/("linux-"+executable+".txt")).read_bytes()==(rec/("qnx-"+executable+".txt")).read_bytes(),
-                "upstream output control differs")
-    checked((rec/"linux-ocat.txt").read_bytes()==(rec/"linux-acat.txt").read_bytes(),"original Linux application contract changed")
+        control=lines[-1][8:].split("|")
+        checked(control==[lines[control_index].split("|")[1],"5.000000e+22","5e+22"],
+                "fixed, scientific or general control incomplete or inconsistent")
+        for role in ("o","a"):
+            checked((rec/f"{osname}-{role}json.txt").read_bytes()==documents,
+                    "JSON output differs from the two source fixtures")
+            expected_text=text
+            if role=="o" and osname=="qnx":
+                expected_text=text.replace(expected[control_index][2].encode(),control[0].encode())
+            checked((rec/f"{osname}-{role}cat.txt").read_bytes()==expected_text,
+                    "fixed application output differs from the source fixtures or native control")
+        results[osname]={"native_errors":native,"candidate_errors":0,"fixed_e_g":control}
     results["upstream_original_target_differs"]=(rec/"qnx-ocat.txt").read_bytes()!=(rec/"qnx-acat.txt").read_bytes()
     return {"comparisons_per_system":len(expected),"results":results,"adapted_source_sha256":info["source"]}
 
@@ -113,7 +144,10 @@ def attach(rec,tree):
     d=tree/"tomlc99"
     (d/"toml_cat.c").write_bytes(source())
     shutil.copyfile(Q/"fixed.h",tree/"fixed.h")
+    shutil.copyfile(ROOT/"LICENSE",tree/"PVE-LICENSE")
     receipt=read(tree/"decision.json")
     receipt["format_record_sha256"]=digest((rec/"manifest.json").read_bytes())
+    receipt["files_sha256"]={p.relative_to(tree).as_posix():digest(p.read_bytes())
+                             for p in tree.rglob("*") if p.is_file() and p!=tree/"decision.json"}
     save(tree/"decision.json",receipt)
 

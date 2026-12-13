@@ -1,0 +1,523 @@
+{
+  "seal": "0324a1fcb634143da8b0eabd25ac0884758f27dd45f50bd35ebfb374ccb342ac",
+  "observed": {
+    "identity.txt": "QNX 8.0.0 x86pc\n",
+    "linux-a0.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069592}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77091998, -8.555448689107088, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77091998, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.732540783707, -3632839954.0121999, {\"scale\": 9481.1185212001255}], \"ref\": 3507.732540783707, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204943, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719291, -9457930.5160255991, {\"scale\": 6336.8634990807568}], \"ref\": 9622.6091226719291, \"meta\": [null, 3, 84036.897289586996]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.694785098287, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.39406427674965, -1961016092.6698999, {\"scale\": 4.7273794837559464}], \"ref\": 511.39406427674965, \"meta\": [null, 3, 68387744.829439998]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096827, {\"scale\": 6552555649.9295998}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198814]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916863, -453553.43569163, {\"scale\": 1376.4513131028611}], \"ref\": 91.380831416916863, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663485, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017715]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642265}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "linux-a1.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069592}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77091998, -8.555448689107088, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77091998, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.732540783707, -3632839954.0121999, {\"scale\": 9481.1185212001255}], \"ref\": 3507.732540783707, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204943, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719291, -9457930.5160255991, {\"scale\": 6336.8634990807568}], \"ref\": 9622.6091226719291, \"meta\": [null, 3, 84036.897289586996]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.694785098287, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.39406427674965, -1961016092.6698999, {\"scale\": 4.7273794837559464}], \"ref\": 511.39406427674965, \"meta\": [null, 3, 68387744.829439998]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096827, {\"scale\": 6552555649.9295998}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198814]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916863, -453553.43569163, {\"scale\": 1376.4513131028611}], \"ref\": 91.380831416916863, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663485, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017715]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642265}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "linux-t0.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069592}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 c1173eef7aa12ce1 c1173eef7aa12ce1 18 0\n@pvetrace 0 1 408a5dc7a33b9bce 408a5dc7a33b9bce 48 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 41c18dde9e85e743 41c18dde9e85e743 17 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77091998, -8.555448689107088, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77091998, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n@pvetrace 0 1 41bec52ff2c55b03 41bec52ff2c55b03 17 0\n@pvetrace 0 1 c0211c63c544a45c c0211c63c544a45c 53 0\n@pvetrace 0 1 4116e430b8244128 4116e430b8244128 17 0\n@pvetrace 0 1 41bec52ff2c55b03 41bec52ff2c55b03 17 0\n@pvetrace 0 1 40aa6335fae2654a 40aa6335fae2654a 47 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.732540783707, -3632839954.0121999, {\"scale\": 9481.1185212001255}], \"ref\": 3507.732540783707, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n@pvetrace 0 1 40ab67770f95ea04 40ab67770f95ea04 47 0\n@pvetrace 0 1 c1eb1117a24063f1 c1eb1117a24063f1 18 0\n@pvetrace 0 1 40c2848f2bb3e336 40c2848f2bb3e336 45 0\n@pvetrace 0 1 40ab67770f95ea04 40ab67770f95ea04 47 0\n@pvetrace 0 1 4151f5a091098626 4151f5a091098626 17 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204943, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 c04e622422d97d66 c04e622422d97d66 52 0\n@pvetrace 0 1 4136a640f89e774f 4136a640f89e774f 17 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 407bd64e4cc5be74 407bd64e4cc5be74 49 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719291, -9457930.5160255991, {\"scale\": 6336.8634990807568}], \"ref\": 9622.6091226719291, \"meta\": [null, 3, 84036.897289586996]}\n@pve-err 0\n@pvetrace 0 1 40c2cb4df7bb5198 40c2cb4df7bb5198 45 0\n@pvetrace 0 1 c1620a215083481e c1620a215083481e 18 0\n@pvetrace 0 1 40b8c0dd0e4697fa 40b8c0dd0e4697fa 46 0\n@pvetrace 0 1 40c2cb4df7bb5198 40c2cb4df7bb5198 45 0\n@pvetrace 0 1 40f4844e5b4c5373 40f4844e5b4c5373 17 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.694785098287, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 c0a79163badf55c8 c0a79163badf55c8 48 0\n@pvetrace 0 1 418888145ee6a6e3 418888145ee6a6e3 17 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 4096b34e3402855c 4096b34e3402855c 48 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.39406427674965, -1961016092.6698999, {\"scale\": 4.7273794837559464}], \"ref\": 511.39406427674965, \"meta\": [null, 3, 68387744.829439998]}\n@pve-err 0\n@pvetrace 0 1 407ff64e1657d296 407ff64e1657d296 49 0\n@pvetrace 0 1 c1dd38aec72adfa4 c1dd38aec72adfa4 18 0\n@pvetrace 0 1 4012e8d62ada0d78 4012e8d62ada0d78 53 0\n@pvetrace 0 1 407ff64e1657d296 407ff64e1657d296 49 0\n@pvetrace 0 1 41904e0e835158b8 41904e0e835158b8 17 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096827, {\"scale\": 6552555649.9295998}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198814]}\n@pve-err 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 c083ed8228a1ab18 c083ed8228a1ab18 49 0\n@pvetrace 0 1 41f86901081edfa4 41f86901081edfa4 17 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 405952924508e7c0 405952924508e7c0 51 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916863, -453553.43569163, {\"scale\": 1376.4513131028611}], \"ref\": 91.380831416916863, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n@pvetrace 0 1 4056d85f8abc3ca0 4056d85f8abc3ca0 50 0\n@pvetrace 0 1 c11baec5be25f258 c11baec5be25f258 18 0\n@pvetrace 0 1 409581ce2505a42e 409581ce2505a42e 48 0\n@pvetrace 0 1 4056d85f8abc3ca0 4056d85f8abc3ca0 50 0\n@pvetrace 0 1 413d284561137b07 413d284561137b07 17 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663485, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017715]}\n@pve-err 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 c0fd9a0957b8f824 c0fd9a0957b8f824 45 0\n@pvetrace 0 1 412bbe3c61b0f1a5 412bbe3c61b0f1a5 17 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 40decad2c8f7683c 40decad2c8f7683c 45 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642265}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 c0c1b39cf9751e69 c0c1b39cf9751e69 19 0\n@pvetrace 0 1 40cb9b393559d8e4 40cb9b393559d8e4 46 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 413541eef72ed784 413541eef72ed784 17 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 c0e9e1a126792b86 c0e9e1a126792b86 45 0\n@pvetrace 0 1 4200e3caf09486c2 4200e3caf09486c2 17 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 40f5ef8c6e97de42 40f5ef8c6e97de42 43 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n@pvetrace 0 1 3ff0000000000000 3ff0000000000000 3 0\n@pvetrace 0 1 4000000000000000 4000000000000000 3 0\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "linux-t1.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069592}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 c1173eef7aa12ce1 c1173eef7aa12ce1 18 0\n@pvetrace 0 1 408a5dc7a33b9bce 408a5dc7a33b9bce 48 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 41c18dde9e85e743 41c18dde9e85e743 17 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77091998, -8.555448689107088, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77091998, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n@pvetrace 0 1 41bec52ff2c55b03 41bec52ff2c55b03 17 0\n@pvetrace 0 1 c0211c63c544a45c c0211c63c544a45c 53 0\n@pvetrace 0 1 4116e430b8244128 4116e430b8244128 17 0\n@pvetrace 0 1 41bec52ff2c55b03 41bec52ff2c55b03 17 0\n@pvetrace 0 1 40aa6335fae2654a 40aa6335fae2654a 47 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.732540783707, -3632839954.0121999, {\"scale\": 9481.1185212001255}], \"ref\": 3507.732540783707, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n@pvetrace 0 1 40ab67770f95ea04 40ab67770f95ea04 47 0\n@pvetrace 0 1 c1eb1117a24063f1 c1eb1117a24063f1 18 0\n@pvetrace 0 1 40c2848f2bb3e336 40c2848f2bb3e336 45 0\n@pvetrace 0 1 40ab67770f95ea04 40ab67770f95ea04 47 0\n@pvetrace 0 1 4151f5a091098626 4151f5a091098626 17 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204943, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 c04e622422d97d66 c04e622422d97d66 52 0\n@pvetrace 0 1 4136a640f89e774f 4136a640f89e774f 17 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 407bd64e4cc5be74 407bd64e4cc5be74 49 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719291, -9457930.5160255991, {\"scale\": 6336.8634990807568}], \"ref\": 9622.6091226719291, \"meta\": [null, 3, 84036.897289586996]}\n@pve-err 0\n@pvetrace 0 1 40c2cb4df7bb5198 40c2cb4df7bb5198 45 0\n@pvetrace 0 1 c1620a215083481e c1620a215083481e 18 0\n@pvetrace 0 1 40b8c0dd0e4697fa 40b8c0dd0e4697fa 46 0\n@pvetrace 0 1 40c2cb4df7bb5198 40c2cb4df7bb5198 45 0\n@pvetrace 0 1 40f4844e5b4c5373 40f4844e5b4c5373 17 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.694785098287, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 c0a79163badf55c8 c0a79163badf55c8 48 0\n@pvetrace 0 1 418888145ee6a6e3 418888145ee6a6e3 17 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 4096b34e3402855c 4096b34e3402855c 48 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.39406427674965, -1961016092.6698999, {\"scale\": 4.7273794837559464}], \"ref\": 511.39406427674965, \"meta\": [null, 3, 68387744.829439998]}\n@pve-err 0\n@pvetrace 0 1 407ff64e1657d296 407ff64e1657d296 49 0\n@pvetrace 0 1 c1dd38aec72adfa4 c1dd38aec72adfa4 18 0\n@pvetrace 0 1 4012e8d62ada0d78 4012e8d62ada0d78 53 0\n@pvetrace 0 1 407ff64e1657d296 407ff64e1657d296 49 0\n@pvetrace 0 1 41904e0e835158b8 41904e0e835158b8 17 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096827, {\"scale\": 6552555649.9295998}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198814]}\n@pve-err 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 c083ed8228a1ab18 c083ed8228a1ab18 49 0\n@pvetrace 0 1 41f86901081edfa4 41f86901081edfa4 17 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 405952924508e7c0 405952924508e7c0 51 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916863, -453553.43569163, {\"scale\": 1376.4513131028611}], \"ref\": 91.380831416916863, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n@pvetrace 0 1 4056d85f8abc3ca0 4056d85f8abc3ca0 50 0\n@pvetrace 0 1 c11baec5be25f258 c11baec5be25f258 18 0\n@pvetrace 0 1 409581ce2505a42e 409581ce2505a42e 48 0\n@pvetrace 0 1 4056d85f8abc3ca0 4056d85f8abc3ca0 50 0\n@pvetrace 0 1 413d284561137b07 413d284561137b07 17 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663485, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017715]}\n@pve-err 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 c0fd9a0957b8f824 c0fd9a0957b8f824 45 0\n@pvetrace 0 1 412bbe3c61b0f1a5 412bbe3c61b0f1a5 17 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 40decad2c8f7683c 40decad2c8f7683c 45 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642265}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 c0c1b39cf9751e69 c0c1b39cf9751e69 19 0\n@pvetrace 0 1 40cb9b393559d8e4 40cb9b393559d8e4 46 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 413541eef72ed784 413541eef72ed784 17 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 c0e9e1a126792b86 c0e9e1a126792b86 45 0\n@pvetrace 0 1 4200e3caf09486c2 4200e3caf09486c2 17 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 40f5ef8c6e97de42 40f5ef8c6e97de42 43 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n@pvetrace 0 1 3ff0000000000000 3ff0000000000000 3 0\n@pvetrace 0 1 4000000000000000 4000000000000000 3 0\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "qnx-a0.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069603}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77092004, -8.5554486891070862, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77092004, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.7325407837079, -3632839954.0122004, {\"scale\": 9481.1185212001274}], \"ref\": 3507.7325407837079, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204935, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719309, -9457930.5160255991, {\"scale\": 6336.8634990807577}], \"ref\": 9622.6091226719309, \"meta\": [null, 3, 84036.89728958701]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.6947850982879, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.3940642767497, -1961016092.6699002, {\"scale\": 4.7273794837559455}], \"ref\": 511.3940642767497, \"meta\": [null, 3, 68387744.829440013]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096839, {\"scale\": 6552555649.9296007}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198817]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916848, -453553.43569163, {\"scale\": 1376.4513131028609}], \"ref\": 91.380831416916848, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663486, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017719]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642267}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "qnx-a1.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069592}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77091998, -8.555448689107088, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77091998, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.732540783707, -3632839954.0121999, {\"scale\": 9481.1185212001255}], \"ref\": 3507.732540783707, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204943, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719291, -9457930.5160255991, {\"scale\": 6336.8634990807568}], \"ref\": 9622.6091226719291, \"meta\": [null, 3, 84036.897289586996]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.694785098287, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.39406427674965, -1961016092.6698999, {\"scale\": 4.7273794837559464}], \"ref\": 511.39406427674965, \"meta\": [null, 3, 68387744.829439998]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096827, {\"scale\": 6552555649.9295998}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198814]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916863, -453553.43569163, {\"scale\": 1376.4513131028611}], \"ref\": 91.380831416916863, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663485, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017715]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642265}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "qnx-t0.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069603}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 c1173eef7aa12ce1 c1173eef7aa12ce1 18 0\n@pvetrace 0 1 408a5dc7a33b9bcf 408a5dc7a33b9bcf 48 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 41c18dde9e85e743 41c18dde9e85e743 17 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77092004, -8.5554486891070862, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77092004, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n@pvetrace 0 1 41bec52ff2c55b04 41bec52ff2c55b04 17 0\n@pvetrace 0 1 c0211c63c544a45b c0211c63c544a45b 53 0\n@pvetrace 0 1 4116e430b8244128 4116e430b8244128 17 0\n@pvetrace 0 1 41bec52ff2c55b04 41bec52ff2c55b04 17 0\n@pvetrace 0 1 40aa6335fae2654a 40aa6335fae2654a 47 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.7325407837079, -3632839954.0122004, {\"scale\": 9481.1185212001274}], \"ref\": 3507.7325407837079, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n@pvetrace 0 1 40ab67770f95ea06 40ab67770f95ea06 47 0\n@pvetrace 0 1 c1eb1117a24063f2 c1eb1117a24063f2 18 0\n@pvetrace 0 1 40c2848f2bb3e337 40c2848f2bb3e337 45 0\n@pvetrace 0 1 40ab67770f95ea06 40ab67770f95ea06 47 0\n@pvetrace 0 1 4151f5a091098626 4151f5a091098626 17 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204935, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 c04e622422d97d65 c04e622422d97d65 52 0\n@pvetrace 0 1 4136a640f89e774f 4136a640f89e774f 17 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 407bd64e4cc5be74 407bd64e4cc5be74 49 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719309, -9457930.5160255991, {\"scale\": 6336.8634990807577}], \"ref\": 9622.6091226719309, \"meta\": [null, 3, 84036.89728958701]}\n@pve-err 0\n@pvetrace 0 1 40c2cb4df7bb5199 40c2cb4df7bb5199 45 0\n@pvetrace 0 1 c1620a215083481e c1620a215083481e 18 0\n@pvetrace 0 1 40b8c0dd0e4697fb 40b8c0dd0e4697fb 46 0\n@pvetrace 0 1 40c2cb4df7bb5199 40c2cb4df7bb5199 45 0\n@pvetrace 0 1 40f4844e5b4c5374 40f4844e5b4c5374 17 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.6947850982879, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 c0a79163badf55ca c0a79163badf55ca 48 0\n@pvetrace 0 1 418888145ee6a6e3 418888145ee6a6e3 17 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 4096b34e3402855c 4096b34e3402855c 48 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.3940642767497, -1961016092.6699002, {\"scale\": 4.7273794837559455}], \"ref\": 511.3940642767497, \"meta\": [null, 3, 68387744.829440013]}\n@pve-err 0\n@pvetrace 0 1 407ff64e1657d297 407ff64e1657d297 49 0\n@pvetrace 0 1 c1dd38aec72adfa5 c1dd38aec72adfa5 18 0\n@pvetrace 0 1 4012e8d62ada0d77 4012e8d62ada0d77 53 0\n@pvetrace 0 1 407ff64e1657d297 407ff64e1657d297 49 0\n@pvetrace 0 1 41904e0e835158b9 41904e0e835158b9 17 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096839, {\"scale\": 6552555649.9296007}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198817]}\n@pve-err 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 c083ed8228a1ab19 c083ed8228a1ab19 49 0\n@pvetrace 0 1 41f86901081edfa5 41f86901081edfa5 17 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 405952924508e7c2 405952924508e7c2 51 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916848, -453553.43569163, {\"scale\": 1376.4513131028609}], \"ref\": 91.380831416916848, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n@pvetrace 0 1 4056d85f8abc3c9f 4056d85f8abc3c9f 50 0\n@pvetrace 0 1 c11baec5be25f258 c11baec5be25f258 18 0\n@pvetrace 0 1 409581ce2505a42d 409581ce2505a42d 48 0\n@pvetrace 0 1 4056d85f8abc3c9f 4056d85f8abc3c9f 50 0\n@pvetrace 0 1 413d284561137b07 413d284561137b07 17 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663486, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017719]}\n@pve-err 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 c0fd9a0957b8f825 c0fd9a0957b8f825 45 0\n@pvetrace 0 1 412bbe3c61b0f1a5 412bbe3c61b0f1a5 17 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 40decad2c8f7683d 40decad2c8f7683d 45 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642267}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 c0c1b39cf9751e69 c0c1b39cf9751e69 19 0\n@pvetrace 0 1 40cb9b393559d8e5 40cb9b393559d8e5 46 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 413541eef72ed784 413541eef72ed784 17 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 c0e9e1a126792b86 c0e9e1a126792b86 45 0\n@pvetrace 0 1 4200e3caf09486c2 4200e3caf09486c2 17 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 40f5ef8c6e97de42 40f5ef8c6e97de42 43 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n@pvetrace 0 1 3ff0000000000000 3ff0000000000000 3 0\n@pvetrace 0 1 4000000000000000 4000000000000000 3 0\n1 10 10\nunexpected token near ']'\n\n@pve-file\n",
+    "qnx-t1.txt": "\n@pve-row 0\n{\"unit\": \"mV\", \"active\": true, \"samples\": [13514.105737296512, -380859.86975546001, {\"scale\": 843.72247931069592}], \"ref\": 13514.105737296512, \"meta\": [null, 3, 589020477.04612005]}\n@pve-err 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 c1173eef7aa12ce1 c1173eef7aa12ce1 18 0\n@pvetrace 0 1 408a5dc7a33b9bcf 408a5dc7a33b9bce 48 0\n@pvetrace 0 1 40ca650d88ccbb3e 40ca650d88ccbb3e 46 0\n@pvetrace 0 1 41c18dde9e85e743 41c18dde9e85e743 17 0\n\n@pve-file\n\n@pve-row 1\n{\"unit\": \"mV\", \"active\": true, \"samples\": [516239346.77091998, -8.555448689107088, {\"scale\": 375052.17982580001}], \"ref\": 516239346.77091998, \"meta\": [null, 3, 3377.6054297207493]}\n@pve-err 0\n@pvetrace 0 1 41bec52ff2c55b04 41bec52ff2c55b03 17 0\n@pvetrace 0 1 c0211c63c544a45b c0211c63c544a45c 53 0\n@pvetrace 0 1 4116e430b8244128 4116e430b8244128 17 0\n@pvetrace 0 1 41bec52ff2c55b04 41bec52ff2c55b03 17 0\n@pvetrace 0 1 40aa6335fae2654a 40aa6335fae2654a 47 0\n\n@pve-file\n\n@pve-row 2\n{\"unit\": \"mV\", \"active\": true, \"samples\": [3507.732540783707, -3632839954.0121999, {\"scale\": 9481.1185212001255}], \"ref\": 3507.732540783707, \"meta\": [null, 3, 4707970.2662062999]}\n@pve-err 0\n@pvetrace 0 1 40ab67770f95ea06 40ab67770f95ea04 47 0\n@pvetrace 0 1 c1eb1117a24063f2 c1eb1117a24063f1 18 0\n@pvetrace 0 1 40c2848f2bb3e337 40c2848f2bb3e336 45 0\n@pvetrace 0 1 40ab67770f95ea06 40ab67770f95ea04 47 0\n@pvetrace 0 1 4151f5a091098626 4151f5a091098626 17 0\n\n@pve-file\n\n@pve-row 3\n{\"unit\": \"mV\", \"active\": true, \"samples\": [33672646.916667998, -60.766727787204943, {\"scale\": 1484352.971168}], \"ref\": 33672646.916667998, \"meta\": [null, 3, 445.39411618465169]}\n@pve-err 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 c04e622422d97d65 c04e622422d97d66 52 0\n@pvetrace 0 1 4136a640f89e774f 4136a640f89e774f 17 0\n@pvetrace 0 1 41800e6e37555608 41800e6e37555608 17 0\n@pvetrace 0 1 407bd64e4cc5be74 407bd64e4cc5be74 49 0\n\n@pve-file\n\n@pve-row 4\n{\"unit\": \"mV\", \"active\": true, \"samples\": [9622.6091226719291, -9457930.5160255991, {\"scale\": 6336.8634990807568}], \"ref\": 9622.6091226719291, \"meta\": [null, 3, 84036.897289586996]}\n@pve-err 0\n@pvetrace 0 1 40c2cb4df7bb5199 40c2cb4df7bb5198 45 0\n@pvetrace 0 1 c1620a215083481e c1620a215083481e 18 0\n@pvetrace 0 1 40b8c0dd0e4697fb 40b8c0dd0e4697fa 46 0\n@pvetrace 0 1 40c2cb4df7bb5199 40c2cb4df7bb5198 45 0\n@pvetrace 0 1 40f4844e5b4c5374 40f4844e5b4c5373 17 0\n\n@pve-file\n\n@pve-row 5\n{\"unit\": \"mV\", \"active\": true, \"samples\": [5534522.1826240998, -3016.694785098287, {\"scale\": 51446411.862622999}], \"ref\": 5534522.1826240998, \"meta\": [null, 3, 1452.8263702768227]}\n@pve-err 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 c0a79163badf55ca c0a79163badf55c8 48 0\n@pvetrace 0 1 418888145ee6a6e3 418888145ee6a6e3 17 0\n@pvetrace 0 1 41551cce8bb01cfe 41551cce8bb01cfe 17 0\n@pvetrace 0 1 4096b34e3402855c 4096b34e3402855c 48 0\n\n@pve-file\n\n@pve-row 6\n{\"unit\": \"mV\", \"active\": true, \"samples\": [511.39406427674965, -1961016092.6698999, {\"scale\": 4.7273794837559464}], \"ref\": 511.39406427674965, \"meta\": [null, 3, 68387744.829439998]}\n@pve-err 0\n@pvetrace 0 1 407ff64e1657d297 407ff64e1657d296 49 0\n@pvetrace 0 1 c1dd38aec72adfa5 c1dd38aec72adfa4 18 0\n@pvetrace 0 1 4012e8d62ada0d77 4012e8d62ada0d78 53 0\n@pvetrace 0 1 407ff64e1657d297 407ff64e1657d296 49 0\n@pvetrace 0 1 41904e0e835158b9 41904e0e835158b8 17 0\n\n@pve-file\n\n@pve-row 7\n{\"unit\": \"mV\", \"active\": true, \"samples\": [936460.84827901004, -637.68855406096827, {\"scale\": 6552555649.9295998}], \"ref\": 936460.84827901004, \"meta\": [null, 3, 101.29017759198814]}\n@pve-err 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 c083ed8228a1ab19 c083ed8228a1ab18 49 0\n@pvetrace 0 1 41f86901081edfa5 41f86901081edfa4 17 0\n@pvetrace 0 1 412c9419b251a05c 412c9419b251a05c 17 0\n@pvetrace 0 1 405952924508e7c2 405952924508e7c0 51 0\n\n@pve-file\n\n@pve-row 8\n{\"unit\": \"mV\", \"active\": true, \"samples\": [91.380831416916863, -453553.43569163, {\"scale\": 1376.4513131028611}], \"ref\": 91.380831416916863, \"meta\": [null, 3, 1910853.3792035]}\n@pve-err 0\n@pvetrace 0 1 4056d85f8abc3c9f 4056d85f8abc3ca0 50 0\n@pvetrace 0 1 c11baec5be25f258 c11baec5be25f258 18 0\n@pvetrace 0 1 409581ce2505a42d 409581ce2505a42e 48 0\n@pvetrace 0 1 4056d85f8abc3c9f 4056d85f8abc3ca0 50 0\n@pvetrace 0 1 413d284561137b07 413d284561137b07 17 0\n\n@pve-file\n\n@pve-row 9\n{\"unit\": \"mV\", \"active\": true, \"samples\": [65208414963.696999, -121248.58391663485, {\"scale\": 909086.19080310001}], \"ref\": 65208414963.696999, \"meta\": [null, 3, 31531.293516017715]}\n@pve-err 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 c0fd9a0957b8f825 c0fd9a0957b8f824 45 0\n@pvetrace 0 1 412bbe3c61b0f1a5 412bbe3c61b0f1a5 17 0\n@pvetrace 0 1 422e5d72e5e764dd 422e5d72e5e764dd 17 0\n@pvetrace 0 1 40decad2c8f7683d 40decad2c8f7683c 45 0\n\n@pve-file\n\n@pve-row 10\n{\"unit\": \"mV\", \"active\": true, \"samples\": [90833.147861604026, -9063.2263628386008, {\"scale\": 14134.446940642265}], \"ref\": 90833.147861604026, \"meta\": [null, 3, 1393134.9655585]}\n@pve-err 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 c0c1b39cf9751e69 c0c1b39cf9751e69 19 0\n@pvetrace 0 1 40cb9b393559d8e5 40cb9b393559d8e4 46 0\n@pvetrace 0 1 40f62d125da4211a 40f62d125da4211a 43 0\n@pvetrace 0 1 413541eef72ed784 413541eef72ed784 17 0\n\n@pve-file\n\n@pve-row 11\n{\"unit\": \"mV\", \"active\": true, \"samples\": [246700673.99369001, -53005.03594645024, {\"scale\": 9067650578.5657997}], \"ref\": 246700673.99369001, \"meta\": [null, 3, 89848.777000301547]}\n@pve-err 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 c0e9e1a126792b86 c0e9e1a126792b86 45 0\n@pvetrace 0 1 4200e3caf09486c2 4200e3caf09486c2 17 0\n@pvetrace 0 1 41ad68b503fcc4f0 41ad68b503fcc4f0 17 0\n@pvetrace 0 1 40f5ef8c6e97de42 40f5ef8c6e97de42 43 0\n\n@pve-file\n\n@pve-row 12\n\n@pve-err 1\n@pvetrace 0 1 3ff0000000000000 3ff0000000000000 3 0\n@pvetrace 0 1 4000000000000000 4000000000000000 3 0\n1 10 10\nunexpected token near ']'\n\n@pve-file\n"
+  },
+  "runs": {
+    "a0": {
+      "linux": {
+        "batch_exit": 0,
+        "binary": "132f43540c434f3c21bf45150d6a44310305fea234c9e6e0381a1885d605b7d2",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "c47fd0ce14b2f63a18ff7627dcd6566869b4554b3096bad95abf74c1db584147"
+      },
+      "qnx": {
+        "batch_exit": 0,
+        "binary": "00d3dd248a003dc6a7a1b3f5f549536dd893cf16aa202f590a4039b3b79687ea",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "11ef505ca2a3f1131113b06f7b7edfabaad95f5b7a744d20e0fbeaed8908ca3c"
+      }
+    },
+    "a1": {
+      "linux": {
+        "batch_exit": 0,
+        "binary": "9d53c70fd025ef94a7d71c6b1106f9c0b257874061a23d87d7a88229a0a234d9",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "c47fd0ce14b2f63a18ff7627dcd6566869b4554b3096bad95abf74c1db584147"
+      },
+      "qnx": {
+        "batch_exit": 0,
+        "binary": "dd66238fe15282d1497908dbd9c91d616ed0b20e870599fd7bbbc84790c3aebd",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "c47fd0ce14b2f63a18ff7627dcd6566869b4554b3096bad95abf74c1db584147"
+      }
+    },
+    "t0": {
+      "linux": {
+        "batch_exit": 0,
+        "binary": "88b54dce0d44bfd9766dcad478808b74bdc81938398b193b2a9d279ad812a934",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "321d46089d51e8dde714752611781590f64ae042e5e8efee1a23dd95909bdac9"
+      },
+      "qnx": {
+        "batch_exit": 0,
+        "binary": "1e15bb0fb6a054484e977836140f488c52bbd7cdff21f9e94299aa41ce8d3321",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "2e8f6e8652ad1bb4b28f914f699f81eec60a8f99934123b6ad84c1e5029a1903"
+      }
+    },
+    "t1": {
+      "linux": {
+        "batch_exit": 0,
+        "binary": "b8eeee42b0081c9c5fac796d4863d75a567ada27da0fe29e2b7677c97682e1d6",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "321d46089d51e8dde714752611781590f64ae042e5e8efee1a23dd95909bdac9"
+      },
+      "qnx": {
+        "batch_exit": 0,
+        "binary": "275ba3b09058197fbddc8ddc20140c1ec0b563c195ff92d69cdfcf1fe5b6d06a",
+        "driver": "693a9d2600b1bc672710d21231db767a0e3359eeabc3f3862b895a60407d7f9e",
+        "input": "9c61b16f7bc6ca5d54068750ed889d361f7e615cb01d91d3d81654f2ebc416f8",
+        "stdout_and_stderr": "a504f2b689c9145d24e7d800ee3e5c5bcb85c79ecace8d9405de2d00b91542dd"
+      }
+    }
+  },
+  "rows": [
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[13514.1057372965124159236438572406768798828125,-38085986975546e-8,{\"scale\":843.72247931069586002195137552917003631591796875}],\"ref\":13514.1057372965124159236438572406768798828125,\"meta\":[null,3,58902047704612e-5]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[13514.1057372965124159236438572406768798828125,-38085986975546e-8,{\"scale\":843.72247931069586002195137552917003631591796875}],\"ref\":13514.1057372965124159236438572406768798828125,\"meta\":[null,3,58902047704612e-5]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[51623934677092e-5,-8.55544868910708711240431512123905122280120849609375,{\"scale\":37505217982580e-8}],\"ref\":51623934677092e-5,\"meta\":[null,3,3377.605429720749043553951196372509002685546875]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[51623934677092e-5,-8.55544868910708711240431512123905122280120849609375,{\"scale\":37505217982580e-8}],\"ref\":51623934677092e-5,\"meta\":[null,3,3377.605429720749043553951196372509002685546875]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[3507.732540783707236187183298170566558837890625,-36328399540122e-4,{\"scale\":9481.1185212001264517311938107013702392578125}],\"ref\":3507.732540783707236187183298170566558837890625,\"meta\":[null,3,47079702662063e-7]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[3507.732540783707236187183298170566558837890625,-36328399540122e-4,{\"scale\":9481.1185212001264517311938107013702392578125}],\"ref\":3507.732540783707236187183298170566558837890625,\"meta\":[null,3,47079702662063e-7]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[33672646916668e-6,-60.766727787204938948661947506479918956756591796875,{\"scale\":14843529711680e-7}],\"ref\":33672646916668e-6,\"meta\":[null,3,445.394116184651664980265195481479167938232421875]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[33672646916668e-6,-60.766727787204938948661947506479918956756591796875,{\"scale\":14843529711680e-7}],\"ref\":33672646916668e-6,\"meta\":[null,3,445.394116184651664980265195481479167938232421875]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[9622.6091226719299811520613729953765869140625,-94579305160256e-7,{\"scale\":6336.86349908075726489187218248844146728515625}],\"ref\":9622.6091226719299811520613729953765869140625,\"meta\":[null,3,84036897289587e-9]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[9622.6091226719299811520613729953765869140625,-94579305160256e-7,{\"scale\":6336.86349908075726489187218248844146728515625}],\"ref\":9622.6091226719299811520613729953765869140625,\"meta\":[null,3,84036897289587e-9]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[55345221826241e-7,-3016.694785098287184155196882784366607666015625,{\"scale\":51446411862623e-6}],\"ref\":55345221826241e-7,\"meta\":[null,3,1452.8263702768225584804895333945751190185546875]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[55345221826241e-7,-3016.694785098287184155196882784366607666015625,{\"scale\":51446411862623e-6}],\"ref\":55345221826241e-7,\"meta\":[null,3,1452.8263702768225584804895333945751190185546875]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[511.394064276749674036182113923132419586181640625,-19610160926699e-4,{\"scale\":4.727379483755945965839373457129113376140594482421875}],\"ref\":511.394064276749674036182113923132419586181640625,\"meta\":[null,3,68387744829440e-6]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[511.394064276749674036182113923132419586181640625,-19610160926699e-4,{\"scale\":4.727379483755945965839373457129113376140594482421875}],\"ref\":511.394064276749674036182113923132419586181640625,\"meta\":[null,3,68387744829440e-6]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[93646084827901e-8,-637.68855406096832894036197103559970855712890625,{\"scale\":65525556499296e-4}],\"ref\":93646084827901e-8,\"meta\":[null,3,101.29017759198814729870719020254909992218017578125]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[93646084827901e-8,-637.68855406096832894036197103559970855712890625,{\"scale\":65525556499296e-4}],\"ref\":93646084827901e-8,\"meta\":[null,3,101.29017759198814729870719020254909992218017578125]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[91.38083141691685540308753843419253826141357421875,-45355343569163e-8,{\"scale\":1376.4513131028610359862796030938625335693359375}],\"ref\":91.38083141691685540308753843419253826141357421875,\"meta\":[null,3,19108533792035e-7]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[91.38083141691685540308753843419253826141357421875,-45355343569163e-8,{\"scale\":1376.4513131028610359862796030938625335693359375}],\"ref\":91.38083141691685540308753843419253826141357421875,\"meta\":[null,3,19108533792035e-7]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[65208414963697e-3,-121248.5839166348523576743900775909423828125,{\"scale\":90908619080310e-8}],\"ref\":65208414963697e-3,\"meta\":[null,3,31531.293516017716683563776314258575439453125]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[65208414963697e-3,-121248.5839166348523576743900775909423828125,{\"scale\":90908619080310e-8}],\"ref\":65208414963697e-3,\"meta\":[null,3,31531.293516017716683563776314258575439453125]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[90833.1478616040185443125665187835693359375,-90632263628386e-10,{\"scale\":14134.4469406422658721567131578922271728515625}],\"ref\":90833.1478616040185443125665187835693359375,\"meta\":[null,3,13931349655585e-7]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[90833.1478616040185443125665187835693359375,-90632263628386e-10,{\"scale\":14134.4469406422658721567131578922271728515625}],\"ref\":90833.1478616040185443125665187835693359375,\"meta\":[null,3,13931349655585e-7]}"
+    },
+    {
+      "expected": "{\"unit\":\"mV\",\"active\":true,\"samples\":[24670067399369e-5,-53005.03594645023622433654963970184326171875,{\"scale\":90676505785658e-4}],\"ref\":24670067399369e-5,\"meta\":[null,3,89848.7770003015393740497529506683349609375]}",
+      "group": "nested-real-document",
+      "input": "{\"unit\":\"mV\",\"active\":true,\"samples\":[24670067399369e-5,-53005.03594645023622433654963970184326171875,{\"scale\":90676505785658e-4}],\"ref\":24670067399369e-5,\"meta\":[null,3,89848.7770003015393740497529506683349609375]}"
+    },
+    {
+      "exit": 1,
+      "expected": "",
+      "group": "trailing-comma",
+      "input": "[1.0,2.0,]",
+      "stderr": "1 10 10\nunexpected token near ']'\n"
+    }
+  ],
+  "decision": {
+    "calls": 1,
+    "explored": 2,
+    "inputs": 13,
+    "overlap": null,
+    "patch_sha256": "9d71594ceab83fbd24cf8f70614c629e6d1d905727e19f97d907e3f5afae4aeb",
+    "policy": "fb740755363685b597ba853b35c7a658216d84012cb286ee5ce599e2613ec063",
+    "proof": [
+      {
+        "changes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "site": 0,
+        "without": 0,
+        "witness": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "wrong_without": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "reason": "Lock this candidate. Confirm on separate, independently checked cases.",
+    "schema": 2,
+    "scope": "exhaustive on search cases",
+    "selection": null,
+    "space": 2,
+    "status": "PROPOSED",
+    "table": [
+      {
+        "cost": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "errors": {
+          "linux": [],
+          "qnx": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "fixed": [],
+        "mask": 0,
+        "regressed": [],
+        "sites": [],
+        "verdict": "REJECT"
+      },
+      {
+        "cost": [
+          1,
+          1,
+          498,
+          1
+        ],
+        "errors": {
+          "linux": [],
+          "qnx": []
+        },
+        "fixed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "mask": 1,
+        "regressed": [],
+        "sites": [
+          0
+        ],
+        "verdict": "MATCH"
+      }
+    ],
+    "trace": 1,
+    "unmeasured": 0,
+    "waves": 1,
+    "winner": 1
+  },
+  "sites": [
+    {
+      "caller": "jsonp_strtod",
+      "column": 13,
+      "key": "4a7f700b871cd27600be6f0cfaa55a654e9ee2edbb0ef9f10fa639fcbf31a7a5",
+      "kind": "direct",
+      "line": 67,
+      "local": 1,
+      "path": "src/strconv.c",
+      "token": "strtod"
+    }
+  ],
+  "build": {
+    "database": [
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "json_process.c"
+        ],
+        "directory": ".",
+        "file": "json_process.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/dump.c"
+        ],
+        "directory": ".",
+        "file": "src/dump.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/error.c"
+        ],
+        "directory": ".",
+        "file": "src/error.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/hashtable.c"
+        ],
+        "directory": ".",
+        "file": "src/hashtable.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/hashtable_seed.c"
+        ],
+        "directory": ".",
+        "file": "src/hashtable_seed.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/load.c"
+        ],
+        "directory": ".",
+        "file": "src/load.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/memory.c"
+        ],
+        "directory": ".",
+        "file": "src/memory.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/pack_unpack.c"
+        ],
+        "directory": ".",
+        "file": "src/pack_unpack.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/strbuffer.c"
+        ],
+        "directory": ".",
+        "file": "src/strbuffer.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/strconv.c"
+        ],
+        "directory": ".",
+        "file": "src/strconv.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/utf.c"
+        ],
+        "directory": ".",
+        "file": "src/utf.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/value.c"
+        ],
+        "directory": ".",
+        "file": "src/value.c"
+      },
+      {
+        "arguments": [
+          "clang-17",
+          "-std=c11",
+          "-O2",
+          "-Isrc",
+          "-DHAVE_CONFIG_H",
+          "-c",
+          "src/version.c"
+        ],
+        "directory": ".",
+        "file": "src/version.c"
+      }
+    ],
+    "files": {
+      "LICENSE": "1fff7d37d22157bcd81ab53b6c54da755d7c2f868f15807d9bde920f10730da0",
+      "json_process.c": "37e61cbff242e5b2e73038aa02fa4261f552cdef632a0109f4b4a1a1fe07c813",
+      "src/dump.c": "433dc4f7938ffe53dae1f027ed7888bab0458ceeef1e82b35f7bbd8fa778dc8a",
+      "src/error.c": "bdb1ee94b946d5197ef3fead575cdca407ccbfb19e741ca7f463efede3a612ae",
+      "src/hashtable.c": "01737668f8d6b7f1f81b261da2f6bb25c0ecb7460f5f4ad309d09f9caba31213",
+      "src/hashtable.h": "26d74598be7242e1b83856415ee4e9c08859436fa61939649697ebf0d388244b",
+      "src/hashtable_seed.c": "b05b0bf166cc853f167916df64e37238b50c0fd1d3dd6fc31343e43f79e7f2ea",
+      "src/jansson.h": "8945f933b82707edea06a9e006bd7b65b160a6301f7bf90da569e263deed11f2",
+      "src/jansson_config.h": "3fbee9af15d0707d4aba19e14397f8657b02b91898a8d3f03da41539798e5d1b",
+      "src/jansson_config.h.in": "3acf938d5761d52346173ab25a1bcd09a74adadf079c68e3b8e55ce8c20c0ba2",
+      "src/jansson_private.h": "79bfda0670d75eee626b48f24ef1ba1473512d7bac1f79edd509fe97cc9db5a6",
+      "src/jansson_private_config.h": "eda0e1cae906be1cede1c11a0f14e5b9ec1c7f54a2bc10e5a6a579b401c0257d",
+      "src/load.c": "1b07a3467e5ddea6e798a5eb481cbd8efa49a033201922aae2ef125bc67b3c7b",
+      "src/lookup3.h": "e5d5de94a79f7e3173410b6146bc6e5615c8b9b955091c2bdd367b8d11c910ac",
+      "src/memory.c": "d7cff6c129de4b9bf24b56c346aabe322faa91efd44f7cef46c4ddcb50b873b1",
+      "src/pack_unpack.c": "42da2326d4c9a8832bc289da4c4d0de6913b4c6176d8104c5921790b3ed223c1",
+      "src/strbuffer.c": "d9b6e3c9eb428799aa58a4d000b865382bd2444f54a8a8bb36124effcc74ce7f",
+      "src/strbuffer.h": "18d0141ab1af1560e1aaa2f94fdfc45f8d76d6bb15a917fe7e6a43b6cf280f26",
+      "src/strconv.c": "ac6aa840fa809651f198a50a836cbd88180cca2b9bcf4ca485afda06e85c5cea",
+      "src/utf.c": "a281664866713de4c8199e03fd34b69a9ff4388a65c4e17af42d0d0463fb4851",
+      "src/utf.h": "44a1a900615093d3ac7d6e14db42ee03e89bc7a2521369dae9b68a16614ee0ec",
+      "src/value.c": "562c7e6638864cf6bf5071bffe6082537a447b7ed52d470be8e23b2ba487b367",
+      "src/version.c": "d7b8a2d504bc00fe354e4d4ac83cbcbe0b08f8c32583f837b6f39f9f25eb40b7"
+    },
+    "libraries": [
+      "m"
+    ],
+    "link_order": [
+      "json_process.c",
+      "src/dump.c",
+      "src/error.c",
+      "src/hashtable.c",
+      "src/hashtable_seed.c",
+      "src/load.c",
+      "src/memory.c",
+      "src/pack_unpack.c",
+      "src/strbuffer.c",
+      "src/strconv.c",
+      "src/utf.c",
+      "src/value.c",
+      "src/version.c"
+    ],
+    "root": "documents",
+    "title": "documents",
+    "version": 1
+  },
+  "timing": {
+    "analysis_s": 9.165609483000026,
+    "total_s": 57.63727669700006,
+    "wave1": {
+      "boot_and_transfer_s": 26.914671468999927,
+      "build_s": 7.659751526999912,
+      "guest_including_boot_s": 40.69235687599996,
+      "linux_s": 0.10869042299998455
+    }
+  },
+  "io": {
+    "argv": [
+      "--env"
+    ],
+    "input": "stdin",
+    "kind": "json-tree",
+    "output": "stdout"
+  }
+}

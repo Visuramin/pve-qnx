@@ -1,0 +1,17 @@
+{
+  "LICENSE": "2af7fbe61f8058effb04caaa5e5c70876f9519964849f19b56867fb65d32d837",
+  "portlab/bindings.py": "0cb1272b79674cc215bc86689269268c1ba844c6a17b8cd069368a7037687b7c",
+  "portlab/build.py": "9a5c992db10012a9a209ec822386282f34530fca6a4f553ae38e4d4dc64ec754",
+  "portlab/discovery_build.py": "ccce1a4bcc2ebece73260543e160f0af32d0128d67498bdde58fcc0078a8f884",
+  "portlab/discovery_capture.py": "a2b0215cee8f55db71b09537706be417bc448470e66f6c73f431afa3805328e9",
+  "portlab/discovery_io.py": "818551c238b7d71fca0a5020e1e24ca4eed83f5244ba647a44a1cb8c873f3efe",
+  "portlab/discovery_measure.py": "b871e24fb1267eea19870b85b01692e20b8c9a8470ddfe2162c4ec39184de11e",
+  "portlab/field.py": "94a39f3551daa6ae081814b817f0286af8b7e57f7e7b273e067adc9aef8ddd67",
+  "portlab/multisite.py": "8632e34d8d1944018b7c5f5cff4456ce20692b87041db336484e98016aa55087",
+  "portlab/preview.py": "6977c5b93306e499dbcf59ae3526c235c216d3b7491cb7490104d2d7689cc3d7",
+  "portlab/project.py": "2590e48fcde01c326b6fef8c33bd4b7eb5ffcec5635e77a8675cc7c29e8f4628",
+  "portlab/project_sites.py": "674ed402583555e200a0fd7f55459a5cdbc0defbb8cdc8d437441ac3061ee4fc",
+  "portlab/source_review.py": "54601aa6f04dbec52519b74f8a51c7774489ef177b116508dacdb60708151137",
+  "portlab/target.py": "72abea6027f343662bff50a50e9ef52c6d8665913819df664b4a1a2facc66648",
+  "qualification/exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1"
+}

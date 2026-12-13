@@ -1,0 +1,88 @@
+{
+  "arms": {
+    "linux-adapted": {
+      "decimal_mismatches": [],
+      "legacy_format_mismatches": []
+    },
+    "linux-original": {
+      "decimal_mismatches": [],
+      "legacy_format_mismatches": []
+    },
+    "qnx-adapted": {
+      "decimal_mismatches": [],
+      "legacy_format_mismatches": [
+        "5e+22",
+        "9007199254740993.0"
+      ]
+    },
+    "qnx-original": {
+      "decimal_mismatches": [
+        {
+          "expected": "40780f0e56041893",
+          "input": "384.941",
+          "observed": "40780f0e56041894"
+        },
+        {
+          "expected": "c0780f0e56041893",
+          "input": "-384.941",
+          "observed": "c0780f0e56041894"
+        },
+        {
+          "expected": "7fefffffffffffff",
+          "input": "1.7976931348623157e308",
+          "observed": "7ff0000000000000"
+        },
+        {
+          "expected": "ffefffffffffffff",
+          "input": "-1.7976931348623157e308",
+          "observed": "fff0000000000000"
+        },
+        {
+          "expected": "3ff0000000000000",
+          "input": "1.00000000000000011102230246251565404236316680908203125",
+          "observed": "3fefffffffffffff"
+        },
+        {
+          "expected": "40780f0e56041893",
+          "input": "  +384.941 ",
+          "observed": "40780f0e56041894"
+        },
+        {
+          "expected": "c15e621f35510e10",
+          "input": "-79647968330722e-7",
+          "observed": "c15e621f35510e0f"
+        },
+        {
+          "expected": "c15e2c5f1da1617a",
+          "input": "-79097564629749e-7",
+          "observed": "c15e2c5f1da16179"
+        },
+        {
+          "expected": "4160f8cf3d36cd1c",
+          "input": "88981699129396e-7",
+          "observed": "4160f8cf3d36cd1b"
+        },
+        {
+          "expected": "c1339772efdacd41",
+          "input": "-12839549369324e-7",
+          "observed": "c1339772efdacd40"
+        },
+        {
+          "expected": "414ec2301fb51952",
+          "input": "40315842477142e-7",
+          "observed": "414ec2301fb51951"
+        }
+      ],
+      "legacy_format_mismatches": [
+        "5e+22",
+        "9007199254740993.0"
+      ]
+    }
+  },
+  "counts": {
+    "decimal": 39,
+    "hex": 5,
+    "invalid": 6
+  },
+  "decision": "ACCEPT_DECIMAL_ONLY"
+}

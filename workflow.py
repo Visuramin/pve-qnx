@@ -17,8 +17,12 @@ from portlab.verify import verify,display
 from portlab.numeric_trial import evaluate,display_numeric,publish_overlay
 from portlab.dashboard import write_page
 from portlab.qualification import evaluate_qualification, install_qualified, run_qualification
-from portlab.source_review import inspect_source
+from portlab.preview import inspect_one as inspect_source
 from portlab.fixed_trial import evaluate as evaluate_format, qualify as qualify_format
+
+def companion(record):
+    folder = record.parent / "jansson-record"
+    return folder if folder.exists() else None
 
 def review_bundle(record, destination):
     """Publish the report and matching overlay together after a complete replay."""
@@ -39,7 +43,8 @@ def review_bundle(record, destination):
         bundle = Path(scratch) / "review"
         bundle.mkdir()
         install_qualified(numeric, qualification, bundle / "approved", numbers, format_record=formatting)
-        write_page(bundle / "evidence.html", numeric, numbers, qualified, qualification, formatted)
+        write_page(bundle / "evidence.html", numeric, numbers, qualified, qualification, formatted,
+                   jansson_record=companion(record))
         bundle.rename(destination)
     print("Verified recorded QNX results. Open", destination / "evidence.html")
     print("Source overlay:", destination / "approved")
@@ -47,6 +52,12 @@ def review_bundle(record, destination):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     cmds=p.add_subparsers(dest="mode",required=True)
+    from portlab import project
+    project.add_cli(cmds)
+    from portlab import intake
+    intake.add_cli(cmds)
+    from portlab import discover
+    discover.add_cli(cmds)
     replay=cmds.add_parser("replay",help="check recorded outputs without a QNX SDK")
     replay.add_argument("--record",type=Path,default=ROOT/"record")
     replay.add_argument("--json",action="store_true")
@@ -71,17 +82,66 @@ def main():
     run.add_argument("--seed",help="repeat a particular relay input set")
     scan=cmds.add_parser("inspect",help="locate a direct decimal conversion or explain why source needs review")
     scan.add_argument("--input",type=Path,required=True)
+    scan.add_argument("--out",type=Path,help="preview one direct conversion in a new directory and compile both host objects")
     scan.add_argument("-I", "--include-dir", action="append", default=[], help="include directory used by the build")
     scan.add_argument("-D", "--define", action="append", default=[], help="build macro, optionally NAME=value")
+    multi=cmds.add_parser("scan",help="review multiple strtod sites, optionally compile a selected preview")
+    multi.add_argument("--input",type=Path,required=True)
+    multi.add_argument("-I","--include-dir",action="append",default=[])
+    multi.add_argument("-D","--define",action="append",default=[])
+    multi.add_argument("--site",action="append",type=int,help="one-based site to include, repeat for a subset")
+    multi.add_argument("--out",type=Path,help="new preview directory, defaults to all eligible sites")
+    field=cmds.add_parser("field",help="measure a reviewed C program on Linux and QNX, or replay its application contract")
+    inputs=field.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--input",type=Path,help="one reviewed, self-contained C program")
+    inputs.add_argument("--record",type=Path,help="read a complete application capture offline")
+    field.add_argument("--contract",type=Path,help="JSON containing source hash, selected sites, defines and expected rows")
+    field.add_argument("--disk",type=Path,help="licensed QNX 8.0.0 x86-64 raw guest image")
+    field.add_argument("--execute-reviewed",action="store_true",help="run both reviewed builds on this host and a temporary QNX guest")
+    field.add_argument("--expect-sha256",help="trusted manifest digest required to export from replay")
+    field.add_argument("--out",type=Path,required=True,help="new directory for the decision, evidence and any approved sources")
     jansson = cmds.add_parser("jansson", help="qualify the pinned Jansson 2.14 CLI on Linux and QNX")
     source = jansson.add_mutually_exclusive_group(required=True)
     source.add_argument("--archive", type=Path, help="pinned upstream archive for a fresh target run (Python 3.12+)")
     source.add_argument("--record", type=Path, help="verify a complete Jansson capture offline")
     jansson.add_argument("--disk", type=Path, help="existing x86-64 QNX 8 raw image for a fresh run")
     jansson.add_argument("--out", type=Path, help="new output directory for a fresh run")
-    cmds.add_parser("doctor",help="show replay availability and local fresh-run prerequisites")
+    doctor=cmds.add_parser("doctor",help="show replay availability and local fresh-run prerequisites")
+    doctor.add_argument("--disk",type=Path,help="check raw image readability without booting")
     a=p.parse_args()
     try:
+        if a.mode=="project":
+            return project.run(a)
+        if a.mode=="import-project":
+            return intake.run(a)
+        if a.mode == 'confirm':
+            # Use the same atomic export as the guided command. Otherwise
+            # approved/ exists but verify-export cannot check the handoff.
+            from portlab import guide
+            a.action = 'confirm'
+            try:
+                result = guide.process(a, interactive=False)
+            except (OSError, ValueError, RuntimeError, IndexError, KeyError,
+                    TypeError, AttributeError, OverflowError, subprocess.SubprocessError) as exc:
+                return discover.emit(dict(status='REVIEW', reason=str(exc),
+                                          next='Keep the original records. Check the paths and use a new --out.'))
+            if result.get('stage') == 'confirmation':
+                result['stage'] = 'confirm'  # Retain the low-level CLI vocabulary.
+            print(json.dumps(result, ensure_ascii=True, allow_nan=False))
+            return discover.CODES[result['status']]
+        if a.mode in ('discover','proof'):
+            return discover.run(a)
+        if a.mode=="field":
+            from portlab.field import run as measure_application
+            return measure_application(a)
+        if a.mode=="scan":
+            from portlab.multisite import preview, analyze
+            if not shutil.which("clang-17"):raise ValueError("Source analysis needs Clang 17 on Linux or WSL.")
+            if a.site and not a.out: raise ValueError("Use --out to preview selected sites.")
+            result=(preview(a.input,a.out,a.include_dir,a.define,a.site) if a.out else
+                    analyze(a.input,a.include_dir,a.define))
+            print(json.dumps(result,indent=2))
+            return 0 if result["decision"]=="TRIAL" else 2
         if a.mode=="jansson":
             from portlab.jansson import print_result, qualify, replay
             if a.record:
@@ -97,11 +157,20 @@ def main():
             review_bundle(a.record, a.out)
         elif a.mode=="inspect":
             if not shutil.which("clang-17"):raise ValueError("Clang 17 is required for source inspection. Use replay to inspect the bundled results.")
-            print(json.dumps(inspect_source(a.input, includes=a.include_dir, defines=a.define),indent=2))
+            if a.out is not None:
+                from portlab.preview import preview
+                result=preview(a.input, a.out, includes=a.include_dir, defines=a.define)
+            else:
+                result=inspect_source(a.input, includes=a.include_dir, defines=a.define)
+            print(json.dumps(result,indent=2))
         elif a.mode=="doctor":
             print("Offline replay: Python",sys.version.split()[0])
             for name in ("clang-17","qcc","qemu-img","qemu-system-x86_64","qemu-system-aarch64"):
                 print(name, "available" if shutil.which(name) else "unavailable")
+            for name in ("QNX_HOST","QNX_TARGET"):
+                print(name,"directory available" if os.path.isdir(os.environ.get(name,"")) else "source the SDP environment")
+            print("Guest image", "unspecified" if not a.disk else "readable" if a.disk.is_file() and os.access(a.disk,os.R_OK)
+                  else "unreadable")
             print("Fresh run: licensed x86-64 QNX 8.0.0 image, Linux and the documented guest utilities.")
         elif a.mode in ("replay","overlay","report"):
             r=verify(a.record)
@@ -113,9 +182,10 @@ def main():
             formatted=evaluate_format(frec) if frec.is_dir() else None
             if not qualified and a.mode=="overlay":raise ValueError("This older record lacks TOML qualification. Use replay or obtain a fresh run.")
             if a.mode=="report":
-                write_page(a.out,numeric,nr,qualified,qrec,formatted)
+                write_page(a.out,numeric,nr,qualified,qrec,formatted,jansson_record=companion(a.record))
                 print("Verified report:",a.out)
             elif a.mode=="overlay":
+                if not formatted:raise ValueError("Missing format-record. A complete capture is required to approve an overlay.")
                 install_qualified(numeric,qrec,a.out,nr,a.try_wide,frec if formatted else None)
                 print("ACCEPT | source overlay created")
             elif a.json:
@@ -145,6 +215,9 @@ def main():
             missing=[n for n in ("qcc","clang-17","qemu-img","qemu-system-x86_64") if not shutil.which(n)]
             if missing:raise ValueError("Missing "+", ".join(missing)+". Source qnxsdp-env.sh and check the codelab prerequisites.")
             if not a.disk.is_file():raise ValueError("Supply an existing local QNX x86-64 raw disk.")
+            if not a.seed:a.seed=secrets.token_hex(16)
+            if a.out.exists() or any(p.is_symlink() for p in (a.out,*a.out.absolute().parents)):
+                raise ValueError("Choose a new measurement directory without links.")
             out=a.out.resolve()
             if "," in str(out):raise ValueError("Choose a directory without commas.")
             out.mkdir()
@@ -171,7 +244,7 @@ def main():
             print("ACCEPT | verified source written to accepted/")
             print(f"Completed in {time.monotonic()-then:.1f} s. Evidence: {out/'record'}")
         return 0
-    except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
+    except (OSError,ValueError,KeyError,IndexError,OverflowError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
         print("REVIEW |",exc,file=sys.stderr)
         return 2
 if __name__=="__main__":sys.exit(main())

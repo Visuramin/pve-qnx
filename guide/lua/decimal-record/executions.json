@@ -1,0 +1,18 @@
+{
+  "linux-adapted": {
+    "binary": "00335bfd8bee4f2773a28387d8675f12cbb7925237ffcb7ee15ad520732a00e0",
+    "output": "b37a8967d228dd81197f4b79be1d9bdeb01c893456629781a51e28817e095823"
+  },
+  "linux-original": {
+    "binary": "9218562bdc425b1eb0847f01ba19c48a675d88aedc3a6249edca23fc718bb382",
+    "output": "b37a8967d228dd81197f4b79be1d9bdeb01c893456629781a51e28817e095823"
+  },
+  "qnx-adapted": {
+    "binary": "e8d2ce40eb0e685826e5ec7cfa175b41a0a9f5079afde88a0f2c926c25171e9e",
+    "output": "01b2cf2b70f97fd9d4f147ef4ebab8c6f4a2ffae35ed16b661af2fed1b11fa53"
+  },
+  "qnx-original": {
+    "binary": "84056c0607a21e476a874d931eb7a2730e6624dd8df433b09ef949d6206fa82f",
+    "output": "d965a4638ce7c7278e7e4040255aaacef8aca7d8f14abdab8b496702f0cb9551"
+  }
+}

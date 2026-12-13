@@ -1,0 +1,60 @@
+# Which edit fixed what the operator saw?
+
+A program can read the wrong double and still print the expected six digits. The opposite is possible too. This lab checks both the exact binary64 word sent to a display and the complete terminal transcript. It compares **actual binaries** on Linux and QNX OS 8 in an x86-64 QEMU guest. One application can need both an input and an output edit.
+
+Use a reviewed C11 source project, not an arbitrary build script. The terminal tool recognizes direct standard `strtod` calls and standalone `printf("prefix%f\n", x)` or `printf("prefix%g\n", x)` statements with one double and a short literal prefix. Use a dot radix, finite binary64, round to nearest with ties to even and a program that does not observe the formatting call's floating-point flags. The helper leaves the native call in place outside its format profile. This mode makes **no** promise about repeated native calls having identical side effects. See [the single-call API](../cformat/profiles/DECIMAL15.md).
+
+## 1. Prepare a real parser
+
+Use Python 3.11+ with the tarfile data filter, Linux, Clang 17 and writable Linux storage. Work from the source root. Bring the [YAJL 2.1.0 source archive](https://github.com/lloyd/yajl/tree/2.1.0) at the exact digest in [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
+
+~~~sh
+T=$(mktemp -d)
+python3 -B guide/console/projects.py yajl "$YAJL_ARCHIVE" "$T/app"
+python3 -B guide/console/cases.py yajl "$T/cases" --seed 2150301
+python3 -B -m portlab.console preview --build "$T/app/build.json"
+~~~
+
+Inspect the preview. Two possible readers are visible, but an AST match alone cannot say which callback the CLI uses. There is one display operation. Choices for each reader are native and exact. The display can remain native, use the general decimal formatter or use the compact six-digit implementation. This yields 2 × 2 × 3 = 12 combinations. No edit location appears in the input contract.
+
+For the second project replace `yajl` with `jansson` in both setup commands, point the archive at the reviewed Jansson 2.14 snapshot described in [the display study](../qnx-impact/README.md), use seed `2151101` and create a fresh T. This exercises an interactive program with a different output grammar.
+
+## 2. Review the contract before execution
+
+The build file declares a closed source inventory, ordered C11/O2 compiler arguments, link order and optional libm. Keep it beside the source directory. For your own program, use the same project schema and supply your own expected transcripts. Do not name a repair. Every valid input is one line in a **single batch process**. Each row has an exact `stdout` fragment and an ordered list of binary64 words observed at supported display operations. Include any trailing prompt in `tail`. Use a separate negative entry per rejected input. Its fields are `input`, `stdout`, `stderr` and `exit`. This YAJL diagnostic reports malformed JSON through stderr and can return zero. Requiring only an exit code would miss the error.
+
+The protocol accepts no arguments or `-m`. Inputs must be reviewed and bounded. It is not an interactive shell, a timing study, an arbitrary printf interceptor or a generic CMake frontend. Use the [linked-target lab](../linked-build.md) for the supported Make/CMake case. The maximum search is 128 combinations. Over-budget projects stop before execution.
+
+## 3. Select without touching the source
+
+Use an activated QNX SDP 8 environment, QEMU tools, your own authorized QNX OS 8 x86-64 raw disk and the same exclusive guest lock as other local PVE runs. Set DISK and LOCK to absolute paths. Review all source files and both case contracts before granting execution. Keep the outputs on a native Linux filesystem. Each guest uses a temporary overlay and no network interface.
+
+~~~sh
+python3 -B -m portlab.console select --build "$T/app/build.json" \
+  --data "$T/cases/select.json" --out "$T/search" --disk "$DISK" \
+  --lock "$LOCK" --objective code --execute-reviewed
+~~~
+
+A host-only rehearsal adds `--host-only` and requires a different output location. It builds both targets but does not qualify either. On a live selection, check the status first. KEEP leaves the original in place. REVIEW prevents delivery. PROPOSED allows a separate confirmation. Preserve the printed review hash independently. Inspect `review.json` for the earliest wrong row, measured sizes and each rejected alternative. Patches use `aN.diff`. The `tN` programs trace printed words. The `aN` programs produce the uninstrumented transcript.
+
+Only candidates matching both systems and every required error are eligible. The QNX executable must be at most 1.5 times the original file size. Fewer changed sites win first. `--objective file` then minimizes complete file bytes. `--objective code` instead minimizes the sum of allocated executable ELF section sizes, followed by file bytes. The last tie-break is stable enumeration order. These byte counts do not measure elapsed time, peak RAM or energy.
+
+## 4. Confirm, audit and return to the original
+
+Set PIN to the hash retained from selection. Do not pass the first data set again. Preserve the confirmation hash as CONFIRM_PIN.
+
+~~~sh
+python3 -B -m portlab.console confirm --build "$T/app/build.json" \
+  --selection "$T/search" --pin "$PIN" --data "$T/cases/confirm.json" \
+  --out "$T/check" --disk "$DISK" --lock "$LOCK" --objective code --execute-reviewed
+python3 -B -m portlab.console verify-delivery --selection "$T/search" \
+  --selection-pin "$PIN" --record "$T/check" --pin "$CONFIRM_PIN"
+~~~
+
+The verifier checks both locked reviews, disjoint input and binary64 sets, the selected candidate and every delivered source byte. It does not start a guest or issue a fresh approval. Reusing the first data, changing one reviewed file, passing the wrong pin or choosing an existing destination must stop the workflow.
+
+On ACCEPT, the measured files are under `$T/check/delivery/source`. Keep `delivery/decision.json` with them. Build the delivered files in a separate directory using the compiler argument arrays and link array stored under the winning key in `builds.json`. Run only reviewed recipes. The original path remains untouched. To revert, rebuild the original tree using the `a0` recipe. You do not need to apply a reverse patch to user files.
+
+## What the two display methods do
+
+The general method computes the full decimal coefficient with base-10⁹ limbs. The compact alternative specializes the six-digit contract. For fixed formatting it scales the exact binary magnitude to millionths before rounding once. For general formatting it rounds to six significant digits before choosing fixed or exponent notation. Both use integer arithmetic on the binary64 representation. [Compact implementation](../../qualification/console6.h) · [General implementation](../lua/extended/lua_decimal_format.h) · [Return to the codelab](../../CODELAB_EN.md)

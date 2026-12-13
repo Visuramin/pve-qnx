@@ -1,0 +1,146 @@
+[
+  {
+    "defines": [],
+    "eligible": [],
+    "header_references": [],
+    "includes": [
+      "include",
+      "vendor/cJSON",
+      "vendor/parson"
+    ],
+    "path": "src/archive.c",
+    "sha256": "442148c88be88ff8f45ad7ce9605a6eb60348efc81033b5608e3b6d34cb8c17c",
+    "sites": []
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "vendor/cJSON/cJSON.c",
+    "sha256": "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "parse_number",
+        "column": 14,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 10258,
+        "id": 1,
+        "kind": "direct",
+        "line": 378,
+        "offset": 10252,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [],
+    "path": "vendor/parson/parson.c",
+    "sha256": "a61370722e98609342278591c755a1632bf52281b0a054f2ef8a550ef456e799",
+    "sites": [
+      {
+        "binding_chain": [],
+        "caller": "parse_number_value",
+        "column": 14,
+        "decision": "TRIAL",
+        "declaration": null,
+        "end": 36103,
+        "id": 1,
+        "kind": "direct",
+        "line": 1111,
+        "offset": 36097,
+        "proof": "host-local singleton",
+        "reason": "Direct double strtod(const char *, char **). Measure rounding on target.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "strtod",
+        "type": "double (const char *, char **)"
+      }
+    ]
+  },
+  {
+    "defines": [],
+    "eligible": [
+      1
+    ],
+    "header_references": [],
+    "includes": [
+      "include"
+    ],
+    "path": "src/serial.c",
+    "sha256": "58a49c1bd35cdf0e955c78125c581eb4973101b4bbecdaeca5ec84b8e33f7068",
+    "sites": [
+      {
+        "binding_chain": [
+          {
+            "declaration": {
+              "column": 20,
+              "end": 281,
+              "line": 12,
+              "offset": 270
+            },
+            "flow": "initialization",
+            "initializer": "strtod",
+            "name": "read_number",
+            "origin": {
+              "column": 58,
+              "end": 314,
+              "line": 12,
+              "offset": 308
+            },
+            "origins": [
+              {
+                "column": 58,
+                "end": 314,
+                "line": 12,
+                "offset": 308
+              }
+            ],
+            "references": 1,
+            "type": "double (*const)(const char *, char **)"
+          }
+        ],
+        "caller": "read_serial",
+        "column": 16,
+        "decision": "TRIAL",
+        "declaration": {
+          "column": 20,
+          "end": 281,
+          "line": 12,
+          "offset": 270
+        },
+        "end": 379,
+        "id": 1,
+        "initializer_mentions": [
+          "strtod"
+        ],
+        "kind": "indirect",
+        "line": 16,
+        "offset": 368,
+        "proof": "host-local singleton",
+        "reason": "All tested binding paths reach one declaration. Only plain callee bytes may change.",
+        "targets": [
+          "strtod"
+        ],
+        "token": "read_number",
+        "type": "double (*const)(const char *, char **)"
+      }
+    ]
+  }
+]

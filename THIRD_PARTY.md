@@ -1,5 +1,7 @@
 # Third-party notices and data provenance
 
+The archive checker copies the pinned cJSON and Parson sources below. Both original and edited trees in [the capture](examples/archive/record) retain their upstream notices. [The patch](examples/archive/record/project.patch) identifies changes to the numeric calls. The [extended Lua exercise](guide/lua/extended/README.md) uses the same licensed Lua 5.4.8 sources as the earlier exercise.
+
 The MIT license in the repository root covers the PVE code and original teaching materials. The upstream copies retain their original copyright and license files. Generated overlays preserve those notices and headers.
 
 | Component | Source snapshot | Files and notice |
@@ -23,6 +25,14 @@ The LLVM/Clang compiler, QNX SDK, QNX guest and QEMU are external prerequisites 
 
 The tomlc99 snapshot also includes its unmodified `toml_cat.c`, `toml_json.c` and two original `stdex` inputs under the same MIT notice. The generated `toml_cat.c` identifies its PVE edits. The exact fixed-point helper is original PVE source.
 
-The optional Lua exercise uses the separately acquired MIT-licensed Lua 5.4.8 interpreter. Its source and binaries remain external. The exercise distributes PVE's input, host runner and measured output. [Lua license](https://www.lua.org/license.html).
+The optional Lua exercises use the separately acquired MIT-licensed Lua 5.4.8 interpreter. The full source archive and binaries remain external. The decimal exercise includes [a patch with upstream context](guide/lua/decimal-record/source.patch), the input, host runner and measured output. The same Lua notice applies to upstream context in the [fixed-output follow-up](guide/lua/fixed/README.md). Keep it with both changes. [Original Lua notice](guide/lua/decimal-record/LUA-LICENSE) · [Lua license](https://www.lua.org/license.html).
 
 The Jansson exercise includes the unmodified conversion source in its evidence record and a patch for that file. Both the record and generated overlay carry the upstream MIT license, copyright 2009–2020 Petri Lehtinen. Other Jansson sources come from the separately acquired, pinned archive. [Jansson 2.14 snapshot](https://github.com/akheron/jansson/tree/684e18c927e89615c2d501737e90018f4930d6c5) · [Original Jansson notice](jansson-record/JANSSON-LICENSE)
+
+## Additional local exercises
+
+The mixed-document exercise provides PVE input data and recorded observations of Jansson 2.14. The display and message studies use the same pinned MIT-licensed version. Obtain the original archive separately and retain its LICENSE, copyright lines and source notices with any source copies. The display example adapts a copy of examples/simple_parse.c. Its measurement summary contains no upstream source archive. The optional TinyExpr control uses an external original checkout at the revision listed above. No QNX SDK, guest image or prebuilt executable is supplied.
+
+## Optional terminal lab
+
+The [YAJL 2.1.0 upstream tag](https://github.com/lloyd/yajl/tree/2.1.0) is supplied separately by the user. The tested tarball has SHA-256 `3fb73364a5a30efe615046d07e6db9d09fd2b41c763c5f7d3bfb121cd5c5ac5a`. Its archive metadata identifies `a0ecdde0c042b9256170f2f8890dd9451a4240aa`. The preparation tool preserves COPYING and the source notices, including those of Lloyd Hilaiel and Florian Forster, under the [ISC terms](guide/console/YAJL-COPYING.txt). Keep them with any redistributed work. The test uses the original parsing diagnostic and library C sources with a direct C11 link, not the upstream shared-library installation. Supply YAJL sources separately. Retain the full notices for any source context you include when sharing patches. The Jansson exercise uses the previously documented MIT archive and keeps its LICENSE. The QNX SDK and images, CMake and Ubuntu packages are external tools. They are not part of this release.

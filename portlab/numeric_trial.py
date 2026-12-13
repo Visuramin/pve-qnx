@@ -3,6 +3,7 @@ import difflib
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import shutil
@@ -23,6 +24,24 @@ def save(path,data):
 def checked(value,message):
     if not value:raise ValueError(message)
 def read(path):return json.loads(path.read_bytes())
+
+
+def check_engine(saved, files, historical_maps, replaced):
+    """Recognize exact historical code maps while still pinning shared inputs."""
+    current = {name: digest((ROOT/name).read_bytes()) for name in files}
+    if current == saved:
+        return
+    stamp = digest(json.dumps(saved, sort_keys=True, separators=(",", ":")).encode())
+    checked(stamp in historical_maps and all(current.get(name) == value
+            for name, value in saved.items() if name not in replaced),
+            "qualification engine or input changed")
+
+
+def source_patch(raw, candidate, lib, name):
+    diff = difflib.unified_diff(raw.decode().splitlines(True), candidate.decode().splitlines(True),
+                                fromfile=f"upstream/{lib}/{name}", tofile=f"candidate/{lib}/{name}")
+    return "".join(diff).encode()
+
 def pin_sources():
     pins=read(HERE/"upstream.json")
     for lib in LIBS:
@@ -135,9 +154,7 @@ def prepare(out,seed):
                     builds[exe.name]["aarch64_elf_sha256"]=digest(elf)
                 except subprocess.CalledProcessError:
                     builds[exe.name]["aarch64_elf_sha256"]=None
-                patch="".join(difflib.unified_diff(raw.decode().splitlines(True),src.read_text().splitlines(True),
-                              fromfile="upstream/"+lib+"/"+name,tofile="candidate/"+lib+"/"+name))
-                (rec/(code+".patch")).write_bytes(patch.encode())
+                (rec/(code+".patch")).write_bytes(source_patch(raw,src.read_bytes(),lib,name))
     save(rec/"sites.json",sites);save(rec/"builds.json",builds)
     compile_c(out/"apps"/"compare",[HERE/"supervisor.c"],"qnx",[p,HERE])
     compile_c(out/"apps"/"guarddec",[HERE/"guard.c"],"qnx",[HERE],libraries=["-lm"])
@@ -178,7 +195,11 @@ def ipc_record(path,expected,standalone,batch):
         checked(int(i)==index and int(ok) in (0,1) and len(b)==16,"invalid QNX IPC scalar record")
         stream.append((int(ok),int(b,16)))
     errors=sum(x!=y for x,y in zip(stream,expected))
-    d={k:int(v) for k,v in (field.split("=") for field in lines[-1].split())}
+    fields=lines[-1].split()
+    required={"rows","mismatch","messages","payload_bytes","ticks","hz"}
+    checked(len(fields)==len(required) and {field.partition("=")[0] for field in fields}==required,
+            "incomplete or repeated QNX IPC fields")
+    d={k:int(v) for k,v in (field.split("=") for field in fields)}
     count=(n+batch-1)//batch
     checked(d["rows"]==n and d["mismatch"]==errors and d["messages"]==count and d["payload_bytes"]==16*n+8*count and
             d["ticks"]>0 and d["hz"]>0,"QNX IPC verdict disagrees with returned rows")
@@ -197,7 +218,9 @@ def evaluate(rec):
     pins=pin_sources();trial=read(rec/"trial.json")
     checked(trial["upstream"]==pins,"library versions differ")
     checked(read(rec/"manifest.json")=={f.name:digest(f.read_bytes()) for f in rec.iterdir() if f.name!="manifest.json"},"numeric evidence digest mismatch")
-    checked(trial["engine"]=={n:digest((ROOT/n).read_bytes()) for n in ENGINE_FILES},"selection code differs")
+    check_engine(trial["engine"],ENGINE_FILES,
+                 {"33f13132a66c08bdfb03c0cb9925ea7c09d4e74eeaa81fc94efe518e20dda5a7"},
+                 {"portlab/numeric_trial.py"})
     checked(not selection_errors(rec/"host-probe.txt")["native"],"Linux probe contract changed")
     errors=selection_errors(rec/"qnx-probe.txt");mode=select_recipe(errors,range(len(selection())))
     checked(mode==trial["selected"],"selection disagrees with the captures")
@@ -205,13 +228,27 @@ def evaluate(rec):
     expected=[(1,bits_of(s)) for _,s in rows]
     result={"selected":mode,"calibration":{k:len(v) for k,v in errors.items()},"counts":counts,"libraries":{}}
     sites=read(rec/"sites.json");builds=read(rec/"builds.json")
+    checked(set(sites)==set(LIBS) and set(builds)=={code+label for _,_,code in LIBS.values()
+            for label in ("native","wide","cand")}, "incomplete numerical build ledger")
+    # A different recipe has a different implementation. Identical recipes may
+    # legitimately give the same digest if calibration chose a control arm.
+    executable_ids={}
     for lib,(name,caller,code) in LIBS.items():
         raw=(HERE/"upstream"/lib/name).read_bytes();site=sites[lib]
-        checked(site["caller"]==caller,"unexpected caller")
+        checked(site["caller"]==caller and site["return"]=="double" and site["end_position_argument"] is True
+                and 0<=site["offset"]<site["end"]<=len(raw)
+                and site["line"]==raw[:site["offset"]].count(b"\n")+1,"unexpected caller")
+        candidate=transformed(raw,site,mode)
+        checked((rec/(code+".patch")).read_bytes()==source_patch(raw,candidate,lib,name),
+                "recorded source patch disagrees with selected conversion")
         checked(observed(rec/(code+"-linux.txt"),rows)==expected,"Linux application contract failed")
         summary={};seen={}
         for label,recipe in [("native","native"),("wide","wide"),("cand",mode)]:
             exe=code+label;vals=observed(rec/(exe+".txt"),rows)
+            sha=builds[exe]["binary_sha256"]
+            checked(type(builds[exe]["bytes"]) is int and builds[exe]["bytes"]>0 and
+                    re.fullmatch("[a-f0-9]{64}",sha) and executable_ids.setdefault(sha,(lib,recipe))==(lib,recipe),
+                    "invalid executable receipt")
             fails={k:sum(obs!=want for obs,want,(g,_) in zip(vals,expected,rows) if g==k) for k in counts}
             bad=sum(fails.values());record=ipc_record(rec/(exe+"-ipc.txt"),expected,vals,16)
             summary[label]={"differences":fails,"total":bad,"ipc16":record,"elf_bytes":builds[exe]["bytes"]}
@@ -243,6 +280,7 @@ def evaluate(rec):
 
 def publish_overlay(rec,destination,result,alternative=False):
     """A rejected trial cannot replace any approved source. Install only in a new directory."""
+    checked(result==evaluate(rec),"numeric decision changed before source export")
     label="wide" if alternative else "cand"
     mode="wide" if alternative else result["selected"]
     for library,r in result["libraries"].items():

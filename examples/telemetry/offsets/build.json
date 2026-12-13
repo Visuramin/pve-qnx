@@ -1,0 +1,74 @@
+{
+  "linux_native": {
+    "binary_sha256": "24db08f70dcbedb3a44e5ce05e70e215b6f694f347e8803681c021527a826268",
+    "bytes": 16512,
+    "command": [
+      "clang-17",
+      "-std=c11",
+      "-O2",
+      "-D_XOPEN_SOURCE=700",
+      "reading.c",
+      "-lm",
+      "-o",
+      "linux_native"
+    ],
+    "exit": 0,
+    "helper_sha256": null,
+    "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989"
+  },
+  "linux_trial": {
+    "binary_sha256": "23cb817e380a53b333c48baba793229f052bac0f1b27f61b14aade8aa62e42f0",
+    "bytes": 16776,
+    "command": [
+      "clang-17",
+      "-std=c11",
+      "-O2",
+      "-D_XOPEN_SOURCE=700",
+      "adapted.c",
+      "-lm",
+      "-o",
+      "linux_trial"
+    ],
+    "exit": 0,
+    "helper_sha256": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "source_sha256": "71e703db660ba36673751680bfa65e43f286ef4244936a46720f2aa15cb3b647"
+  },
+  "qnx_native": {
+    "binary_sha256": "57dfd091dc24bf3417de0a45108a8e42c892ebca3e37843622943bb8a0781194",
+    "bytes": 13712,
+    "command": [
+      "qcc",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c11",
+      "-O2",
+      "-D_XOPEN_SOURCE=700",
+      "reading.c",
+      "-lm",
+      "-o",
+      "qnx_native"
+    ],
+    "exit": 0,
+    "helper_sha256": null,
+    "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989"
+  },
+  "qnx_trial": {
+    "binary_sha256": "658ba85131249d9513f01266f190c27de7faf3dfa7c7d8cc6ef8eaad39751f20",
+    "bytes": 13880,
+    "command": [
+      "qcc",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c11",
+      "-O2",
+      "-D_XOPEN_SOURCE=700",
+      "adapted.c",
+      "-lm",
+      "-o",
+      "qnx_trial"
+    ],
+    "exit": 0,
+    "helper_sha256": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "source_sha256": "71e703db660ba36673751680bfa65e43f286ef4244936a46720f2aa15cb3b647"
+  }
+}

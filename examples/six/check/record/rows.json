@@ -1,0 +1,82 @@
+[
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "323.672650615351273017950006760656833648681640625|40743ac32d4aa916"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "539628946172057e-11|40b5144a1a29cf4b"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "3359.711166732358151421067304909229278564453125|40aa3f6c1e0bc2f6"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "476.234494597198960263995104469358921051025390625|407dc3c07d6820ee"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "639099576694617e-11|40b8f6feea95243d"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "30190.048893718771068961359560489654541015625|40dd7b8321131ec6"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "612.52380748318051928436034359037876129150390625|40832430c1fa4d48"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "295537038562281e-5|41e604ebf233ee0f"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "55.179906553294838289502877159975469112396240234375|404b97072d8d5e64"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "251.0471595524232526486230199225246906280517578125|406f618254bfeb42"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "115721407059180e-10|40c69a1202a6ca15"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "202.6968185243198234957162640057504177093505859375|4069564c565ca66c"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "66.37252248642544572021506610326468944549560546875|405097d7688e0e34"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "987224315708667e-5|42026373cea8b180"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "297.925796728797450896308873780071735382080078125|40729ed0103b0edc"
+  },
+  {
+    "expected": "OK",
+    "group": "agreement-reserve",
+    "input": "44724.22796789019412244670093059539794921875|40e5d6874b83511e"
+  }
+]

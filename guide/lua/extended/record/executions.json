@@ -1,0 +1,38 @@
+{
+  "linux-extended": {
+    "binary": "16a3d015ff076097d02016dac1841af88ba5d546fd3a7d237ac3af165db0db35",
+    "exit": 0,
+    "inputs": "cc00fd8508c079cf24979c137e540415cba90b7a34b266ad848f17acffd42b1a",
+    "output": "88266f070d1ab6c288f781e5634b6b9c2a554b1e5f0da0f34f4f7605270bf8ed"
+  },
+  "linux-fixed": {
+    "binary": "c50a62c44414f2a12a050db0de540d33822f87a7de9529011b8bd9e759f9c9b8",
+    "exit": 0,
+    "inputs": "cc00fd8508c079cf24979c137e540415cba90b7a34b266ad848f17acffd42b1a",
+    "output": "8c3c2b171a37e03d03fe37610ce6694887e0139c174b67184b610413a1a0bdcc"
+  },
+  "linux-guards": {
+    "binary": "ebc4e1331000067e7f2401a23fae44585b82d386aea796237b33c8c7289b53c2",
+    "exit": 0,
+    "inputs": null,
+    "output": "40f70b5783f4917c5c0298e635186f686939b67faa8e83059473552f1c85785b"
+  },
+  "qnx-extended": {
+    "binary": "da9e62dc16a456173f0771264606fe3096159f5f210e43644e9cb7d4f3759a20",
+    "exit": 0,
+    "inputs": "cc00fd8508c079cf24979c137e540415cba90b7a34b266ad848f17acffd42b1a",
+    "output": "a9e51564a62a25eda6d7170f2c66afa18d9bba26bcffddda828349ab31ddd0b6"
+  },
+  "qnx-fixed": {
+    "binary": "6fe3d7186297bd7baa4b5ab6c2341ede7b5367e8a332f7fa00554d7bc272d7f5",
+    "exit": 0,
+    "inputs": "cc00fd8508c079cf24979c137e540415cba90b7a34b266ad848f17acffd42b1a",
+    "output": "9897532067c168c1d48419d16caf778ed08b0708ef3d58db8c302d76351010bf"
+  },
+  "qnx-guards": {
+    "binary": "d03fb92fa649a70fa03f31bb339077c0ab943e2f7a3a30184266203df0485c39",
+    "exit": 0,
+    "inputs": null,
+    "output": "f66fdb718414745c13f88528a3021c6302514bfa29b8970a1e2ca1a990c11a91"
+  }
+}

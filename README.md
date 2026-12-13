@@ -1,36 +1,76 @@
-# PVE · Verify C library behavior on QNX 8
+# PVE · Verify what a C program reads and prints on QNX 8
 
-The decimal `384.941` looks the same on screen even when two parsers store adjacent binary64 values. PVE lets a developer trace the difference to a C call, compare repairs on QNX, and collect the sources that passed. The bundled experiment covers JSON event replay, TOML configuration and calendar parsing.
+**Would you ship a port if the output test passed?** On 34 of 48 challenging JSON arrays, the original program printed both expected numbers on QNX. Only **9** of those arrays also had both expected values at the display call. Comparing the output alone missed **25** arrays.
 
-![Explore the captured TOML configuration results](guide/config-replay.png)
+PVE is a host tool for C developers. It finds supported calls in a reviewed build, tests alternative source edits on Linux and QNX, and shows which edits matter. Inspect the patch and the measurements before adopting a separate source copy.
 
-## Reproduce the decision
+[Start the codelab](CODELAB_EN.md) · [Inspect the records](replay/README.md) · [Run on QNX](guide/console/README.md) · [Scope](guide/support.md)
 
-Extract the package and run these commands from the directory containing `workflow.py` with Python 3.11 or newer. Open `first-review/evidence.html`. The verified sources and decision receipt are in `first-review/approved/`. Replay requires no network, compiler or QNX license.
+## Try the recorded case
+
+From an extracted copy of this repository, use Python 3.11 or newer. On Windows use `python` or `py -3` in place of `python3`. No compiler, network connection or QNX license is needed for this step.
 
 ```sh
-python -B workflow.py doctor
-python -B workflow.py review --out first-review
+python3 -B replay/check.py --source
+python3 -B replay/view.py --out walkthrough.html
 ```
 
-Switch between the current and earlier TOML parsers to see the exact input, reference word, original and adapted QNX words and the changed source. In **JSON catalog**, inspect depth **384.941**. In **Conversion limits** and **QNX messaging**, inspect edge-case behavior and the cost distribution measured in a real QNX OS 8.0.0 x86-64 QEMU guest. The host checks evidence from four disposable guest boots before creating the four-library overlay.
+Open `walkthrough.html` and click **Show bits**. For the second number in array 1, both rows say `-263466`. Compare the binary64 words. Switch to **Reader only**, then **Both edits**. The report needs a new output filename each time.
 
-| Workload | Observable result |
+![PVE offline report on array 1. The same printed digits conceal different binary64 words.](replay/array-one.png)
+
+## Why two checks?
+
+A display can round two neighboring doubles to the same text. Conversely, a program can receive the expected double and still print a different digit. An exact value check and a transcript check catch different failures.
+
+For a real example we used the **YAJL 2.1.0 diagnostic CLI** (`yajl_test -m`), with two numbers per array. The table covers a separate confirmation batch on **QNX OS 8.0.0, x86-64 QEMU**. Each column counts arrays out of 48.
+
+| Source variant | Both binary64 words match | Both printed numbers match | Both checks pass |
+|---|---:|---:|---:|
+| Original | 10 | 34 | 9 |
+| Active reader only | 48 | 28 | 28 |
+| Compact display only | 10 | 40 | 10 |
+| **Active reader and compact display** | **48** | **48** | **48** |
+
+Linux stayed at 48/48. Eight malformed inputs retained their expected output, error stream and exit status. The inputs stress rounding boundaries. They do not estimate the frequency of a problem in deployed software. [Inspect the confirmation data](replay/confirm.json) and [the decision and build sizes](replay/runs.json).
+
+## From source to a reviewable change
+
+```text
+Reviewed C11 recipe + expected behavior
+             │
+       Clang call sites ─── 2 × 2 reader choices, 3 display choices
+             │
+        12 candidates ──┬── Linux execution
+                        └── qcc build → QNX 8 guest execution
+             │
+   Independent reference → normal output + traced values
+             │
+    Select on 24 arrays → lock the review → confirm on 48 new arrays
+             │
+      Inspect the diff and separate source copy
+```
+
+The selection uses a declared cost rule after correctness. The second reader stayed unchanged. Two correct two-edit candidates tied at 55,712 file bytes. With `--objective code` the compact one used 30,946 bytes of executable sections versus 31,730 for the general one. These counts measure space. They say nothing about speed. The original file was 51,424 bytes.
+
+**Live runs** require reviewed source and inputs, Linux, Clang 17, an authorized QNX SDP 8 with `qcc`, QEMU and a licensed x86-64 QNX OS 8 guest image. Bring the pinned upstream archive separately. Follow the [terminal lab](guide/console/README.md). The [controller](portlab/console.py) prepares variants. The [target runner](portlab/target.py) collects program results. The [offline checker](replay/check.py) reconstructs streams and recomputes the reference with independent arithmetic. A replay cannot approve a changed build.
+
+## Explore other workflows
+
+| Developer task | Where to start |
 |---|---|
-| A historical USGS document in cJSON and Parson | 34 of 128 stored fields differed in each original library, zero in either adapted build |
-| Jansson 2.14 JSON documents | The upstream CLI correctly reproduced 24 of 44 finite documents on QNX. It wrote a different value for 16 and rejected four as overflow. With the qualified conversion it reproduced all 44 and rejected all eight negative controls. |
-| TOML configuration | 69 documents per version, two compiled parsers, upstream programs checked before and after on both systems |
-| Calendar | 11 of 40 native cases differed, zero after adaptation under two errno seeds. Five applications matched 53/53 output lines |
-| Scheduled maintenance workload | 148,800 generated records and 17 boundary cases matched |
-| QNX messaging | A receiver validated actual parsed words. A separate timing experiment measured 3,900 single and 250 grouped round trips after warm-up |
-| Fixed output | The same binary64 word printed a different integer digit through native QNX `%f`. Two reviewed calls in tomlc99's `toml_cat` now use exact fixed output. |
+| Review your own supported C project | [Inspect a project and a proposed diff](guide/discovery.md) |
+| Change one target while preserving its neighbor | [Controlled Make and CMake example](guide/linked-build.md) |
+| Trace a false overflow in Jansson 2.14 | [Recorded 44-document decision](jansson-record/decision.json) · [Mixed document lab](guide/mixed/README.md) |
+| Revisit cJSON, Parson, tomlc99, tomlc17, calendar and IPC records | Run `python3 -B workflow.py review --out first-review`. Open `first-review/evidence.html`. |
+| Understand a conversion's side effects | [Optional single-call receipt and limits](guide/cformat/profiles/DECIMAL15.md) |
 
-The fixed helper supports the dot radix, 0–18 fractional digits, signed zero and four standard rounding modes. The two admitted caller sites use six places. Parson uses a shorter exact midpoint calculation when its operands fit and keeps a multiprecision path for other inputs. cJSON uses its RC3 correction after the comparison found no consistent benefit from applying the new path to both libraries. All three paths use the same target evidence and overlay workflow.
+Run the host test suite with `python3 -B -m unittest discover -s tests -v`. Some tests need Linux and a C toolchain. A host test pass alone does not qualify a target change.
 
-Fresh measurement needs a licensed QNX SDP 8 and raw x86-64 system image on a Linux host with Clang 17 and QEMU. The tutorial includes the guest utilities and command line. Conversion scope and performance depend on the selected helper and the target. The experiment has no field deployment or hardware latency bound.
+## Where to stop
 
-[Start the English codelab](CODELAB_EN.md) · [Sources and notices](THIRD_PARTY.md) · [PVE MIT license](LICENSE)
+The terminal workflow handles direct `strtod` calls and a narrow class of standalone, literal, single-double `printf` calls using `%f` or `%g`. Use a dot radix, finite binary64 numbers, round-to-nearest with ties to even and code that does not depend on the output call's floating-point flags. Independent calls can disagree in flags and `errno`. Strict repeat equivalence remains unsupported. Only run source and recipes you have reviewed. The guest results do not establish timing guarantees or physical hardware performance.
 
-[Unmodified Lua 5.4.8 on QNX](guide/lua/README.md) · [Fresh maintenance comparison](guide/maintenance-impact.md)
+## License and attribution
 
-Jansson is the fifth qualified library alongside cJSON, Parson, tomlc99 and tomlc17. Two clean builds and runs on QNX OS 8.0.0 in x86-64 QEMU produced identical program hashes and outputs. Replay the Jansson result with `python -B workflow.py jansson --record jansson-record`. The original demo illustrates the earlier catalog, calendar and formatting measurements. [Follow the Jansson lab](guide/jansson/README.md) · [Inspect the per-document decision](jansson-record/decision.json)
+[MIT](LICENSE) for original PVE code. Retain the [third-party notices](THIRD_PARTY.md) and the applicable upstream licenses. QNX software, guest images and the YAJL archive are supplied separately. AI assisted implementation, testing and documentation. Numerical checks and candidate decisions use deterministic code.

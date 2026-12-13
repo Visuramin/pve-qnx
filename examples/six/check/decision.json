@@ -1,0 +1,362 @@
+{
+  "calls": 6,
+  "explored": 5,
+  "inputs": 16,
+  "overlap": {
+    "counts": {
+      "binary64": {
+        "confirmation": 16,
+        "selection": 8,
+        "shared": 0
+      },
+      "inputs": {
+        "confirmation": 16,
+        "selection": 8,
+        "shared": 0
+      },
+      "rationals": {
+        "confirmation": 16,
+        "selection": 8,
+        "shared": 0
+      },
+      "spellings": {
+        "confirmation": 16,
+        "selection": 8,
+        "shared": 0
+      }
+    },
+    "coverage": "complete real fields",
+    "integer_fields": "structural metadata in JSON, not counted as real tokens"
+  },
+  "patch_sha256": "2baf21551b59d4eb642197e841c30afb86b1153357abac0beadf46ff58050d75",
+  "policy": "398ca4661278349a4f0431256870524b42fab9a203490aa1b3b21108a65c4114",
+  "proof": [
+    {
+      "changes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "site": 1,
+      "without": 24,
+      "witness": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "wrong_without": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "changes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "site": 3,
+      "without": 18,
+      "witness": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "wrong_without": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "changes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "site": 4,
+      "without": 10,
+      "witness": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "wrong_without": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ]
+    }
+  ],
+  "reason": "Independent cases passed on both systems with unchanged production builds.",
+  "schema": 2,
+  "scope": "confirmation with individual deletions",
+  "selection": "393cf8e5bbc0c68cb0edbe9e17de2f69df7d498c88ac5c897638dd04401dd376",
+  "space": 64,
+  "status": "ACCEPT",
+  "table": [
+    {
+      "cost": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15
+        ]
+      },
+      "fixed": [],
+      "mask": 0,
+      "regressed": [],
+      "sites": [],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        10
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15
+        ]
+      },
+      "fixed": [],
+      "mask": 10,
+      "regressed": [],
+      "sites": [
+        1,
+        3
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        18
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15
+        ]
+      },
+      "fixed": [],
+      "mask": 18,
+      "regressed": [],
+      "sites": [
+        1,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        2,
+        2,
+        574,
+        24
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15
+        ]
+      },
+      "fixed": [],
+      "mask": 24,
+      "regressed": [],
+      "sites": [
+        3,
+        4
+      ],
+      "verdict": "REJECT"
+    },
+    {
+      "cost": [
+        3,
+        3,
+        861,
+        26
+      ],
+      "errors": {
+        "linux": [],
+        "qnx": []
+      },
+      "fixed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15
+      ],
+      "mask": 26,
+      "regressed": [],
+      "sites": [
+        1,
+        3,
+        4
+      ],
+      "verdict": "MATCH"
+    }
+  ],
+  "trace": 26,
+  "unmeasured": 59,
+  "waves": 1,
+  "winner": 26
+}

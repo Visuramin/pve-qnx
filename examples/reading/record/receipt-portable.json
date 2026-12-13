@@ -1,0 +1,33 @@
+{
+  "decision": "TRIAL",
+  "site": {
+    "offset": 384,
+    "end": 390,
+    "caller": "read_offset",
+    "line": 14,
+    "source_sha256": "7d449f3b3d70c7ce36af9e6b84c14bd2f8d8f1883865e4af80f12dd956ce6989",
+    "return": "double",
+    "end_position_argument": true
+  },
+  "host": "clang-17 compiled both objects",
+  "target": "UNMEASURED",
+  "original": "reading.c",
+  "original_flags": [
+    "-std=c11",
+    "-D_XOPEN_SOURCE=700",
+    "-fmacro-prefix-map=<SOURCE>/examples/reading/reading.c=reading.c"
+  ],
+  "trial_flags": [
+    "-std=c11",
+    "-D_XOPEN_SOURCE=700",
+    "-iquote",
+    "<SOURCE>/examples/reading"
+  ],
+  "files": {
+    "PVE-LICENSE": "2af7fbe61f8058effb04caaa5e5c70876f9519964849f19b56867fb65d32d837",
+    "source.patch": "c721d26df331d74d79cb3f7e3c5310830bf9bf2f3359f23e5776dc90ce26c6a8",
+    "exact.h": "661d0ad6b89fc1ffbe67ea83dbd2e38e04400eea925151efca0a1a99213b2ca1",
+    "adapted.c": "71e703db660ba36673751680bfa65e43f286ef4244936a46720f2aa15cb3b647"
+  },
+  "next": "Review source.patch and measure both builds on your target before using the trial."
+}

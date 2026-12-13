@@ -9,7 +9,7 @@ import tarfile
 import tempfile
 
 from .build import ROOT
-from .jansson_evidence import HERE, PLAN, corpus, dispatch, evaluate
+from .jansson_evidence import HERE, PLAN, PROGRAMS, corpus, dispatch, evaluate
 from .numeric_trial import save
 from .qualification import changed
 from .source_review import inspect_source
@@ -23,6 +23,17 @@ RAW = ("linux.txt", "qnx.txt", "docs", "batch", "identity.txt", "source.patch", 
        "jansson_config.h", "jansson_private_config.h", "site.json", "strconv.c", "JANSSON-LICENSE")
 UPSTREAM_SOURCE = "ac6aa840fa809651f198a50a836cbd88180cca2b9bcf4ca485afda06e85c5cea"
 UPSTREAM_CLI = "37e61cbff242e5b2e73038aa02fa4261f552cdef632a0109f4b4a1a1fe07c813"
+# Exact public V8 receipt and the normalized 34-command recipe for the pinned source.
+V8_MANIFEST = "d321477affb069673e96fee26fd2e4a3265b5a7d9c118a0a107750581ec3a4d2"
+V9_MANIFEST = "863b2d9840300d76b266008f7e453018b0ff008cee664bfac9159dde5277072c"
+V10_MANIFEST = "81b57ee2fb7282adf79abb8c2b048193c68c452240df278dc734a82383ea75f3"
+V11_MANIFEST = "318d2af9122ffb7a2e56182a8fd648cde123e51f74b0a9ce3dda9ff78825e1e3"
+BUILD_RECIPE = "a777f3ada884b7224ca905bc22473ab77b4e950eac90f9750d552262dcf27d21"
+PINNED_INPUTS = {
+    "jansson_config.h": "3fbee9af15d0707d4aba19e14397f8657b02b91898a8d3f03da41539798e5d1b",
+    "jansson_private_config.h": "eda0e1cae906be1cede1c11a0f14e5b9ec1c7f54a2bc10e5a6a579b401c0257d",
+    "JANSSON-LICENSE": "1fff7d37d22157bcd81ab53b6c54da755d7c2f868f15807d9bde920f10730da0",
+}
 
 
 def configure(src):
@@ -80,11 +91,38 @@ def expected_files():
     return ("\n".join(row[1] for row in cases)+"\n").encode(), dispatch(cases).encode()
 
 
+def verify_build(build):
+    if not isinstance(build, dict) or not isinstance(build.get("executables"),dict):
+        raise ValueError("Incomplete Jansson build receipt.")
+    commands = json.dumps(build.get("commands"), separators=(",",":")).encode()
+    if digest(commands) != BUILD_RECIPE:
+        raise ValueError("Missing or inconsistent Jansson compiler and linker commands.")
+    binaries = build["executables"]
+    if set(binaries) != {"linux", "qnx"}:
+        raise ValueError("Expected Linux and QNX executable receipts.")
+    digests = set()
+    for platform, programs in binaries.items():
+        if not isinstance(programs,dict) or set(programs) != set(PROGRAMS):
+            raise ValueError("Incomplete executable receipt for "+platform)
+        for sha in programs.values():
+            if not isinstance(sha,str) or not re.fullmatch(r"[0-9a-f]{64}", sha) or sha in digests:
+                raise ValueError("Invalid or repeated executable digest for "+platform)
+            digests.add(sha)
+
+
 def replay(record, *, check_saved=True):
-    receipt = json.loads((record/"manifest.json").read_bytes())
+    manifest = (record/"manifest.json").read_bytes()
+    receipt = json.loads(manifest)
     plan = json.loads(PLAN.read_bytes())
-    if receipt["engine"] != {name:digest((ROOT/name).read_bytes()) for name in ENGINE}:
-        raise ValueError("The capture belongs to another qualification engine.")
+    current = {name:digest((ROOT/name).read_bytes()) for name in ENGINE}
+    if any(receipt["files"].get(k)!=v for k,v in PINNED_INPUTS.items()):
+        raise ValueError("Unexpected Jansson configuration or upstream notice.")
+    if receipt["engine"] != current:
+        # The two earlier receipts predate the extra CLI commands.
+        fixed = ("qualification/exact.h", "qualification/cases.py", "guide/jansson/routes.c",
+                 "guide/jansson/qualification.json", "portlab/target.py")
+        if digest(manifest) not in (V8_MANIFEST,V9_MANIFEST,V10_MANIFEST,V11_MANIFEST) or any(receipt["engine"][k] != current[k] for k in fixed):
+            raise ValueError("The capture belongs to another qualification engine.")
     if receipt["files"] != {name:digest((record/name).read_bytes()) for name in RAW}:
         raise ValueError("Evidence digest mismatch.")
     if receipt["upstream"] != plan["upstream_commit"] or receipt["archive_sha256"] != plan["archive_sha256"]:
@@ -94,14 +132,16 @@ def replay(record, *, check_saved=True):
     if (digest(raw) != UPSTREAM_SOURCE or receipt["source_sha256"] != UPSTREAM_SOURCE or
             receipt["cli_sha256"] != UPSTREAM_CLI or site["decision"] != "TRIAL"):
         raise ValueError("The upstream source does not match the inspected release.")
-    candidate = changed(raw, site["site"])
+    call = site["site"]
+    offset = raw.index(b"strtod(strbuffer->value, &end)")
+    if (call["caller"] != "jsonp_strtod" or call["offset"] != offset or
+            call["line"] != raw.count(b"\n",0,offset)+1 or call["return"] != "double" or
+            call["end_position_argument"] is not True):
+        raise ValueError("Call-site metadata disagrees with the pinned conversion.")
+    candidate = changed(raw, call)
     if receipt["adapted_sha256"] != digest(candidate) or (record/"source.patch").read_bytes() != unified_patch(raw,candidate):
         raise ValueError("The source patch does not match the qualified call.")
-    builds = json.loads((record/"build.json").read_bytes())["executables"]
-    for platform in ("linux","qnx"):
-        if (set(builds[platform]) != {"appn","appc","bitsn","bitsc"} or
-                any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in builds[platform].values())):
-            raise ValueError("Incomplete executable receipt for "+platform)
+    verify_build(json.loads((record/"build.json").read_bytes()))
     if (record/"identity.txt").read_text().strip() != "QNX 8.0.0 x86pc":
         raise ValueError("The target identity is not the qualified guest.")
     docs, batch = expected_files()
@@ -110,7 +150,7 @@ def replay(record, *, check_saved=True):
     arms = {os_name: evaluate((record/(os_name+".txt")).read_bytes(), os_name) for os_name in ("linux","qnx")}
     accepted = all(not arm["failures"] for arm in arms.values())
     result = {"decision":"ACCEPT" if accepted else "REVIEW", "os":arms,
-              "upstream":plan["upstream_commit"], "manifest_sha256":digest((record/"manifest.json").read_bytes())}
+              "upstream":plan["upstream_commit"], "manifest_sha256":digest(manifest)}
     if check_saved and result != json.loads((record/"decision.json").read_bytes()):
         raise ValueError("Saved decision disagrees with the fresh review of raw evidence.")
     return result
@@ -177,8 +217,9 @@ def qualify(archive, disk, out):
             public_commands = [[arg.replace(str(work),"<BUILD>").replace(str(ROOT),"<PVE>") for arg in command]
                                for command in commands]
             save(record/"build.json",{"commands":public_commands, "executables":{
-                platform:{name:digest((location/name).read_bytes()) for name in ("appn","appc","bitsn","bitsc")
+                platform:{name:digest((location/name).read_bytes()) for name in PROGRAMS
                           if (location/name).is_file()} for platform,location in (("linux",work),("qnx",payload))}})
+        verify_build(json.loads((record/"build.json").read_bytes()))
         proc = subprocess.run(["sh","batch"],cwd=work,check=True,stdout=subprocess.PIPE)
         (record/"linux.txt").write_bytes(proc.stdout)
         with target(disk,payload,out/"guest.log") as execute:

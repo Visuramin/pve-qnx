@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>PVE · Project evidence</title>
+<style>
+:root{color-scheme:light;--ink:#112f37;--dim:#465e66;--line:#d1dfdf;--accent:#006658;--fog:#f2f6f5;--soft:#deefe9;--mint:#99ebca;--amber:#ffcd88}
+*{box-sizing:border-box}
+[hidden]{display:none}
+body{margin:0;font:16px/1.48 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--fog)}
+h1,h2,h3,dl,dd,p,pre{margin:0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.2}
+h1{font-size:clamp(27px,3vw,39px);font-weight:650;margin-block:11px}
+h2{font-size:22px}h3{font-size:18px}
+code,pre{font:14px/1.52 Consolas,"Liberation Mono",monospace;tab-size:4}
+button,input,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}button{background:none;border:0;font-weight:600;padding:0}
+button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #0072bc;outline-offset:3px}
+.wrap,main{max-width:1420px;margin:auto;padding-inline:clamp(14px,4vw,58px);overflow-wrap:anywhere}
+.skip{position:absolute;top:-150px;left:20px;background:white;padding:10px;z-index:3}.skip:focus{top:10px}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap,.brand,.head,.toolbar,nav,.meta,.metrics,.tagline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wrap,.head,.meta{justify-content:space-between}
+.wrap{padding-block:15px}
+.brand strong{font-size:22px;letter-spacing:-.04em}
+.brand span{margin-left:5px;padding-left:15px;border-left:1px solid #b8ceca;color:var(--dim);font-size:15px}
+.note,.pill,.badge{display:inline-block;font-size:13px;font-weight:650;border-radius:5px;padding:4px 10px}
+.note{background:var(--fog);color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,52px);
+ background:#122f39;color:white;border-radius:16px;padding:clamp(18px,3vw,38px);margin-top:22px}
+.hero p{color:#d8e7e9;max-width:58ch}
+.badge{letter-spacing:.08em;background:var(--mint);color:#0b493e}
+.badge.REJECT{background:#ffdfbd;color:#642900}.badge.KEEP{background:#d1e6fa;color:#103f57}
+.board{background:#1d3f49;padding:16px 20px;border-radius:10px}
+.board .head{gap:3px 8px;font-weight:600;font-size:15px}
+.board strong{font:600 20px/1.3 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:4px;overflow:hidden;background:#476069;margin:6px 0 13px}
+progress::-webkit-progress-bar{background:#476069}progress::-webkit-progress-value{background:var(--mint)}
+progress::-moz-progress-bar{background:var(--mint)}progress.partial::-webkit-progress-value{background:var(--amber)}progress.partial::-moz-progress-bar{background:var(--amber)}
+#linux{font-size:14px;border-top:1px solid #506971;padding-top:10px}
+.meta,.minor,footer,.small,.metrics{font-size:14px;color:var(--dim)}
+.meta{padding:12px 0;gap:7px 18px}.meta b{color:var(--ink);font-weight:650}
+nav{border-bottom:1px solid #bdcfcc;gap:22px;margin-bottom:18px}
+nav button{padding:12px 1px;border-bottom:3px solid transparent;color:var(--dim)}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.panel{background:white;border:1px solid var(--line);min-width:0;border-radius:12px}
+.pad{padding:clamp(15px,2vw,26px)}
+.small{margin-top:6px;max-width:96ch}
+.metrics{gap:10px 20px;margin-top:12px}
+.metrics strong{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.metrics span{border-left:3px solid #90bcb1;padding-left:8px}
+.toolbar{align-items:end;margin:18px 0 12px;gap:10px}
+label{display:block;font-weight:600;font-size:14px}
+.toolbar label{flex:1 1 170px;min-width:0}
+.toolbar label:first-child{flex:1.6 1 240px}
+input,select,.action{min-height:42px;border:1px solid #9bb3b2;padding:8px 10px;border-radius:6px;background:white}
+input,select{display:block;width:100%;margin-top:5px;font-weight:400;font-size:16px}
+.action{padding-inline:14px;color:var(--accent);font-size:15px}
+.action:hover,.inspect:hover,summary:hover{background:#e6f4ef}
+.table-frame{max-height:75vh;overflow:auto;border-radius:0 0 12px 12px;scroll-padding-top:60px}
+.table-frame:focus-visible{outline-offset:-3px}
+.table-frame.single{max-height:none;overflow:visible}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:14px;text-align:left}
+th,td{vertical-align:top;padding:12px 10px;border-top:1px solid var(--line)}
+thead th{background:#e7efed;font-weight:650;position:sticky;top:0;z-index:1;vertical-align:middle}
+thead th:first-child{width:21%}tbody th{font-weight:400}
+td+td{border-left:1px solid #ebf0ef}td code,.sample{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.sample .packed{display:block;color:var(--dim)}
+.case-id{font-weight:600;font-size:13px;color:var(--dim);margin-bottom:4px}
+.inspect{display:block;border-radius:4px;color:var(--accent);text-align:left;margin-top:4px;padding-block:5px}
+.mobile{display:none}
+.mismatch{background:#fff4dc;color:#553400}.mismatch strong{font-size:13px;color:#853800}
+mark{color:#652400;background:#ffdc9b;font-weight:700;border-radius:2px}
+.detail td{padding:20px;background:#f5f9f8;border-top:1px dashed #abc5bf}
+.words{padding-top:12px}.words p{font-size:14px;margin-bottom:5px}
+.word,.bits{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.word strong{font-size:14px;min-width:90px}.bits{gap:2px 9px}.bits code{white-space:nowrap}
+.exact{margin-top:8px;display:grid;grid-template-columns:135px 1fr;gap:6px}
+.exact dt{font-weight:600}
+#empty{padding:20px;border-top:1px solid var(--line)}
+.file{margin-top:14px;border:1px solid var(--line);border-radius:9px}
+.file summary{padding:13px 16px;background:#eff5f4;font-weight:600;border-radius:8px}
+.file summary code{font-size:15px;font-weight:bold}
+.pill{color:#075b49;background:#d4f0e3}.out{background:#e2eaec;color:var(--dim)}.manual{background:#ffebc3;color:#663400}
+.file summary span{margin-left:10px}.body{padding:0 16px 16px}
+.site{padding-block:13px;border-bottom:1px solid var(--line);font-size:15px}
+.site code{font-weight:600;font-size:15px}.site p{margin-top:5px}
+.tagline{gap:6px 12px}
+.diff{border-radius:7px;background:#152f3b;color:#ebf3f7;padding:13px 0;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:15px}
+.diff span{display:block;min-height:1.5em;padding:1px 14px}
+.add{background:#144c42;color:#c5ffdf}.remove{background:#54373a;color:#ffdbd4}.hunk{color:#b5dcff}
+.chain{padding:7px 10px;background:var(--fog);border-radius:5px;display:inline-block;margin-top:6px}
+.receipt{display:grid;grid-template-columns:minmax(160px,23%) 1fr;margin:18px 0;font-size:15px}
+.receipt>*{padding-block:10px;border-top:1px solid var(--line)}.receipt dt{font-weight:600}
+.receipt code{overflow-wrap:anywhere}.receipt dd{min-width:0}
+footer{padding:20px 0 38px}
+@media(max-width:1080px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+ .table-frame{max-height:none;overflow:visible;scroll-padding-top:6px}
+ table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #c2d5d0}
+ tbody th,.detail td,td:first-of-type{grid-column:1/-1}
+ tbody th{background:#e7efed;position:relative;padding-right:105px}
+ .inspect{position:absolute;right:10px;top:9px;margin:0;padding:6px}
+ td,th{min-width:0}.mobile{display:block;color:var(--dim);font-weight:600;margin-bottom:4px}
+}
+@media(max-width:740px){
+ .hero{grid-template-columns:minmax(0,1fr);margin-top:14px;gap:14px}.board{padding:12px 14px}
+ .brand span{font-size:13px;margin:0;padding-left:10px}.wrap{padding-block:10px}
+ nav{gap:16px;margin-bottom:14px;font-size:15px}nav button{padding-block:10px}
+ .meta,.metrics{gap:5px 12px}.toolbar{gap:8px;margin-top:14px}
+ .receipt,.exact{grid-template-columns:minmax(0,1fr);gap:0}.receipt dt{padding-bottom:2px}.receipt dd{padding-top:0;border:0}
+ .exact dt{margin-top:6px}.detail td{padding:12px}.body{padding-inline:10px}
+ .file summary{padding:12px}.file summary span{margin:6px 0 0;display:table}
+ td,th{padding:9px}td code{font-size:13px}
+}
+@media(max-width:380px){.brand span{display:none}tr{grid-template-columns:1fr}nav{gap:10px;font-size:14px}}
+@media print{
+ body{background:white}.hero,.board{background:white;color:var(--ink);padding:0}.hero p{color:var(--ink)}
+ nav,.toolbar,.inspect,.skip,.action{display:none}.table-frame{overflow:visible;max-height:none}
+ .panel[hidden]{display:block}.panel{border:none}.site,tr{break-inside:avoid}
+ .diff,.diff span{background:white;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#views">Skip to comparisons</a>
+<header><div class="wrap">
+  <div class="brand">
+    <svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="9" fill="#00675c"/>
+      <path d="M8 25V11h9a5 5 0 010 10h-5M16 24l4 4 9-14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <strong>PVE</strong><span>Project report</span>
+  </div>
+  <span class="note">Offline evidence</span>
+</div></header>
+<main>
+<noscript>Enable JavaScript to read the recorded outputs. No network connection is needed.</noscript>
+<div class="hero">
+  <div><span class="badge" id="decision"></span><h1 id="title"></h1><p id="verdict"></p></div>
+  <div class="board">
+    <div class="head"><label for="nativeScore">QNX original matches</label><strong id="nativeCount"></strong></div>
+    <progress id="nativeScore"></progress>
+    <div class="head"><label for="trialScore">QNX trial matches</label><strong id="trialCount"></strong></div>
+    <progress id="trialScore"></progress><p id="linux"></p>
+  </div>
+</div>
+<div class="meta"><span id="files"></span><span id="calls"></span><span id="target"></span></div>
+<nav id="views" aria-label="Project views">
+  <button aria-controls="results" aria-pressed="true">Results</button>
+  <button aria-controls="changes" aria-pressed="false">Source &amp; diff</button>
+  <button aria-controls="evidence" aria-pressed="false">Receipt</button>
+</nav>
+<section class="panel" aria-labelledby="resultHeading" id="results">
+  <div class="pad">
+    <div class="head"><h2 id="resultHeading">Compare output lines</h2><button id="first" class="action">Inspect first difference</button></div>
+    <p class="small" id="impact"></p>
+    <div class="metrics" id="metrics"></div>
+    <div class="toolbar">
+      <label>Search<input type="search" autocomplete="off" id="search" placeholder="Case, input, output or hex word"></label>
+      <label>Group<select id="group"><option value="">All groups</option></select></label>
+      <label>Show<select id="filter">
+        <option value="all">All cases</option>
+        <option value="native">QNX original differs</option>
+        <option value="corrected">Corrected on QNX</option>
+        <option value="trial">QNX trial differs</option>
+        <option value="regression">New QNX differences</option>
+        <option value="status" id="labelChoice">QNX label changes</option>
+        <option value="invalid" id="invalidChoice">Expected INVALID</option>
+        <option value="linux">Linux differences</option>
+      </select></label>
+      <button id="reset" class="action">Reset</button>
+    </div>
+    <p class="minor" id="count" role="status"></p>
+  </div>
+  <div class="table-frame" tabindex="0" role="region" aria-label="Measured project outputs">
+    <table>
+      <thead><tr><th scope="col">Case and input</th><th scope="col">Expected</th><th scope="col">QNX original</th><th scope="col">QNX trial</th><th scope="col">Linux original</th><th scope="col">Linux trial</th></tr></thead>
+      <tbody id="cases"></tbody>
+    </table>
+    <p id="empty" hidden>No cases match. Reset the filters to see all inputs.</p>
+  </div>
+</section>
+<section class="panel pad" id="changes" hidden aria-labelledby="sourceHeading">
+  <div class="head"><h2 id="sourceHeading">Files and calls</h2><button id="expand" class="action">Expand all files</button></div>
+  <p class="small">Expand a file to review caller, conversion site and source changes. The host identified these sites. Each target run measures the combined edits, without tracing individual calls.</p>
+  <p id="linkOrder" class="small"></p>
+  <div id="units"></div>
+</section>
+<section class="panel pad" id="evidence" hidden aria-labelledby="receiptHeading">
+  <h2 id="receiptHeading">Measurement receipt</h2>
+  <p class="small">Every recorded line must match its expected text, including whitespace. Reading this page does not rebuild the project, execute programs or contact the target.</p>
+  <dl id="receipt" class="receipt"></dl>
+  <h3>Executable fingerprints</h3>
+  <p class="small">Compare these SHA-256 values with the binaries in the build records.</p>
+  <dl id="hashes" class="receipt"></dl>
+  <h3>What the decision covers</h3><p class="small" id="scope"></p>
+</section>
+<footer>Results apply to the recorded inputs, build settings and target. Keep the original project for rollback.</footer>
+</main>
+<script type="application/json" id="payload">__PVE_PROJECT_DATA__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("payload").textContent);
+const builds = [
+  ["qnx_native","QNX original"], ["qnx_trial","QNX trial"],
+  ["linux_native","Linux original"], ["linux_trial","Linux trial"]
+];
+const columns = [["expected","Expected"], ...builds];
+const rows = data.rows;
+const count = predicate => rows.filter(predicate).length;
+const matched = key => count(row => row[key] === row.expected);
+const split = line => line.match(/\S+/gu) || [];
+const hasLabel = r => /^(?:MATCH|CHANGED)\s/.test(r.expected);
+const filters = {
+  all: () => true,
+  native: row => row.qnx_native !== row.expected,
+  corrected: row => row.qnx_native !== row.expected && row.qnx_trial === row.expected,
+  trial: row => row.qnx_trial !== row.expected,
+  regression: row => row.qnx_native === row.expected && row.qnx_trial !== row.expected,
+  status: row => hasLabel(row) && split(row.qnx_native)[0]!==split(row.qnx_trial)[0],
+  invalid: row => row.expected === "INVALID",
+  linux: row => row.linux_native !== row.expected || row.linux_trial !== row.expected
+};
+function add(parent, tag, value, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (value !== undefined) el.textContent = value;
+  parent.appendChild(el);
+  return el;
+}
+function text(id, value) { get(id).textContent = value; }
+function tally(id, n, label) {
+  const el = add(get(id), "span");
+  add(el,"strong",String(n));
+  el.append(" "+label);
+}
+function ratio(key) { return matched(key) + " / " + rows.length; }
+function scoreboard(id, key) {
+  const bar = get(id+"Score");
+  bar.max = rows.length;
+  bar.value = matched(key);
+  bar.classList.toggle("partial", bar.value !== bar.max);
+  text(id+"Count", ratio(key));
+}
+const corrected = count(filters.corrected);
+const why = [];
+for (const [key,name] of builds.filter(([key])=>key!=="qnx_native")) {
+  const n = rows.length-matched(key);
+  if (n) why.push(name+" missed "+n+(n===1?" line.":" lines."));
+}
+const verdicts = {
+  ACCEPT: "The trial corrected "+corrected+(corrected===1?" output line":" output lines")+" on QNX. Both Linux builds matched every expectation.",
+  KEEP: "Both systems already match the contract. Keep the original project unchanged.",
+  REJECT: why.join(" ")+" The project failed the output contract. No source changes were approved."
+};
+const overlay = data.exported ? "Approved files exported with this report." :
+  data.decision==="ACCEPT" ? "Report only. No files exported." : "No changes approved.";
+document.title = data.title + " · PVE";
+text("decision", data.decision);
+get("decision").classList.add(data.decision);
+text("title", data.title);
+text("verdict", verdicts[data.decision]);
+const selected = data.files.reduce((n,f)=>n+f.selected.length,0);
+const sites = data.files.reduce((n,f)=>n+f.sites.length,0);
+const changed = data.files.filter(f=>f.selected.length).length;
+for (const [id, n, label] of [
+  ["files",changed+" of "+data.files.length,data.files.length===1?"file edited in trial":"files edited in trial"],
+  ["calls",selected+" of "+sites,sites===1?"call site selected":"call sites selected"],
+  ["target","Recorded target",data.identity]
+]) {
+  add(get(id),"b",n);
+  get(id).append(" · "+label);
+}
+scoreboard("native","qnx_native");
+scoreboard("trial","qnx_trial");
+text("linux","Linux matches · Original "+ratio("linux_native")+" · Trial "+ratio("linux_trial"));
+const wordPattern = /^[0-9a-f]{16}$/i;
+function wordPairs(ref, obs) {
+  const pairs = [];
+  const a = split(ref), b = split(obs);
+  if (a.length===b.length) a.forEach((v,i) => {
+    if (wordPattern.test(v) && wordPattern.test(b[i]) && v.toLowerCase()!==b[i].toLowerCase())
+      pairs.push([i,v,b[i]]);
+  });
+  return pairs;
+}
+const labels = rows.filter(hasLabel);
+const labelMisses = key => labels.filter(r=>split(r.expected)[0]!==split(r[key])[0]).length;
+const wordMisses = key => rows.reduce((sum,r)=>sum+wordPairs(r.expected,r[key]).length,0);
+const delta = fn => fn("qnx_native")+" → "+fn("qnx_trial");
+get("labelChoice").hidden = !labels.length;
+get("invalidChoice").hidden = !rows.some(filters.invalid);
+text("impact", "QNX original → trial. Compare each build with the expected line. Open a case to inspect the exact text and bits.");
+tally("metrics",delta(key=>rows.length-matched(key)),"incorrect lines");
+if (rows.some(r=>split(r.expected).some(t=>wordPattern.test(t))))
+  tally("metrics",delta(wordMisses),"differences in aligned 64-bit words");
+if (labels.length) tally("metrics",delta(labelMisses),"incorrect MATCH / CHANGED labels");
+tally("metrics",count(filters.regression),"new QNX differences");
+
+function showOutput(cell, actual, expected) {
+  const code = add(cell, "code");
+  const reference = split(expected);
+  let token = 0;
+  for (const part of actual.split(/(\s+)/u)) {
+    if (!part || /^\s/u.test(part)) code.append(part);
+    else {
+      const expectedToken = reference[token++];
+      if (token>1 && wordPattern.test(part)) add(code,"br");
+      if (part === expectedToken) code.append(part);
+      else if (wordPattern.test(part) && wordPattern.test(expectedToken)) {
+        for (let i=0;i<16;i++) {
+          if (part[i]===expectedToken[i]) code.append(part[i]);
+          else add(code,"mark",part[i]);
+        }
+      } else add(code,"mark",part);
+    }
+  }
+  if (actual !== expected) {
+    cell.className = "mismatch";
+    add(cell, "strong", "Different line");
+  }
+}
+function showBits(parent, label, hex, differing) {
+  const line = add(parent, "div", "", "word");
+  add(line, "strong", label);
+  const bits = add(line, "div", "", "bits");
+  const word = BigInt("0x"+hex).toString(2).padStart(64, "0");
+  for (let start=0; start<64; start+=16) {
+    const group = add(bits, "code");
+    for (let i=start; i<start+16; i++) {
+      if (differing[i] === "1") add(group, "mark", word[i]);
+      else group.append(word[i]);
+    }
+  }
+}
+function describeCase(parent, row) {
+  add(parent, "h3", "Case "+row.id+" · Exact comparison");
+  if (hasLabel(row)) {
+    const label = key=>JSON.stringify(split(row[key])[0]??"");
+    add(parent,"p","QNX label "+label("qnx_native")+" → "+label("qnx_trial")+
+        ". Expected "+label("expected")+".", "small");
+  }
+  let changedWords = 0;
+  for (const [key, label] of builds) {
+    for (const [i,ref,hex] of wordPairs(row.expected,row[key])) {
+      const xor = (BigInt("0x"+hex) ^ BigInt("0x"+ref)).toString(2).padStart(64,"0");
+      const positions = [];
+      for (let bit=63; bit>=0; bit--) if (xor[63-bit] === "1") positions.push(bit);
+      const group = add(parent, "div", "", "words");
+      add(group, "p", label+" · Token "+(i+1)+" · "+(positions.length===1?"Bit ":"Bits ")+positions.join(", ")+" changed. Bit 0 is the least significant.");
+      showBits(group,"Expected",ref,xor);
+      showBits(group,"Observed",hex,xor);
+      changedWords++;
+    }
+  }
+  if (!changedWords) add(parent,"p",builds.every(([key]) => row[key] === row.expected)
+    ? "All four lines match exactly." : "No differing aligned 64-bit words. Check the quoted lines for status, length or whitespace changes.", "small");
+  add(parent, "p", "Quoted lines preserve whitespace and escape control characters.", "small");
+  const list = add(parent, "dl", "", "exact");
+  for (const [key,label] of [["input","Input"], ...columns]) {
+    add(list,"dt",label);
+    add(add(list,"dd"),"code",JSON.stringify(row[key]));
+  }
+}
+function showCase(body, row) {
+  const tr = add(body, "tr");
+  const input = add(tr,"th");
+  input.scope = "row";
+  add(input,"div","Case "+row.id+" · "+row.group,"case-id");
+  const sample = add(input,"code","","sample");
+  const parts = row.input.split("|");
+  if (parts.length===4 && /^[a-f0-9]{48}$/i.test(parts[3])) {
+    parts.forEach((part,i)=>{
+      if (i) {sample.append("|"); add(sample,"br");}
+      if (i===3) part.match(/.{16}/g).forEach(word=>add(sample,"span",word,"packed"));
+      else sample.append(part);
+    });
+  } else sample.append(row.input);
+  const inspect = add(input,"button","Inspect +","inspect");
+  inspect.id = "inspect-"+row.id;
+  inspect.setAttribute("aria-label","Inspect case "+row.id);
+  inspect.setAttribute("aria-expanded","false");
+  inspect.setAttribute("aria-controls","case-"+row.id);
+  for (const [key,label] of columns) {
+    const cell = add(tr,"td");
+    add(cell,"span",label,"mobile").setAttribute("aria-hidden","true");
+    showOutput(cell,row[key],row.expected);
+  }
+  const details = add(body,"tr","","detail");
+  details.id = "case-"+row.id;
+  details.hidden = true;
+  inspect.addEventListener("click", () => {
+    if (!details.firstChild) {
+      const cell = add(details,"td");
+      cell.colSpan = 6;
+      describeCase(cell,row);
+    }
+    details.hidden = !details.hidden;
+    inspect.setAttribute("aria-expanded",String(!details.hidden));
+    inspect.textContent = details.hidden ? "Inspect +" : "Close −";
+    inspect.setAttribute("aria-label",(details.hidden ? "Inspect case " : "Close case ")+row.id);
+  });
+}
+const groups = [...new Set(rows.map(row => row.group))];
+groups.forEach((name,i) => add(get("group"),"option",name).value = String(i));
+function render() {
+  const search = get("search").value.toLowerCase();
+  const group = get("group").value;
+  const filter = filters[get("filter").value];
+  const shown = rows.filter(row => filter(row) && (group === "" || row.group === groups[Number(group)]) &&
+    (!search || Object.values(row).some(value => String(value).toLowerCase().includes(search))));
+  const body = document.createDocumentFragment();
+  shown.forEach(row => showCase(body,row));
+  get("cases").replaceChildren(body);
+  const frame = get("cases").closest(".table-frame");
+  frame.classList.toggle("single", shown.length===1);
+  frame.scrollTop = 0;
+  get("empty").hidden = shown.length !== 0;
+  text("count",shown.length+" of "+rows.length+" cases shown · Each output must match the expected text exactly.");
+}
+function reset() {
+  get("search").value = get("group").value = "";
+  get("filter").value = "all";
+  render();
+}
+get("search").addEventListener("input",render);
+for (const id of ["group","filter"]) get(id).addEventListener("change", render);
+get("reset").addEventListener("click", () => {
+  reset();
+  get("search").focus();
+});
+const first = rows.find(filters.trial) || rows.find(filters.linux) || rows.find(filters.native);
+get("first").hidden = !first;
+get("first").addEventListener("click", () => {
+  reset();
+  const button = get("inspect-"+first.id);
+  button.click();
+  button.focus({preventScroll:true});
+  button.closest("tr").scrollIntoView({block:"start"});
+});
+render();
+
+function entry(list,label,value) {
+  add(list,"dt",label);
+  add(add(list,"dd"),"code",value);
+}
+if (data.link_order?.length) text("linkOrder","Link order · "+data.link_order.join(" → "));
+else get("linkOrder").hidden = true;
+for (const file of [...data.files].sort((a,b)=>Boolean(b.selected.length)-Boolean(a.selected.length))) {
+  const item = add(get("units"),"details","","file");
+  const active = file.selected.length>0;
+  item.open = active;
+  const summary = add(item,"summary");
+  add(summary,"code",file.path);
+  add(summary,"span",active?file.selected.length+" selected":file.sites.length?"No selection":"Unchanged",active?"pill":"pill out");
+  const body = add(item,"div","","body");
+  for (const site of file.sites) {
+    const included = file.selected.includes(site.id);
+    const card = add(body,"article","","site");
+    const line = add(card,"div","","tagline");
+    add(line,"span",included?"Selected":site.decision==="REVIEW"?"Review required":"Eligible, excluded",
+        included?"pill":site.decision==="REVIEW"?"pill manual":"pill out");
+    const position = site.line===null?"Location unavailable":"Line "+site.line+(site.column===null?"":", column "+site.column);
+    add(line,"strong","Site "+site.id+" · "+position);
+    add(line,"code",site.caller+" → "+site.token);
+    add(line,"span",site.kind==="indirect"?"Indirect":"Direct","minor");
+    add(card,"p",site.reason);
+    if (site.bindings?.length)
+      add(card,"code","Host binding · "+[site.token,...site.bindings].join(" → "),"chain");
+  }
+  if (active) {
+    const diff = add(body,"pre","","diff");
+    diff.tabIndex = 0;
+    diff.setAttribute("aria-label","Trial changes for "+file.path);
+    for (const line of file.patch.split("\n")) {
+      const cls = line.startsWith("@@")?"hunk":line.startsWith("+")?"add":line.startsWith("-")?"remove":"";
+      add(diff,"span",line,cls);
+    }
+  }
+  const meta = add(body,"dl","","receipt");
+  for (const [key,label] of [["header_dependencies","Local headers"],["defines","Defines"],["includes","Include paths"]]) {
+    if (file[key]?.length) entry(meta,label,file[key].join(" · "));
+  }
+  entry(meta,"Original SHA-256",file.sha256);
+}
+const allOpen = () => !document.querySelector("details.file:not([open])");
+function updateToggle() { text("expand",allOpen()?"Collapse all files":"Expand all files"); }
+get("expand").addEventListener("click", () => {
+  const open = !allOpen();
+  for (const unit of document.querySelectorAll(".file")) unit.open = open;
+  updateToggle();
+});
+for (const unit of document.querySelectorAll(".file")) unit.addEventListener("toggle",updateToggle);
+updateToggle();
+for (const [key,value] of [
+  ["Target identity",data.identity],
+  ["Report origin",data.mode==="OFFLINE_REPLAY_VERIFIED"?"Replay of a verified record":
+    data.mode==="QNX_EXECUTED"?"Generated after a QNX run":"Recorded application run"],
+  ["Decision",data.decision],["Source export",overlay],
+  ["Project SHA-256",data.project_sha256],["Manifest SHA-256",data.manifest_sha256],
+  ["Selected calls",data.files.filter(f=>f.selected.length).map(f=>f.path+" ["+f.selected.join(", ")+"]").join(" · ")],
+  ["New QNX differences",data.regressions.length?"Cases "+data.regressions.join(", "):"None"],
+  ...builds.map(([key,name])=>[name+" matches",ratio(key)])
+]) entry(get("receipt"),key,value);
+for (const [key,name] of builds) entry(get("hashes"),name,data.binaries[key]);
+text("scope",verdicts[data.decision]+" The verdict applies to these cases. Check the contract and the origin of the capture before reusing the result.");
+const buttons = document.querySelectorAll("nav button");
+for (const button of buttons) button.addEventListener("click", () => {
+  for (const item of buttons) {
+    const active = item === button;
+    item.setAttribute("aria-pressed",String(active));
+    get(item.getAttribute("aria-controls")).hidden = !active;
+  }
+});
+</script>
+</body>
+</html>
