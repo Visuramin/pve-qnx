@@ -8,9 +8,9 @@ In the extracted source root, run this with Python 3.11 or later.
 python3 -B guide/mixed/audit.py
 ```
 
-On Windows replace `python3` with `py -3`. Exit 0 means the stored streams agreed with the checks. This operation takes no SDK and cannot authorize an export. The two JSON files include the application inputs, build inventory, measurements and timing. Source material and complete guest logs are outside this excerpt. The local hashes check consistency. They provide no independent signature.
+On Windows, replace `python3` with `py -3`. Exit 0 means the stored streams agreed with the checks. This operation takes no SDK and cannot authorize an export. The two JSON files include the application inputs, build inventory, measurements and timing. Source material and complete guest logs are outside this excerpt. The local hashes check consistency. They provide no independent signature.
 
-**What changed in V14?** The old reader could fix this conversion but returned REVIEW on mixed confirmation data. It could not establish whether the malformed document reused values from selection. The new contract recognizes one terminal trailing comma before a closing square bracket. It extracts the real numbers from the otherwise valid array, checks them for overlap and still feeds the untouched malformed input to the application. It requires exit 1, no output and the exact expected diagnostic. Other unclassified syntax stays under review. Both phases of a mixed trial need successful inputs and refusals. Integers are structural JSON metadata. Only real-valued tokens contribute to the decimal comparison.
+**What changed in V14?** The old reader could fix this conversion but returned REVIEW on mixed confirmation data. It could not establish whether the malformed document reused values from selection. The new contract recognizes one trailing comma before a closing square bracket. It extracts the real numbers from the otherwise valid array, checks them for overlap and still feeds the untouched malformed input to the application. It requires exit 1, no output and the exact expected diagnostic. Other unclassified syntax stays under review. Both phases of a mixed trial need successful inputs and refusals. Integers are structural JSON metadata. Only real-valued tokens contribute to the decimal comparison.
 
 The upstream program is `test/bin/json_process.c --env` with C locale, precision 17, the configured Jansson sources, 13 compilation units and a single eligible conversion in `src/strconv.c`. Two production builds and two diagnostic builds ran per platform per phase. Selection and confirmation each contain 12 documents and one malformed array. Removing the only edit in confirmation reproduces 11 wrong documents. Selection took about 58 seconds, confirmation about 50 seconds in these sessions including analysis, building and VM setup. These times measure the tool on this host. They cannot establish a general application speedup.
 
@@ -26,13 +26,13 @@ python3 -B -m portlab.guide preview --profile profile --out preview
 python3 -B -m portlab.guide check --disk "$PVE_DISK"
 ```
 
-Inspect all application sources, arguments, data and the proposed edits before execution. PLAN is an inspection result. A proposal returns exit 11. Stop unless the JSON says PROPOSED, and store the returned seal separately. Do not run the following commands as one unattended script.
+Inspect all application sources, arguments, data and proposed edits before execution. `PLAN` only reports the inspection result. Run the search separately and check its decision before continuing.
 
 ```sh
 python3 -B -m portlab.guide search --profile profile --disk "$PVE_DISK" --execute-reviewed --out search
 ```
 
-Check that the current seal digest equals the one retained at selection. For this local exercise the following commands read it on the same machine.
+**Continue only if the search reports `PROPOSED` and exits with status 11.** Store the returned seal separately. Before confirming, compare the current seal digest with the one you retained at selection. In this local exercise, the following commands read the digest on the same machine.
 
 ```sh
 pin=$(sha256sum search/seal.json | cut -c1-64)
@@ -48,7 +48,7 @@ python3 -B -m portlab.guide verify-export --record checked --expect-sha256 "$con
 python3 -B -m portlab.guide verify --profile profile --project demo/documents
 ```
 
-The first two commands read an existing decision. The export check compares the approved files, helper, license, patch, handoff and exact rebuild instructions against the measured records. Use a separate copy of `checked/approved` for each rebuild in `checked/REBUILD.md`. Compare each executable digest. To roll back, build a fresh copy of `checked/record/original` using the original recipe. Keep later edits separate. If a digest differs, retain both copies and inspect the changed source before starting over in a fresh directory.
+`explain` reads the decision. `sha256sum` computes the confirmation seal digest. The export check compares the approved files, helper, license, patch, handoff and exact rebuild instructions against the measured records. Use a separate copy of `checked/approved` for each rebuild in `checked/REBUILD.md`. Compare each executable digest. To roll back, build a fresh copy of `checked/record/original` using the original recipe. Keep later edits separate. If a digest differs, retain both copies and inspect the changed source before starting over in a fresh directory.
 
 ## Try a two-field sensor line
 

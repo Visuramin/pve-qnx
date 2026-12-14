@@ -1,11 +1,11 @@
 # Follow a conversion across a static archive
 
-For a complete two-target exercise, see [Repair one target and preserve its
-neighbor](linked-build.md). The inspection command below stays read-only.
+For a complete two-target exercise, see [Repair one build target and preserve
+the behavior of another](linked-build.md). The inspection below leaves your sources unchanged.
 
 A local function pointer can hide an ordinary numeric conversion. The caller
-may only see a prototype while another object in the same link defines the
-function that supplies the pointer. An isolated file cannot settle that case.
+may see only a prototype. If another object supplies the pointer, inspect
+both objects in the same link to determine which function the caller can reach.
 
 ## Try the included exercise
 
@@ -59,3 +59,7 @@ unit's `link_summary` and the compiler/link records. Resolve missing or
 ambiguous dependencies before trying a source change. Mutable callbacks,
 unresolved macros, dynamically selected slots, symbol interposition, arbitrary
 control flow and unknown build options remain outside this profile.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

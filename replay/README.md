@@ -14,15 +14,15 @@ python3 -B replay/check.py --row 1 --text-only
 python3 -B replay/check.py --row 1
 ~~~
 
-Read the second input in each report. The `--text-only` option hides the binary64 representations from the report without disabling the underlying checks.
+Compare **Input 2**. The `--text-only` option hides the binary64 words while keeping both checks active.
 
-| QNX build | Text | Word passed to the display |
-|---|---:|---|
-| Original | -263466 | `c11014a9ffffffff` |
-| Reader only | -263467 | `c11014aa00000000` |
-| Display only | -263466 | `c11014a9ffffffff` |
-| Both edits | -263466 | `c11014aa00000000` |
-| Reference | -263466 | `c11014aa00000000` |
+| QNX build | Printed / binary64 word |
+| --- | ---: |
+| Original | -263466 · `c11014a9ffffffff` |
+| Reader only | -263467 · `c11014aa00000000` |
+| Display only | -263466 · `c11014a9ffffffff` |
+| Both edits | -263466 · `c11014aa00000000` |
+| Reference | -263466 · `c11014aa00000000` |
 
 Changing the reader put the expected value into the display call. The printed result no longer matched the reference. The display edit restored the expected digits and preserved the corrected value.
 
@@ -38,7 +38,7 @@ This compares the **same 48 confirmation arrays** from the YAJL 2.1.0 diagnostic
 CLI (`yajl_test -m`). Each array contains two numbers. A row earns a match in
 a column only if **both** numbers meet that condition.
 
-| QNX build | Both words | Both printed numbers | Both checks |
+| QNX build | Values | Text | Both |
 |---|---:|---:|---:|
 | `a0` Original | 10 | 34 | 9 |
 | `a1` Reader only | 48 | 28 | 28 |
@@ -61,7 +61,7 @@ python3 -B replay/check.py --negative 1
 * Array 3, second number. The expected binary64 value is `480183.5`.
   At six significant digits the tie goes to the even number, `480184`.
   The original output was `480183`. The reader edit alone fixes this number.
-* Array 11, second number. The original already passed the expected word,
+* Array 11, second number. The original passed the expected word to the display,
   `4116b77a00000000`, but printed `372191` instead of `372190`.
 * Malformed input `[20,}`. The diagnostic wrote a parse error to standard
   error and exited with status zero. The replay checks standard output,
@@ -80,11 +80,9 @@ after normalizing CRLF to LF. Run that one from the full source checkout.
 
 [Build records](runs.json) store three choices in this order.
 
-| Site in the original YAJL 2.1.0 tree | Options | Selected |
-|---|---|---|
-| `src/yajl_parser.c` line 315 | Native or exact reader | Exact |
-| `src/yajl_tree.c` line 320 | Native or exact reader | Native |
-| `test/parsing/yajl_test.c` line 88 | Native, general or compact display | Compact |
+- `src/yajl_parser.c` line 315 — Native or exact reader. Selected **exact**.
+- `src/yajl_tree.c` line 320 — Native or exact reader. Selected **native**.
+- `test/parsing/yajl_test.c` line 88 — Native, general or compact display. Selected **compact**.
 
 The selected combination `a9` is `[1, 0, 2]`. Removing the first edit leaves
 the display-only result (`a8`). Removing the display edit leaves the reader-only
@@ -116,14 +114,14 @@ The measured sections total 31,730 and 30,946 bytes respectively. Execution time
    application streams, including the array markers, final line, error messages
    and exit codes. It compares the hashes of all 96 streams with the recorded
    digests. A missing or changed evidence file stops the check.
-5. The report compares the computed winner with the recorded decision and
-   source tree digest. Its scope is consistency with this pinned snapshot.
-   A matching digest confirms consistency with the record but cannot authenticate the measurement environment.
+5. The report checks the computed winner against the recorded decision and
+   source tree digest. A match establishes consistency with this snapshot.
+   It cannot authenticate the measurement environment.
    Offline replay does not rebuild executables, inspect previously exported source trees, launch a QNX guest, or issue new approvals.
 
 See the [hands-on codelab](../CODELAB_EN.md) for the wider workflow and
 [the console guide](../guide/console/README.md) for a fresh target run.
-The original programs ran on Linux and QNX OS 8.0.0 in an x86-64 QEMU guest.
+The programs ran on a Linux host and on QNX OS 8.0.0 in an x86-64 QEMU guest.
 YAJL source is supplied separately. See its [license notice](../guide/console/YAJL-COPYING.txt).
 
 ---

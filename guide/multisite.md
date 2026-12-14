@@ -29,12 +29,14 @@ In `record`, site 1 reads `start` and advances `comma`. Site 2 reads `finish` an
 
 ## Use project headers and build switches
 
+For your own project, substitute your C file, include directory and feature definition in the following example.
+
 ```sh
 python3 -B workflow.py scan --input sensor.c -I include -D ENABLE_SENSOR=1
 python3 -B workflow.py scan --input sensor.c -I include -D ENABLE_SENSOR=1 --site 1 --out sensor-trial
 ```
 
-Repeat `-I` and `-D` for additional directories or simple defines. The host uses C11 and `_XOPEN_SOURCE=700`. Scan again after editing the source, headers or build options. IDs apply to the selected configuration only. Conditional compilation can change both the list and the numbering.
+Repeat `-I` and `-D` for additional directories or simple macro definitions. The host uses C11 and `_XOPEN_SOURCE=700`. Scan again after editing the source, headers or build options. IDs apply to the selected configuration only. Conditional compilation can change both the list and the numbering.
 
 Use a regular `.c` file with a simple ASCII filename. Keep headers and sources stable until the command finishes. The trial preserves the source basename for `__FILE__` and restores line numbers with `#line`. A file that already supplies line mappings needs manual review. Existing output paths and attempts to reapply the adapter are refused.
 
@@ -49,3 +51,7 @@ Open `receipt.json` for selected IDs, local build paths, compiler flags and hash
 The helper uses libc for token boundaries and error reporting. It attempts nearest-even correction for supported decimal inputs under the dot radix. Measure both versions against independent expectations, including rounding boundaries, control inputs, end positions and application decisions. To roll back, build the untouched original unit again.
 
 For the earlier single-call command, see [the original preview guide](source-preview.md). The [two-reading source](../examples/telemetry/pairs.c) shows why a paired record needs both positions reviewed.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

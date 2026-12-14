@@ -12,25 +12,36 @@ python3 -B guide/lua/extended/qualify.py --record guide/lua/extended/record
 
 Look for `ACCEPT_RESTRICTED_LUA_DECIMAL_FORMATS`. Open lines 180 and 181 in the [QNX reference](record/qnx-fixed.txt) and the [QNX trial](record/qnx-extended.txt). These lines use `tonumber` on the original input strings. They show the row number, captured word, format, operand evaluations, byte count and output in brackets. The brackets are delimiters. Lua returns a string. Its byte count is measured with `#text`.
 
-| Input | Both stored words | Exact stored integer | Earlier `%+f` | Extended `%+f` | Bytes each |
-|---|---|---|---|---|---:|
-| `5e+22` | `44a52d02c7e14af6` | 49999999999999995805696 | `+49999999999999995805695.000000` | `+49999999999999995805696.000000` | 31 |
-| `9007199254740993.0` | `4340000000000000` | 9007199254740992 | `+9007199254740991.999900` | `+9007199254740992.000000` | 24 |
+**Input `5e+22`**
 
-The second input lies halfway between two representable values. Ties to even selects the stored integer shown above. Correct output must describe that stored value. Equal output lengths alone missed both discrepancies.
+Both builds stored `44a52d02c7e14af6`, exactly `49999999999999995805696`. Each `%+f` result was 31 bytes.
+
+- Earlier output `+49999999999999995805695.000000`
+- Extended output `+49999999999999995805696.000000`
+
+**Input `9007199254740993.0`**
+
+Both builds stored `4340000000000000`, exactly `9007199254740992`. Each `%+f` result was 24 bytes.
+
+- Earlier output `+9007199254740991.999900`
+- Extended output `+9007199254740992.000000`
+
+The second input lies halfway between two representable values. Rounding ties to even selects the stored integer shown above. Correct output must describe that stored value. Checking output length alone missed both discrepancies.
 
 ## Which changes actually helped?
 
 The [fixed plan](plan.json) assigns one separate binary64 word to each family and precision, with rotating flag and width patterns. Each of the five families spans 0 through 99 fractional or significant digits as specified by Lua. For `%g` and `%G` precision zero means one significant digit. The [generator](cases.py) deliberately samples extreme magnitudes and high precisions. These are stress results, with no claim about ordinary workload prevalence.
 
-| Independent inputs | QNX reference | QNX trial | Linux, each build |
-|---|---:|---:|---:|
-| `f` | 34/100 | 100/100 | 100/100 |
-| `e` | 21/100 | 100/100 | 100/100 |
-| `E` | 23/100 | 100/100 | 100/100 |
-| `g` | 23/100 | 100/100 | 100/100 |
-| `G` | 23/100 | 100/100 | 100/100 |
-| **All five** | **124/500** | **500/500** | **500/500** |
+QNX results are shown as **reference → trial**. The Linux column applies to each build.
+
+| Test | QNX | Linux |
+| --- | ---: | ---: |
+| `f` | 34/100 → 100/100 | 100/100 |
+| `e` | 21/100 → 100/100 | 100/100 |
+| `E` | 23/100 → 100/100 | 100/100 |
+| `g` | 23/100 → 100/100 | 100/100 |
+| `G` | 23/100 → 100/100 | 100/100 |
+| **All five** | **124/500** → **500/500** | **500/500** |
 
 The 500 rows are a subset of 662 finite decimal comparisons, including the two signed examples and 160 boundary rows. The earlier QNX build matched 266/662, the trial 662/662. The Linux reference matched 661/662 exact strings. Its row 666 returned `1.e+04` for `%#.4g`. The trial returned `1.000e+04`, retaining the zeros under the alternate-form flag. Both texts have the same numeric value. [Linux reference](record/linux-fixed.txt) · [Linux trial](record/linux-extended.txt).
 
@@ -57,3 +68,7 @@ python3 -B guide/lua/extended/qualify.py --record "$OUT/record"
 The runner builds both interpreters and a C control probe per system. The bundled capture used Linux and QNX OS 8.0.0 in x86-64 QEMU. Each receiver checks program and input digests. Replay validates the saved source change, build recipe, outputs and decision. Trust in a capture's origin requires an independent copy of the release digest or a measured run. For deployment review, compare the two C files and two headers in `approved/` with a separate Lua tree. Keep the original tree for rollback. Preserve the [Lua notice](../decimal-record/LUA-LICENSE) and [PVE license](../../../LICENSE).
 
 [Per-row decision details](record/decision.json) · [Build hashes](record/build.json) · [Execution receipts](record/executions.json)
+
+---
+
+[PVE](../../../README.md) · [Codelab](../../../CODELAB_EN.md) · [Support matrix](../../../guide/support.md)

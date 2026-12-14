@@ -1,6 +1,6 @@
 # Investigate a date portability difference on QNX 8.0
 
-Suppose a parser port compiles and returns the expected date. Can the caller also rely on the weekday? This exercise walks from a cross-build to the field that answers that question.
+A ported parser returns the expected date. Can the caller also rely on the weekday? Compare the fields that the same C probe records on Linux and QNX.
 
 ## Read a measured result
 
@@ -60,4 +60,8 @@ python3 -B -m unittest discover -s tests -v
 
 The included measurement returned `REVIEW | 11/40 cases differ (80 target rows)`. Inspect the first failing input in the report. Using `%F` on the guest returned a null pointer. Expanding the format repaired the return position, but the weekday and ordinal day still differed. Before accepting that change, inspect whether the application reads either field. For a field that the application uses after a failed parse, repeat the same inspection on a malformed input such as `09:x`.
 
-For a malformed capture, PVE reports which check failed and exits 2. Verify the reported OS and ABI, rerun the QNX probes you compiled from source, and keep both raw streams. The four provided recordings can always be replayed with the first command.
+For a malformed capture, PVE reports which check failed and exits 2. Verify the reported OS and ABI, rerun the QNX probes you compiled from source, and keep both raw streams. To replay the four supplied recordings, return to **Read a measured result** above.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

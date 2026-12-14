@@ -1,16 +1,22 @@
 # A prepared maintenance repair on QNX
 
-The same 40 date inputs under two errno seeds and the same 17 boundary requests were used for both arms. The handwritten solution existed before timing started. The automatic arm generated its solution from the measured pair and the pinned source. Each arm used a fresh working directory, two disposable QNX 8.0.0 x86-64 guests on the same backing image, ten compilations (five per platform), five copied guest executables and five captured command outputs. Both original and alias-only builds matched 13 of 17 destination rows. Both selected repairs matched all 17. Each arm accepted one correct candidate and rejected one incorrect candidate. No unsupported input site was submitted for adaptation in this task.
+This comparison used the same 40 date inputs with two initial `errno` values and the same 17 boundary requests. The handwritten repair was ready before timing began. PVE generated its repair from the paired measurements and pinned source during the automatic trial.
 
-| One paired run, manual first | Staged with handwritten repair | Automatic with generated repair |
-|---|---:|---:|
+Each trial used a fresh working directory and two disposable QNX 8.0.0 x86-64 guests on the same backing image. The controller compiled five programs per platform, transferred five executables to the guest and captured five command outputs.
+
+The original and alias-only builds each matched 13 of 17 destination rows. Both selected repairs matched all 17. Each trial accepted one correct candidate and rejected one incorrect candidate. All submitted input sites were supported.
+
+One paired run, with the handwritten repair first and the PVE-generated repair second.
+
+| Metric | Manual | PVE |
+| --- | ---: | ---: |
 | Controller invocations | 4 | 1 |
 | First confirmed discrepancy, seconds | 28.78 | 27.50 |
 | Verified repair, seconds | 59.43 | 55.00 |
 | Total elapsed, seconds | 59.47 | 55.01 |
 | Guest boots, file transfers, compile calls | 2 / 5 / 10 | 2 / 5 / 10 |
 
-The controller started each staged command programmatically. No human operated either trial. No human development time, onboarding time or person-hours were measured. The timing is descriptive and includes boot variance and fixed run order. PVE reduced explicit invocations for the prepared task. Both arms performed the same amount of target testing.
+The controller ran both trials without human intervention. PVE reduced the number of controller invocations while keeping the same target tests. The timings reflect one fixed run order and include boot variability. They cannot measure development time, onboarding time or person-hours.
 
 ## Reproduce the two arms
 
@@ -35,3 +41,7 @@ Continue only if all four stages succeeded. Record a new start time for the gene
 ```sh
 python3 -B guide/maintenance_trial.py --method generated --disk "$DISK" --out "$AUTO"
 ```
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

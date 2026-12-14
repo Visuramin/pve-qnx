@@ -2,9 +2,11 @@
 
 <a name="qualify-a-json-reader-at-the-largest-finite-binary64-value"></a>
 
-Jansson 2.14 reads a JSON number through a C library conversion and can reject the document if the conversion reports overflow. This exercise follows one number from the original JSON text through three loading APIs to the bits stored in memory and back to JSON. It also runs Jansson’s original json_process CLI with both the original and adapted conversion.
+Jansson 2.14 can reject an entire JSON document if a C library conversion reports overflow. Follow one number through three loading APIs, inspect its stored bits and trace it back to JSON. Then compare the original and adapted versions of Jansson’s `json_process` CLI.
 
-On QNX OS 8.0.0 in x86-64 QEMU, the original CLI produced the expected value for 24 of 44 finite documents, produced a different value for 16 and rejected four. The adapted CLI and all three evaluated loading APIs correctly processed all 44 valid documents. Each loader preserved the value through both serializers. All four true overflows and all four syntax errors were rejected on every tested path. Across two runs with the same toolchain, Linux and QNX each reproduced their own output. All eight executable hashes matched across runs. For the published run, inspect the [decision](../../jansson-record/decision.json) and [executable hashes](../../jansson-record/build.json).
+On QNX OS 8.0.0 in x86-64 QEMU, the original CLI returned the expected value for 24 of 44 valid documents. It returned a different value for 16 and rejected four. **The adapted CLI and all three adapted loading paths passed all 44 valid documents.** Each adapted loader preserved the value through both serializers. Every tested path rejected all four true overflows and all four syntax errors.
+
+Across two runs with the same toolchain, Linux and QNX each reproduced their own output. All eight executable hashes matched across runs. Inspect the published [decision](../../jansson-record/decision.json) and [executable hashes](../../jansson-record/build.json).
 
 ![QNX Jansson CLI on 44 valid documents. Originally 24 correct, 16 wrong values and 4 false rejections. The adapted CLI correctly processed all 44 valid documents and rejected all eight negative controls.](cli-outcomes.png)
 
@@ -36,7 +38,7 @@ python3 -B workflow.py jansson --record "$OUT/record"
 
 Open `$OUT/record/source.patch`, `$OUT/record/site.json` and `$OUT/record/decision.json`. The original application source is built in a temporary directory. The selected change replaces one direct callee while retaining both original arguments. A successful run places `strconv.c`, `exact.h`, both license notices and the decision receipt in `$OUT/approved/`. To try the overlay in the pinned Jansson build, replace its `src/strconv.c` in a separate source copy and put `exact.h` beside it. To roll back, rebuild the original checkout. If a run stops, retain its diagnostic directory and choose a new output directory for the next run.
 
-Two builds using the same toolchain can also compare the four executable SHA-256 values per platform in `$OUT/record/build.json`. The compiler maps the temporary build and source roots to fixed names in embedded file references.
+If you build twice with the same toolchain, compare the four executable SHA-256 values per platform in `$OUT/record/build.json`. The compiler maps the temporary build and source roots to fixed names in embedded file references.
 
 ## Inspect your own source
 

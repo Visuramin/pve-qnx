@@ -32,6 +32,10 @@ The host uses C11 and `_XOPEN_SOURCE=700`. The inspector considers the active tr
 | REVIEW | Read the reason. Look for an incompatible declaration, redirected symbol, another conversion in a header, macro expansion or an address taken through a pointer. Check the include directories and build flags before retrying. |
 | TRIAL | Open `receipt.json` and compare the caller, original byte range and SHA-256 with your file. The `--out` option also checks active primary-file text after preprocessing and compiles both objects. Review any header interactions in the full project. |
 
-The trial directory contains `adapted.c`, `exact.h`, `source.patch`, `PVE-LICENSE` and `receipt.json`. Keep the original project's notices. The receipt records local include paths and flags. The host uses the source basename for `__FILE__` in both objects. The helper uses the original conversion's token boundary and errno and attempts an exact nearest-even correction for supported decimal inputs with a dot radix.
+The trial directory contains `adapted.c`, `exact.h`, `source.patch`, `PVE-LICENSE` and `receipt.json`. Keep the original project's notices. The receipt records local include paths and flags. The host uses the source basename for `__FILE__` in both objects. The native conversion determines the token boundary and `errno`. For supported decimal inputs with a dot radix, the helper attempts an exact nearest-even correction.
 
-**Target status stays UNMEASURED.** Compare both builds in a separate checkout using your target compiler, representative inputs, expected bits, error cases and performance budget. Keep `exact.h` beside the preview, use the original include path, and link the math library as required. To roll back, select the original translation unit again. See [Jansson qualification](jansson/README.md) for a complete pinned example with guest measurements, process statuses and independent reference checks.
+**Target status remains `UNMEASURED`.** Compare both builds in a separate checkout using your target compiler, representative inputs, expected bits, error cases and performance budget. Keep `exact.h` beside the preview, use the original include path, and link the math library as required. To roll back, select the original translation unit again. See [Jansson qualification](jansson/README.md) for a complete pinned example with guest measurements, process statuses and independent reference checks.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

@@ -7,9 +7,9 @@ program should change. The recorder stores a pair of binary64 words. The monitor
 retains the platform's original conversion behavior. Both use an external
 function in a static archive. A generated header identifies Debug and Release.
 
-This is a controlled example. It demonstrates a separate run mode for a
-narrower class of linked programs. It does not run arbitrary build recipes.
-The application and build commands in this lesson must be reviewed before use.
+This exercise uses a dedicated mode for a limited class of linked programs.
+PVE does not execute arbitrary build recipes.
+Review the application and build commands before running them.
 
 ## 1. Build a copy on Linux
 
@@ -35,12 +35,12 @@ must be 4. It counts evaluations in the provider and argument paths. The second
 line must be rejected. Inspect `linked.sites` in `preview.json`. The provider
 and caller belong to the selected link. The preview has no guest results.
 
-For CMake use a fresh copy in a new temporary directory, configure with
+For CMake, use a fresh copy in a new temporary directory, configure with
 `cmake -G "Unix Makefiles" -S "$T/meter" -B "$T/meter/build" -DCMAKE_C_COMPILER=clang-17 -DCMAKE_BUILD_TYPE=Debug`
 and run `cmake --build "$T/meter/build" --verbose`. Replace
 `--make-log "$T/make.log"` with `--cmake "$T/meter/build"` in both commands.
 The importer requires the real compilation database and link records.
-For Release use a fresh copy, change Debug to Release everywhere and regenerate
+For Release, use a fresh copy, change Debug to Release everywhere and regenerate
 both contracts. The Release tags are 21 and 22.
 
 ## 2. Measure and confirm
@@ -72,12 +72,12 @@ It never invokes the project's Makefile, scripts or CMake during selection.
 
 ## 3. Inspect and rebuild
 
-Read `decision.json`, `profile.json`, `changes.patch` and the per-arm results in
+Read `decision.json`, `profile.json`, `changes.patch` and the results for each variant in
 `search` and `confirm`. The selected mask is local to this profile. Bit zero
 refers to the first recorded site. Exit 0 with ACCEPT produces `export`. KEEP
 returns 10 and REVIEW returns 13. A stopped run may report only a reason.
 A wrong confirmation digest, reused input, incomplete output, changed
-neighbor or ambiguous provider must never produce an accepted source tree.
+monitor output or ambiguous provider must never produce an accepted source tree.
 
 Only after ACCEPT, rebuild a copy of the export. Avoid changing sealed evidence.
 
@@ -111,3 +111,7 @@ Generated headers are checked as inputs. Add all needed reviewed templates,
 build files and notices with `--extra`. The snapshot only contains the
 inspected dependencies and requested extras. Only the selected profile has
 evidence. Reinspect after any change to the build or application.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

@@ -9,8 +9,8 @@ Use `--list` to inspect records without invoking either.
 ## Try a small application
 
 Start in a fresh copy of this source package. Pick a new folder name if
-`import-lab` exists. The example prepares sources and build records. Only the
-source tree and compilation database enter this import.
+`import-lab` exists. The example prepares the sources and build records. First,
+list the compilation records. Then supply the link order and inspect the target.
 
 ```sh
 python3 -B examples/archive/prepare.py import-lab
@@ -27,9 +27,9 @@ the list. Different flags for the same source remain separate rows. For a local
 static library add an `archives` map such as `{"libmath.a":["rate.o","tax.o"]}`
 at the top level and name that archive in the target order. The archive is rebuilt.
 
-The optional `build.json` has no selected calls or behavioral answers. Supply a
-separate application contract to discovery. This bridge requires the narrower
-portable profile with a root-relative clang-17 C11 O2 record for every C file,
+The optional `build.json` specifies a build. It contains no selected calls or
+expected results. Supply a separate application contract for discovery. Exporting
+the build requires a root-relative clang-17 C11 O2 record for every C file,
 simple paths, one configuration and optional trailing libm. Discovery also
 defines `_XOPEN_SOURCE=700` and the QNX compiler defines `_QNX_SOURCE`.
 Recheck preprocessing and behavior under those settings. Omit `--contract` when
@@ -49,7 +49,7 @@ inspecting other builds. Successful host linking does not establish correctness 
 * For existing CMake Makefile exports, `--cmake BUILD` expects
   `compile_commands.json` and top-level `CMakeFiles/*.dir/link.txt` with paths
   relative to BUILD. This reader was tested with reconstructed CMake metadata.
-  For other generators provide the database and explicit ordered links.
+  For other generators, provide the database and explicit ordered links.
 * The importer keeps recorded optimization and language options, simple
   definitions and undefinitions, project `-I`, `-iquote`, `-isystem` and separate
   `-include file.h` arguments in order. It uses Clang 17 even for cc or gcc
@@ -69,3 +69,7 @@ Removing the new report files and temporary example tree leaves the original
 project untouched.
 
 After a source or header change, [reinspect the project](build-refresh.md) to identify which build records need a fresh review.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

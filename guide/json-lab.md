@@ -13,19 +13,17 @@ python3 -B workflow.py replay
 python3 -B workflow.py report --out evidence.html
 ```
 
-Open `evidence.html` in your browser. Open **JSON catalog**. Select **cJSON → USGS catalog → Different native result**. The 32 events contribute longitude, latitude, depth and magnitude. Find event **us6000m0w6**, depth **384.941**. The binary64 word ends in **1893** on Linux, matching the exact rational reference. On QNX, the original word ends in **1894**. One unit in the last place matters to a bitwise snapshot check. It does not establish a meaningful change in the physical depth.
+In your browser, open `evidence.html`. Under **JSON catalog**, select **cJSON → USGS catalog → Different native result**. The 32 events contribute longitude, latitude, depth and magnitude. Find event **us6000m0w6**, depth **384.941**. The binary64 word ends in **1893** on Linux, matching the exact rational reference. On QNX, the original word ends in **1894**. One unit in the last place matters to a bitwise snapshot check. It does not establish a meaningful change in the physical depth.
 
 Repeat with Parson. The harness parses the entire 23,061-byte upstream response through each library's public API and extracts the fields by event ID. A second path constructs individual JSON objects to test parsing and preserve the following field. Compare the complete-document outputs in `numeric-record/cnative-catalog.txt` and `numeric-record/ccand-catalog.txt`. The source response and extraction order are included. [USGS catalog API](https://earthquake.usgs.gov/fdsnws/event/1/) · [Source data](../decimal/catalog.geojson)
 
 ## 2 · Decide what to change
 
-Read the measured recipe selection in the console. It measures 110 calibration inputs. Each record includes the returned binary64 word, consumed length and errno. The reference uses Python fractions and integer division, with ties rounded to even. A second calculation checks its result against Python's binary64 conversion.
+In the console, compare the candidate conversions on the same 110 QNX calibration inputs. Each record includes the returned binary64 word, the number of characters consumed and `errno`. The reference uses Python fractions and integer division, with ties rounded to even. A second calculation checks its result against Python's binary64 conversion.
 
-| Candidate | Errors on these 110 QNX inputs | Interpretation |
-|---|---:|---|
-| Native conversion | 41 | The port builds, but some binary64 values differ from the reference. |
-| Wider intermediate, then cast | 8 | A wider intermediate fixes many cases but can introduce double rounding near a binary64 midpoint. |
-| Bounded nearest conversion | 0 | Selected for application tests. |
+- **Native conversion (41 errors)** — The port builds, but some binary64 values differ from the reference.
+- **Wider intermediate, then cast (8 errors)** — A wider intermediate fixes many cases but can introduce double rounding near a binary64 midpoint.
+- **Bounded nearest conversion (0 errors)** — Selected for application tests.
 
 ![QNX conversion errors on the same 110 calibration inputs. Native 41, wider intermediate followed by a cast 8, bounded nearest 0. These counts describe calibration only.](numeric-results.png)
 
@@ -70,7 +68,7 @@ Four disposable boot overlays protect the original disk. The runner verifies bin
 
 Open `$RUN/numeric-record/ccand-ipc.txt`. The candidate executable sends its parsed values to a separate QNX coordinator. Each reply acknowledges one validated message. The coordinator checks the sending process, sequence, message sizes and the exact returned words. It retains the received stream. The host rechecks that stream against its own oracle. Compare the last line with `ccand-single.txt`. For the same 390 documents, groups of up to 16 use **25 request/reply exchanges**. One result per message uses **390**. The byte counts cover application payloads. Time includes process startup and parsing in this experiment. [QNX synchronous messaging](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html)
 
-For each library compare its seven batch timings in the native and candidate `*-bench.txt` files. Each batch parses eight passes over the same mixed workload. Guest cycles use the measured system-page frequency. The candidate can be slower. Neither guest timing nor ELF size measures worst-case latency or process peak memory.
+For each library, compare its seven batch timings in the native and candidate `*-bench.txt` files. Each batch parses eight passes over the same mixed workload. Guest cycles use the measured system-page frequency. The candidate can be slower. Neither guest timing nor ELF size measures worst-case latency or process peak memory.
 
 ## 6 · Revisit the earlier calendar problem
 

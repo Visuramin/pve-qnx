@@ -10,9 +10,18 @@ The tests compare an integer-ratio oracle with Python formatting on 804 decimal 
 
 ## Follow one number
 
-An unmodified tomlc99 `toml_cat` invocation printed `-10842395068603391.999900` on QNX 8.0.0 x86pc. The input was `-10842395068603392.0`. The observed binary64 word `c343428ce94a0e00` is exactly that integer. Changing the table output fixed this line, while eight array fields remained wrong. Changing both formatting calls resolved all 20 selected fields. The selection results were 4/20, 12/20 for each single change, and 20/20 on QNX. Linux matched 20/20 for every subset. These are fields of one document, with a check on the entire surrounding text.
+On QNX 8.0.0 x86pc, the original tomlc99 `toml_cat` printed `-10842395068603391.999900` for the input `-10842395068603392.0`. The stored binary64 word `c343428ce94a0e00` represents that integer exactly. Changing the table formatting call corrected this line but left eight array fields wrong.
 
-A separate driver calls Jansson 2.14's actual `jsonp_dtostr` function. Its `snprintf(buffer, size, "%.*g", precision, value)` uses dynamic precision. The exercise verifies the returned byte count and text after Jansson's exponent cleanup. This is a library test with exact bit inputs. The application's own entry point is exercised separately by the [Jansson tutorial](../jansson/README.md).
+The selection check covered 20 fields in one document and verified all surrounding text. The table counts fields with the expected output.
+
+| Formatting calls changed | QNX | Linux |
+|---|---:|---:|
+| None | 4/20 | 20/20 |
+| Table only | 12/20 | 20/20 |
+| Array only | 12/20 | 20/20 |
+| Both | 20/20 | 20/20 |
+
+A separate driver calls Jansson 2.14's `jsonp_dtostr` function. Its `snprintf(buffer, size, "%.*g", precision, value)` uses dynamic precision. The exercise verifies the returned byte count and text after Jansson's exponent cleanup. This is a library test with exact bit inputs. The application's own entry point is exercised separately by the [Jansson tutorial](../jansson/README.md).
 
 ## Reproduce locally
 
@@ -46,3 +55,7 @@ The generated typed adapters use the same renderer and pass unhandled values to 
 The exact decimal path preserves incoming errno, rounding mode and exception flags. QNX native formatting often raises additional exceptions such as inexact. Review any application that observes these changes. Directed rounding, nonfinite values, long double, hexadecimal formats and larger fields remain native. Bare hexadecimal outputs are compared by represented bits. Explicit hexadecimal precision is checked for unchanged output only. A synthetic comma tests the guard. No installed comma locale is required. The separate native reader inventory reports end positions, errno, ERANGE and exception flags without changing `strtod`. This exercise makes no timing, thread-safety or hardware claim.
 
 PVE wrote the original adapter, probes, tests and generated input recipes in this directory. The decimal engine is the unchanged V11 helper. The upstream programs retain their own licenses. Generated edits are marked in the patch and must travel with both PVE headers and license notices.
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Support matrix](../../guide/support.md)

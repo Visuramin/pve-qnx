@@ -1,7 +1,7 @@
 # Read the native and corrected values in one call
 
-Use this opt-in API when a program needs an exact decimal result and also
-needs the error status of the conversion it actually performed. A second
+Use this opt-in API when you need a correctly rounded binary64 value for a
+supported decimal input and the native status from the same conversion. A second
 call to compare `errno` or floating-point flags can give a different answer
 on the measured QNX 8.0.0 x86-64 guest. The two values in a receipt come
 from one call to the platform's `strtod` and an integer calculation over the
@@ -42,7 +42,7 @@ post-call `errno`, including an existing error that libc left unchanged.
 
 | Result | How to use it |
 |---|---|
-| `PVE15_FULL` | A supported decimal prefix was rounded with the full integer method. Check the suffix if your application requires a whole number token. |
+| `PVE15_FULL` | A supported decimal prefix was rounded with the full integer method. Check the suffix if your application requires the entire numeric token to be consumed. |
 | `PVE15_SHORT` | A complete decimal qualified for the nearest-mode integer shortcut. |
 | `PVE15_NO_DIGITS` | No conversion. The end pointer equals the original input, and the corrected value is positive zero. Reject the token. |
 | `PVE15_NATIVE` | The native value and end pointer are available. No decimal correction is claimed. |
@@ -51,8 +51,8 @@ post-call `errno`, including an existing error that libc left unchanged.
 `PVE15_PRECISE` always uses the full path for supported decimal input.
 `PVE15_TRY_SHORT` tries exact short arithmetic first, then falls back to
 the same full path. Neither choice changes PVE's automatic repair defaults.
-Choose `PVE15_REQUIRE_REPLAY` if the application requires separate calls
-to yield identical native effects. That request is explicitly refused.
+If your application requires separate calls to produce identical native effects,
+`PVE15_REQUIRE_REPLAY` returns `PVE15_REVIEW`. The API cannot guarantee repeatability.
 
 ## Contract and limits
 
@@ -72,3 +72,7 @@ native range error. The application owns this policy decision.
 There is no speed guarantee, field deployment claim or promise of identical
 native effects across independent calls. The API does not clear flags to
 make distinct conversions look equivalent.
+
+---
+
+[PVE](../../../README.md) · [Codelab](../../../CODELAB_EN.md) · [Support matrix](../../../guide/support.md)

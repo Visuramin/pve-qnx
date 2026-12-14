@@ -4,7 +4,7 @@ The small [C reader](reading.c) sorts signed offsets into three groups. Values f
 
 ## Check the captures
 
-From the repository root with Python 3.11+ run these commands.
+Run these commands from the repository root with Python 3.11 or later.
 
 ```sh
 d=examples/reading
@@ -14,12 +14,16 @@ python3 -B "$d/check.py" "$d/record/qnx-native.txt" "$d/record/qnx-trial.txt"
 
 Each row reports the decision, the stored binary64 word in hexadecimal, the number of characters consumed and the saved errno. The [checker](check.py) computes the sample classes from exact decimal fractions. It converts each rational to binary64 separately, preserving negative zero. Compare rows 2 and 5 in the [original](record/qnx-native.txt) and [trial](record/qnx-trial.txt) outputs.
 
-| QNX OS 8.0.0 in x86-64 QEMU | Original reader | Generated trial |
-|---|---|---|
-| 384.941 mm | HIGH · `40780f0e56041894` | IN · `40780f0e56041893` |
-| −384.941 mm | LOW · `c0780f0e56041894` | IN · `c0780f0e56041893` |
-| Correct classifications and words | 8/10 | 10/10 |
-| Invalid readings rejected | 5/5 | 5/5 |
+On QNX OS 8.0.0 in x86-64 QEMU, the generated trial moved both boundary readings into the inclusive range.
+
+| Offset and reader | Decision and stored word |
+| --- | ---: |
+| 384.941 mm · Original | HIGH · `40780f0e56041894` |
+| 384.941 mm · Trial | IN · `40780f0e56041893` |
+| −384.941 mm · Original | LOW · `c0780f0e56041894` |
+| −384.941 mm · Trial | IN · `c0780f0e56041893` |
+
+Correct classifications with matching words rose from **8/10 to 10/10**. Both QNX builds rejected **5/5** invalid readings.
 
 Both Linux builds matched all ten valid inputs and rejected all five controls. On each system, the original and trial agreed on consumed lengths and errno for all 15 lines. For rejected readings, the reader ignores the stored word. The controls exercise overflow, wrong or incomplete units, extra text and missing digits.
 

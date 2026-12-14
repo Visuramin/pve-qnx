@@ -1,6 +1,6 @@
 # Which of two decimal conversions should change?
 
-A CSV reader stores two measurements and reports whether the second went up or down. Every trend label in this example agrees across Linux and QNX. Inspect the stored numbers and **53 of 116 original QNX output lines differ from the expected result**.
+A CSV reader stores two measurements and reports whether the second went up or down. Every trend label in this example agrees across Linux and QNX. Checking the stored numbers reveals errors in **53 of 116 original QNX output lines**.
 
 In this lab you will locate the two calls, test a partial correction against a complete one, and decide when to keep the original program. Start with the recorded run. You can complete the first two steps offline with Python 3.11+ and a browser. Run all commands from the repository root. Use a new output directory each time.
 
@@ -15,12 +15,29 @@ Look for `OFFLINE_REPLAY_VERIFIED` and `ACCEPT`. Open `replay-pairs/evidence.htm
 
 In **Results**, select **QNX original differs**. Search for `8106275` and choose **Inspect +**. Row 13 reads `8106275.7326651,522749.3784573`. Each 16-digit hex word preserves the bits of one binary64 value.
 
-| Row 13 | Trend | Start | Finish |
-|---|---|---|---|
-| Expected and both Linux builds | DOWN | `415eec48eee3fc29` | `411fe7f5838a4f7a` |
-| Original QNX | DOWN | `415eec48eee3fc28` | `411fe7f5838a4f79` |
-| QNX with site 1 only | DOWN | `415eec48eee3fc29` | `411fe7f5838a4f79` |
-| QNX with sites 1 and 2 | DOWN | `415eec48eee3fc29` | `411fe7f5838a4f7a` |
+Every build reports `DOWN` for row 13. Compare the words for each reading.
+
+**Row 13 · Stored words**
+
+**Expected and both Linux builds**
+
+- Start `415eec48eee3fc29`
+- Finish `411fe7f5838a4f7a`
+
+**Original QNX**
+
+- Start `415eec48eee3fc28`
+- Finish `411fe7f5838a4f79`
+
+**QNX with site 1 only**
+
+- Start `415eec48eee3fc29`
+- Finish `411fe7f5838a4f79`
+
+**QNX with sites 1 and 2**
+
+- Start `415eec48eee3fc29`
+- Finish `411fe7f5838a4f7a`
 
 [View row 13 in the recorded report](../../guide/paired-readings.png). Each original number is one representable step from its reference. Editing only the first call leaves the second error intact. The first-site-only result comes from the separate `partial` capture below.
 
@@ -39,12 +56,12 @@ python3 -B workflow.py field --record "$demo/exact" --out replay-exact
 python3 -B workflow.py field --record "$demo/offsets" --out replay-offsets
 ```
 
-| Recorded contract | Sites | QNX original matches | QNX trial matches | Decision |
-|---|---|---:|---:|---|
-| [Paired readings](record/decision.json) | 1, 2 | 63/116 | 116/116 | ACCEPT |
-| [First column only](partial/decision.json) | 1 | 63/116 | 94/116 | REJECT |
-| [Exact and invalid controls](exact/decision.json) | 1, 2 | 20/20 | 20/20 | KEEP |
-| [Fresh inputs for the offset reader](offsets/decision.json) | 1 | 34/48 | 48/48 | ACCEPT |
+| Contract and sites | QNX matches, original → trial | Decision |
+|---|---:|---|
+| [Paired readings](record/decision.json), sites 1 and 2 | 63/116 → 116/116 | ACCEPT |
+| [First column only](partial/decision.json), site 1 | 63/116 → 94/116 | REJECT |
+| [Exact and invalid controls](exact/decision.json), sites 1 and 2 | 20/20 → 20/20 | KEEP |
+| [Fresh inputs for the offset reader](offsets/decision.json), site 1 | 34/48 → 48/48 | ACCEPT |
 
 Both Linux builds matched every row in these captures. Measurements used QNX OS 8.0.0 on an x86-64 QEMU guest. These are application output checks. They establish neither physical hardware behavior nor a speedup.
 
@@ -129,3 +146,7 @@ python3 -B workflow.py field --record "$demo/record" \
 Check `exported` and inspect `approved/source.patch`. Keep `adapted.c` beside `exact.h` and retain `PVE-LICENSE` and the original notices. Build the adapted file in a separate checkout with the required math library. To roll back, point the build at the original source again. The workflow never replaces your input. `KEEP` and `REJECT` produce no approved overlay.
 
 **Final check.** Change one digit of the pinned digest in the command and choose a new output path. Verification should stop before export. Then explain why a matching digest establishes consistency with the chosen record while the quality of its expected values still depends on the contract author.
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Support matrix](../../guide/support.md)

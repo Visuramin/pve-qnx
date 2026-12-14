@@ -22,7 +22,11 @@ python3 -B guide/qnx-cost/supplement.py --execute-reviewed --disk "$DISK" --prio
 python3 -B guide/qnx-cost/review.py "$WORK/run01" "$WORK/context01"
 ```
 
-The first command builds the reviewed archive twice for each OS using the original build record as a check on the fixed compiler arguments. It also compiles separate stack estimates. The second command rebuilds the QNX binaries and requires matching digests. It calls the platform's `strtod` directly and samples the clean application at input milestones. The last command only reads local evidence. It requires the same reviewed source tree and compares the captures with historical application output. A different toolchain, header or ABI may require a new baseline review. Keep a failed directory for diagnosis and choose a new one for each independent attempt.
+1. `observe.py` builds the original and adapted application for each OS. It checks the fixed compiler arguments against the original build record and generates separate stack estimates.
+2. `supplement.py` rebuilds the QNX binaries and requires matching digests. It calls the platform’s `strtod` directly and samples the clean application at input milestones.
+3. `review.py` reads local evidence using the same reviewed source tree. It compares both captures with historical application output.
+
+A different toolchain, header or ABI may require a new baseline review. Keep a failed run’s directory for diagnosis and choose a new one for each attempt.
 
 ## Read the evidence
 
@@ -33,8 +37,12 @@ The first command builds the reviewed archive twice for each OS using the origin
 * Timings in each `*-batch.txt` span fork through wait, including execution and redirected I/O. Each child handles the same 120 lines. A warmup precedes 18 alternating pairs. Every result must match its clean reference byte for byte. The primary overhead is `100 * (median(adapted_i / original_i) - 1)`. The ratio of separate medians is secondary. Treat differences smaller than the reported clock resolution with caution.
 * Memory is sampled separately before EOF. `ASINFO` reports QNX process RSS. `PAGES` reports mapped pages. Mapped stack includes pages the platform may preallocate. Compiler estimates describe individual functions. A measured sample maximum, a true peak and stack high-water usage answer different questions. A zero QNX `wait4` memory counter with positive process RSS leaves peak usage unknown.
 
-The guest is a local x86-64 emulator. These observations cannot establish hardware latency or a worst-case bound. No library optimization is accepted from this exercise.
+The x86-64 QNX guest runs locally in QEMU. These observations cannot establish hardware latency or a worst-case bound. No library optimization is accepted from this exercise.
 
 ## Origin
 
 These probes, the capture and review scripts, this guide and `tests/test_cost12.py` were written for this repository under its [MIT license](../../LICENSE). They reuse the archive's existing source and data, whose third-party notices remain with those files. No SDK headers, disk images or guest executables are bundled.
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Support matrix](../../guide/support.md)

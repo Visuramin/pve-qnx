@@ -1,6 +1,8 @@
 # Find the field that sends a Thursday to the weekend queue
 
-You are moving a maintenance dispatcher from Linux to QNX. A request for 29 February 2024 parses successfully with the explicit ISO format. Which queue gets the request? By the end you will have located the difference, inspected a generated repair, run it on QNX and checked a full Gregorian cycle. The examples model service logs, shift updates, event exports and packet identifiers. They run as small standalone C programs.
+You are moving a maintenance dispatcher from Linux to QNX. Both systems parse February 29, 2024, with the explicit ISO format. Will they send the request to the same queue?
+
+Start with the recorded results. With a QNX setup, you can also inspect a generated repair, run it on the target and check a full Gregorian cycle. The standalone C examples cover service logs, shift updates, event exports and packet identifiers.
 
 ![Compare Linux and QNX date fields, choose a rule, locate the declared caller with Clang, then check it on QNX against an independent calendar. Investigate unexplained results or undeclared calls.](workflow.png)
 
@@ -13,7 +15,9 @@ python3 -B pve.py
 python3 -B workflow.py replay
 ```
 
-Find query 1. Both libraries consumed ten bytes. Linux reports Thursday (4) and a zero-based ordinal of 59. On the measured QNX guest both fields are zero. Open `calendar/dispatch.c` and predict which branch this takes before reading the console below. Then inspect query 26. Both libraries reject `09:x`, but one changes the hour before returning. Saving the return pointer alone would miss this difference.
+`pve.py` reads the original 40 cases. `workflow.py replay` verifies the supplied record and recomputes the expected application results. Use `python3 -B workflow.py replay --json` for machine-readable results.
+
+Find query 1. Both libraries consumed ten bytes. Linux reports Thursday (4) and a zero-based day of the year of 59. On the measured QNX guest, both fields are zero. Open `calendar/dispatch.c` and predict which branch the original program takes. Then compare your prediction with the recorded guest output.
 
 ```text
 qnx$ ./old 2024-02-29
@@ -22,9 +26,9 @@ qnx$ ./civil 2024-02-29
 2024-02-29 DESK 4 59
 ```
 
-The first command reads the original 40 cases. The second verifies the supplied record and recomputes the application expectations. Use `python3 -B workflow.py replay --json` for machine-readable results.
+Now inspect query 26. Both libraries reject `09:x`, but one changes the hour before returning. Checking only the return pointer would miss that difference.
 
-**What if we only expand the date alias?** Look at `alias-only` in the replay. The count rises from 11 to 13 before the complete repair brings it to zero. A case counts once even though the lab runs it with two initial error states.
+**What if we only expand the date alias?** In the replay, `alias-only` increases the number of cases that differ from Linux from 11 to 13. The complete repair reduces it to zero. Each case counts once across two initial error states.
 
 ![Of 40 date cases, 11 differed from Linux on native QNX, 13 with alias expansion alone and zero with all selected repairs. Each case counted once across two initial errno values.](results.png)
 
@@ -109,7 +113,7 @@ Each fresh run sets a seed before the first probe, records hashes of the recipe 
 
 | Question | Evidence |
 |---|---|
-| Does a shorter format substitution solve the issue? | It increases differing cases from 11 to 13. Removing only calendar repair leaves eight, removing only failure rollback leaves five. The effects overlap. |
+| Does a shorter format substitution solve the issue? | No. Differences rise from 11 to 13 cases. Removing only the calendar repair leaves eight differences. Removing only the failure rollback leaves five. The effects overlap. |
 | Would a conventional implementation work? | Yes. The UTC/mktime comparison and PVE both produce 53/53 expected application rows and 148,800/148,800 exact maintenance rows. |
 | What did automation remove? | Once the image and toolchain are ready, one command handles compilation, all four guest boots, binary transfers, capture collection and checks. The earlier hands-on workflow had four operator transfer batches. |
 | What does the timing measure? | Nine alternating batches of 20,000 date parses per implementation after warm-up. QNX ClockCycles and the system-page frequency convert guest counter deltas to nanoseconds per call. Use the median and range. VM scheduling, workload and the chosen manual algorithm influence the result. |
@@ -126,7 +130,7 @@ The experiment was run by the project team on one target architecture. Human tim
 | Clang returns REVIEW | Compare the caller list with the source. Macros, conditionals, computed formats, indirect references and undeclared sites require manual review. |
 | The reference profile or any expected row changes | Keep the run directory. Compare the first differing line with the corresponding raw reference. An unfamiliar profile must be investigated. |
 | The output directory exists | Use a new directory for a new experiment. Use `replay --record` to inspect an existing one. |
-| Your computer lacks an SDK or image | Run steps 1 and, with Clang 17 under Linux, 3 and 5's source-review exercise. Fresh target execution requires the licensed environment. |
+| Your computer lacks an SDK or image | Start with step 1. On Linux with Clang 17, you can also run step 3 and the source inspection in step 5. Fresh target execution requires the licensed environment. |
 
 ---
 

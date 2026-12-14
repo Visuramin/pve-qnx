@@ -12,12 +12,15 @@ python3 -B guide/qnx-documents/fields.py
 
 The [record](nested.json) contains the input and all four real program outputs for each document. The [independent checker](referee.py) rounds integer ratios with quotient, remainder and a ties-to-even decision. It checks every field and distinguishes integers, real numbers, strings, booleans and signed zero. Object order and whitespace have no significance. This is a replay of captured data. It neither boots QNX nor signs the evidence.
 
-| Set | Documents | Matching on original QNX | Matching after the edit | Linux, both builds | Incorrect real fields on QNX |
-|---|---:|---:|---:|---:|---:|
-| Selection | 24 | 2 | 24 | 24 | 52 of 120 → 0 |
-| Separate confirmation | 48 | 3 | 48 | 48 | 103 of 240 → 0 |
+| Matching documents | Selection → confirmation |
+| --- | ---: |
+| QNX original | 2/24 → 3/48 |
+| QNX adapted | 24/24 → 48/48 |
+| Linux, each build | 24/24 → 48/48 |
 
-The second set has 192 distinct real values. One real occurs twice in each document. No real word overlaps selection. A different shape uses a nested device, a readings array, a factor and metadata. The CLI is the unmodified entry point of Jansson 2.14, built with its library as 13 C units. This extends the earlier one-real array exercise in the same program. The inputs are generated test documents. No customer deployments were evaluated.
+A single document can contain several incorrect fields. On QNX, the edit reduced the number of incorrect real fields from **52 of 120 to zero** in selection and from **103 of 240 to zero** in separate confirmation.
+
+The confirmation set has 192 distinct real values. One real occurs twice in each document. No real word overlaps selection. A different shape uses a nested device, a readings array, a factor and metadata. The CLI is the unmodified entry point of Jansson 2.14, built with its library as 13 C units. This extends the earlier one-real array exercise in the same program. The inputs are generated test documents. No customer deployments were evaluated.
 
 ## Prepare your own typed contract
 
@@ -55,7 +58,7 @@ python3 -B workflow.py confirm --record nested-search --expect-sha256 "$PIN" --c
 python3 -B guide/qnx-documents/referee.py nested-search nested-check
 ```
 
-Check both the selection and the fresh confirmation result. Only a fresh accepted confirmation exports source. For this one-call program, removing that call gives the original program. Keep your original tree and rebuild it for rollback. The checker requires the original guest serial logs. A logged duplicate byte is reported separately and requires the original socket output and matching guest digest.
+Check both the selection and the fresh confirmation result. Only a fresh accepted confirmation exports source. Reverting the single edit restores the original conversion call. Keep your original tree and rebuild it for rollback. The checker requires the original guest serial logs. A logged duplicate byte is reported separately and requires the original socket output and matching guest digest.
 
 ## Two senders and a receiver
 
@@ -66,3 +69,7 @@ python3 -B guide/qnx-documents/measure.py nested-search "$PIN" "$PVE_DISK" neste
 ```
 
 Read `review.json` for the frame counts, refusal controls, paired process timings and input hashes. The timing includes launching the CLI and file I/O. Use the local guest only as a development target. This exercise does not establish a real-time deadline, physical hardware latency or a guarantee for arbitrary JSON values.
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Support matrix](../../guide/support.md)

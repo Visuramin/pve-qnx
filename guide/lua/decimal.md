@@ -1,8 +1,8 @@
 # Qualify a single Lua decimal conversion on QNX 8
 
-The [fixed-point follow-up](fixed/README.md) starts from this exact decimal build and addresses the two remaining printed differences in a separate experiment.
+The [unchanged interpreter exercise](README.md) found three discrepancies in eight requests. One involved a stored number, and two involved printed digits. This exercise targets the stored number in the generic double build of Lua 5.4.8.
 
-The [unchanged interpreter exercise](README.md) found three discrepancies in eight requests. One involved a stored number. Two involved printed digits. This follow-up targets the stored number in the generic double build of Lua 5.4.8.
+The [fixed-point follow-up](fixed/README.md) starts from this decimal build and addresses the two remaining printing discrepancies.
 
 ## Replay the result
 
@@ -16,12 +16,14 @@ The command verifies file hashes and rechecks 50 rows per interpreter against th
 
 Compare the four program hashes in the [build record](decimal-record/build.json) with the [execution receipts](decimal-record/executions.json). The host checks the Linux executables and obtains QNX binary digests inside the guest. The reviewer checks the exact source patch, license, compiler arguments, source identities and distinct binary hashes, then matches each program to its output. These checks establish consistency of the supplied records. They depend on the integrity of the code and evidence you received.
 
-| Correct observations | Original QNX | Adapted QNX | Original and adapted Linux, each |
-|---|---:|---:|---:|
-| Decimal words | 28/39 | 39/39 | 39/39 |
-| Hexadecimal words | 5/5 | 5/5 | 5/5 |
-| Invalid strings returning nil | 6/6 | 6/6 | 6/6 |
-| Six-place outputs on the historical inputs | 6/8 | 6/8 | 8/8 |
+QNX results are shown as **original → adapted**. The Linux column applies to each build.
+
+| Test | QNX | Linux |
+| --- | ---: | ---: |
+| Decimal words | 28/39 → 39/39 | 39/39 |
+| Hexadecimal words | 5/5 → 5/5 | 5/5 |
+| Invalid strings returning nil | 6/6 → 6/6 | 6/6 |
+| Six-place outputs on earlier inputs | 6/8 → 6/8 | 8/8 |
 
 Compare row 1 of the [original](decimal-record/qnx-original.txt) and [adapted](decimal-record/qnx-adapted.txt) captures. For `384.941`, the last byte changes from `94` to `93`. Both displays say `384.941000`. In rows 2 and 7, the stored values already agree and the original printing discrepancies persist. [Read the full decision](decimal-record/decision.json).
 
@@ -44,3 +46,7 @@ python3 -B guide/lua/qualify_decimal.py --record "$OUT/record"
 ```
 
 The runner builds the original CLI and relinks it with one adapted source unit for each platform. On success, inspect `approved/lobject.c`, `approved/exact.h`, the decision and both license notices. Build a separate copy of the same Lua release with those two files under `src/`. Keep the original source tree for rollback. A stopped trial leaves diagnostics in its own output directory. The archive stays external. [Lua copyright and license](decimal-record/LUA-LICENSE) · [PVE license](../../LICENSE)
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Support matrix](../../guide/support.md)

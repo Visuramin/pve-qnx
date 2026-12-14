@@ -1,6 +1,6 @@
 # Repair a maintenance-routing decision on QNX 8
 
-A maintenance desk handles weekday requests. A separate on-call team handles weekends. Thursday, 29 February 2024, should reach the desk. The original application sends it to the on-call team on our QNX guest, even though its date parser consumes the whole input.
+A maintenance desk handles weekday requests. A separate on-call team handles weekends. Thursday, February 29, 2024, should reach the desk. The original application sends it to the on-call team on our QNX guest, even though its date parser consumes the whole input.
 
 In this lab you will capture the fields returned by the target C library, generate a C source change for a supported caller, cross-build it, and check the resulting routing decisions against an independent calendar. The application is a controlled teaching example.
 
@@ -14,9 +14,9 @@ From the root of this source checkout, with Python 3.11 or later:
 python3 -B pve.py
 ```
 
-Look for `REVIEW | 11/40 cases differ (80 target rows)`. Query 1 uses `%Y-%m-%d`. Both systems consume ten characters. Linux returns `tm_wday=4` and `tm_yday=59`; QNX returns zero for both. In C, Sunday is 0 and January 1 is day 0. Read the weekend branch in `calendar/dispatch.c` and predict which queue it will select.
+Look for `REVIEW | 11/40 cases differ (80 target rows)`. Query 1 uses `%Y-%m-%d`. Both systems consume ten characters. Linux returns `tm_wday=4` and `tm_yday=59`. QNX returns zero for both. In C, Sunday is 0 and January 1 is day 0. Read the weekend branch in `calendar/dispatch.c` and predict which queue it will select.
 
-Query 26 rejects `09:x` on both platforms. Its partial hour differs. The repair below applies only to complete ISO civil dates. A caller that reads fields after a rejected parse needs its own contract.
+Query 26 rejects `09:x` on both platforms. The parsers leave different values in `tm_hour`. The repair below applies only to complete ISO civil dates. A caller that reads fields after a rejected parse needs its own contract.
 
 ## 2. Prepare a Linux host and a QNX target
 
@@ -82,7 +82,7 @@ char *end = strptime(input, "%Y-%m-%d", &parsed);
 
 The generated source retains native parsing and the validation. Before storing the result, it sums the lengths of completed months, sets the zero-based ordinal and calculates weekday from Saturday, 2000-01-01. It accounts for Gregorian century leap rules. For the reviewed spelling `%F`, it also expands the format. Both input spellings generate the same C bytes.
 
-The change applies to this reviewed parsing function: complete ten-character dates in 2000–2399, C locale, fields read only on success. The generator checks the source unit, platform facts and both platforms' normalized probe observations. A changed source contract, target version or behavior profile yields `REVIEW` and no candidate. The generator does not run submitted C code.
+The reviewed function accepts complete ten-character dates in 2000–2399 in the C locale. The caller reads the fields only on success. The generator checks the source unit, platform facts and both platforms' normalized probe observations. A changed source contract, target version or behavior profile yields `REVIEW` and no candidate. The generator does not run submitted C code.
 
 ## 5. Run the original, generated and manual implementations
 

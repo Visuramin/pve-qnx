@@ -1,16 +1,14 @@
 # Can you trust a passing output test?
 
-[Start offline](#1-compare-the-digits) · [Inspect a C file](#3-inspect-a-c-file) · [Run on QNX 8](#4-run-on-qnx-8) · [Explore other projects](#more-labs)
-
 You are reviewing a change to a C program that prints JSON numbers. Its output matches the reference. Would you ship it?
 
-By the end of this lab, you’ll be able to distinguish conversion errors from formatting errors, identify which calls need to change, and check a patch on inputs held back from selection.
+You’ll learn to tell conversion errors from formatting errors, identify which calls need to change, and check a patch on inputs held back from selection.
 
-| Path | What you need | What you get |
-|---|---|---|
-| 1–2 · Offline | Complete source checkout, Python 3.11+ | Verify a recorded decision offline. No SDK, extra packages or network access required. |
-| 3 · Inspect | Python 3.11+, Linux x86-64, Bash, Clang 17 and C development headers | Preview a source change without running the application. |
-| 4 · Measure | Step 3 tools, the reviewed YAJL sources, QEMU and a licensed QNX environment | Build and run the program on both systems. PVE exports a separate source tree only after confirmation passes. |
+Choose how far to go, or [explore other projects](#more-labs).
+
+- **[Steps 1–2 · Replay](#1-compare-the-digits)** — Verify a recorded decision with a complete checkout and Python 3.11 or later. No SDK, extra packages, or network access required.
+- **[Step 3 · Inspect](#3-inspect-a-c-file)** — Preview a C edit on x86-64 Linux with Bash, Clang 17, and C development headers. The preview does not run the application.
+- **[Step 4 · Measure](#4-run-on-qnx-8)** — Add the reviewed YAJL archive, QEMU, and a licensed QNX environment to build and run on both systems.
 
 [Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. **Keep this page open.** The ZIP contains an earlier version of this guide. The implementation and measurement records are unchanged. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
 
@@ -34,7 +32,7 @@ a9 Both edits             -263466
 
 The expected text is `-263466`. **Write down which versions you would keep.** If the reader edit makes the digits wrong, would you discard it?
 
-Now examine the value before formatting. Here, 16 hexadecimal digits show the 64 bits of the value passed to the formatting function. We call this bit pattern a binary64 word. PVE recorded the printed output from the uninstrumented build and the binary64 words from a separate traced build. Both builds had to print exactly the same text.
+Now check what the program passed to the display. Each **binary64 word** shows the 64 bits of one value as 16 hexadecimal digits. A separate traced build recorded those bits. Its ordinary output had to match the uninstrumented build’s output exactly.
 
 ~~~sh
 python3 -B replay/check.py --row 1
@@ -43,14 +41,16 @@ python3 -B replay/check.py --row 1
 <details>
 <summary>Check your answer</summary>
 
-| Build | Printed | Binary64 word | What happened |
-|---|---:|---|---|
-| a0 | -263466 | `c11014a9ffffffff` | The text hid a value difference. |
-| a1 | -263467 | `c11014aa00000000` | The reader supplied the expected value. The display rounded it differently. |
-| a8 | -263466 | `c11014a9ffffffff` | Changing the display alone left the value wrong. |
-| a9 | -263466 | `c11014aa00000000` | Both checks passed. |
+| Build | Printed / binary64 word |
+| --- | ---: |
+| a0 | -263466 · `c11014a9ffffffff` |
+| a1 | -263467 · `c11014aa00000000` |
+| a8 | -263466 · `c11014a9ffffffff` |
+| a9 | -263466 · `c11014aa00000000` |
 
-**Keep a9 for this comparison.** The two words are adjacent representable values. Six significant digits cannot reveal every such difference. Here, the original and patched builds printed the same digits for different values.
+**Keep a9.** The reader edit alone (a1) exposes a formatting error. The display edit alone (a8) leaves the original value wrong. Only a9 gets both right.
+
+The two words represent adjacent binary64 values. At six significant digits, both can print as `-263466`.
 
 </details>
 
@@ -104,7 +104,7 @@ a0 -263466 -263466.49999999994 False
 a9 -263466 -263466.5 True
 ~~~
 
-Each row stores two printed strings followed by two hexadecimal words. Index `1` selects the second string, and index `3` selects its word. Decoding the word as a big-endian double exposes the difference. The printed strings match, yet the comparison flips at this threshold. The original program did not execute that branch.
+Each row stores two printed strings followed by two hexadecimal words. Index `1` selects the second string, and index `3` selects its word. Decoding the word as a big-endian double exposes the difference. The comparison flips even though the strings match. This branch belongs to the exercise. The original YAJL program never tested this threshold.
 
 </details>
 
@@ -118,16 +118,16 @@ Check all 12 combinations and the 17 source and license files bound to the recor
 python3 -B replay/check.py --all --source
 ~~~
 
-Each input row contains **two numbers**. A row passes a check only if both numbers meet its criteria. The following four builds used the same 48 confirmation arrays.
+The table counts arrays in the same set of 48 confirmation inputs. For a check to pass, **both numbers** must match the reference. Compare the binary64 values first, then the printed text.
 
-| QNX build | Correct words | Correct text | Both |
+| QNX build | Values | Text | Both |
 |---|---:|---:|---:|
 | a0 · Original | 10 | 34 | 9 |
 | a1 · Reader only | 48 | 28 | 28 |
 | a8 · Display only | 10 | 40 | 10 |
 | a9 · Both edits | 48 | 48 | 48 |
 
-**Your turn.** How many arrays passed a text comparison while hiding a value difference? Starting from a9, how many arrays would fail if you removed each edit separately?
+**Your turn.** In the original build, how many arrays passed the text check while hiding a value error? Starting from a9, how many arrays would fail if you removed each edit separately?
 
 <details>
 <summary>Work through the numbers</summary>
@@ -136,7 +136,7 @@ Each input row contains **two numbers**. A row passes a check only if both numbe
 - Remove the reader edit and a8 passes 10. **48 − 10 = 38** arrays fail.
 - Remove the display edit and a1 passes 28. **48 − 28 = 20** arrays fail.
 
-The two sets share **19 arrays**, so **38 + 20 − 19 = 39** distinct arrays fail at least one of these trials. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These counts apply only to this set of rounding cases.
+The two failure sets share **19 arrays**, so **38 + 20 − 19 = 39** distinct arrays fail at least one of these trials. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These counts apply only to this set of rounding cases.
 
 </details>
 
@@ -172,7 +172,7 @@ The diagnostic writes a parse error to standard error and exits with **0**. Chec
 
 ## 3. Inspect a C file
 
-In a Linux Bash shell at the repository root, inspect [a meter that reads millimetres](examples/reading/reading.c). This example checks one line of text. You need Python 3.11+, Clang 17 and C development headers. Under WSL, use a native Linux directory for working files. Keep the same shell open for all of step 3.
+In a Linux Bash shell at the repository root, inspect [a meter that reads millimeters](examples/reading/reading.c). This example checks one line of text. You need Python 3.11+, Clang 17 and C development headers. Check that `clang-17 --version` succeeds. PVE looks for the executable named `clang-17` on your `PATH`. Under WSL, use a native Linux directory for working files. Keep the same shell open for all of step 3.
 
 **Before you preview the edit**, predict what happens at the upper limit. The meter accepts readings from −384.941 to +384.941 mm, including both endpoints. The sample pairs an input with its expected classification, binary64 word, character count and error code.
 
@@ -195,7 +195,9 @@ Expect `PLAN`. Locate this proposed change.
 +    double value = pve_exact(line, &end);
 ~~~
 
-The second argument still points to `end` so the program can check the unit suffix. Expect `Original and snapshot match` from `verify`. Stop at `PLAN`. Expect `Partial numeric coverage` because the ` mm` suffix prevents the numeric separation check required for approval. The preview does not run the application.
+Check that `&end` stays in place so the meter can still inspect the unit suffix. The `verify` command should report `Original and snapshot match`.
+
+**Stop at `PLAN`.** The ` mm` suffix prevents the numeric separation check needed for approval. That is why you see `Partial numeric coverage` even when the snapshot matches.
 
 In a [separate recorded test of this reader](examples/reading/README.md), the original QNX build classified `384.941 mm` as `HIGH`. The adapted build returned `IN`, as required by the inclusive limit. Step 4 uses a different program.
 
@@ -218,7 +220,7 @@ REVIEW_DIR=$(mktemp -d) && \
   python3 -B workflow.py overlay --try-wide --out "$REVIEW_DIR/rejected"
 ~~~
 
-Expect `REVIEW | REJECT wide at cJSON`, exit 2 and no `rejected` directory. This example uses an earlier library workflow. Its results and status codes are separate from those of the terminal experiment.
+Expect `REVIEW | REJECT wide at cJSON`, exit status 2, and no `rejected` directory. This is the intended refusal in the older library workflow. The terminal lab below has its own decision codes.
 
 ## 4. Run on QNX 8
 
@@ -246,11 +248,9 @@ python3 -B -m portlab.console preview --build "$T/app/build.json"
 
 Expect two possible readers and one display. Two choices per reader and three display methods give **2 × 2 × 3 = 12** combinations. Inspect the original locations before running anything.
 
-| File | Line | Question |
-|---|---:|---|
-| `src/yajl_parser.c` | 315 | Does changing the parser’s direct `strtod` call affect these inputs? |
-| `src/yajl_tree.c` | 320 | Does this second reader need the same edit? |
-| `test/parsing/yajl_test.c` | 88 | Which output method reproduces the transcript? |
+- `src/yajl_parser.c`, line 315 — Does changing the parser’s direct `strtod` call affect these inputs?
+- `src/yajl_tree.c`, line 320 — Does this second reader need the same edit?
+- `test/parsing/yajl_test.c`, line 88 — Which output method reproduces the transcript?
 
 <details>
 <summary>How would I describe another terminal application?</summary>
@@ -302,15 +302,13 @@ Expect `OFFLINE_RECHECK` with `delivery_intact: true` and `approval_issued: fals
 
 ### Inspect the result and roll back
 
-Open `$T/check/a9.diff` if your winner was a9. The parser and display changed. The tree reader remained unchanged because modifying it produced no additional passing arrays. Among correct two-edit options, a5 and a9 tied at **55,712 file bytes**. The `code` objective preferred a9 because its allocated executable sections used **30,946 bytes** versus **31,730**. This choice optimizes a size metric. File length and execution time are separate measurements.
+If `a9` won, open `$T/check/a9.diff`. Compare the recorded finalists. Both `a5` and `a9` changed two calls and produced 55,712-byte files. The `code` objective favored `a9` because its allocated executable sections totaled 30,946 bytes versus 31,730 for `a5`. Measure execution time separately.
 
-| Terminal result | Next step |
-|---|---|
-| `KEEP` | The original met the selection contract. Leave it in place. |
-| `REVIEW` | Read the reason. Check the input, reviewed hashes and unused destinations. Do not export. |
-| `PROPOSED` | Save the selection digest and use separate confirmation cases. |
-| `ACCEPT` | Keep `$T/check/delivery/source` with `$T/check/delivery/decision.json`. |
-| `OFFLINE_RECHECK` | Inspect integrity of an existing record. No new decision is issued. |
+- `KEEP` — The original met the selection contract. Leave it in place.
+- `REVIEW` — Read the reason. Check the input, reviewed hashes and unused destinations. Do not export.
+- `PROPOSED` — Save the selection digest and use separate confirmation cases.
+- `ACCEPT` — Keep `$T/check/delivery/source` with `$T/check/delivery/decision.json`.
+- `OFFLINE_RECHECK` — Inspect integrity of an existing record. No new decision is issued.
 
 For a separate rebuild, inspect the compiler and link arrays under the winning key in `$T/check/builds.json`. For recovery, rebuild the untouched `$T/app/parser` using the `a0` recipe. No reverse patch to your working files is required. Keep the evidence and digests you need, then discard only temporary working copies you created. Choose a fresh output path for another run.
 
@@ -325,7 +323,7 @@ In the recorded YAJL result, compare these selected lines from the a9 patch with
 + pve_line2("double: %g\n", doubleVal);
 ~~~
 
-Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that reader, using `python3 -B replay/check.py --all`. Extra edits need evidence of a benefit. The two edits already pass both checks on the selection and confirmation arrays.
+Why leave `src/yajl_tree.c` alone? Run `python3 -B replay/check.py --all` and compare `a9` with `a11`. Both pass all 48 confirmation arrays, so the extra reader edit in `a11` fixes no additional cases here. Extra edits need evidence of a benefit.
 
 ## More labs
 

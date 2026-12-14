@@ -15,11 +15,11 @@ python3 -B workflow.py project replay --record variants/controls --out controls-
 
 Open `project-review/evidence.html` locally or [view the recorded comparison for case 82](../../guide/archive-comparison.png). Search for `481.38859531109` and inspect case 82. The three words each moved by one representable step. Compare the last digits, the label and the expected line. In **Source & diff**, find the calls in [the combined patch](record/project.patch). In **Receipt**, compare the executable identities with [the build record](record/build.json). Restore reconstructs two captures using shared bytes and verifies their hashes. Replay checks the recordings without running the C programs.
 
-| Report | Original → trial on QNX | What to do |
-|---|---|---|
-| `two-readers/evidence.html` | 66 → 100 of 120 | REJECT, exit 2. Filter the remaining errors. All twenty are in the serial channel. |
-| `project-review/evidence.html` | 66 → 120 of 120 | ACCEPT, exit 0. Inspect the third edit. Both Linux programs matched all rows. |
-| `controls-only/evidence.html` | 24 → 24 of 24 | KEEP, exit 0. These controls are part of the 120. Keep the original. |
+Compare the number of matching QNX rows before and after each trial.
+
+- **`REJECT` (exit 2)** · `two-readers/evidence.html` improved from 66 to 100 of 120 matches. Filter the remaining errors. All twenty are in the serial channel.
+- **`ACCEPT` (exit 0)** · `project-review/evidence.html` improved from 66 to 120 of 120 matches. Inspect the third edit. Both Linux programs matched all rows.
+- **`KEEP` (exit 0)** · `controls-only/evidence.html` stayed at 24 of 24 matches. These controls are part of the 120. Keep the original.
 
 The 96 other rows were generated separately from development inputs. The [generator](prepare.py) derives the expected words before executing either application. Eight deliberately different snapshots must still raise alerts. Eight malformed records must remain invalid. A matching label alone cannot admit incorrect words.
 
@@ -61,7 +61,7 @@ With a licensed QNX SDP 8 environment and QEMU, set `DISK` to the compatible raw
 python3 -B workflow.py project verify --contract lab-data/full.json --disk "$DISK" --execute-reviewed --out archive-measured
 ```
 
-A successful repair writes `archive-measured/approved`, `archive-measured/record` and `archive-measured/evidence.html`. Check the exact inputs, four outputs and executable digests. Use the complete approved source tree including `exact.h` and `PVE-LICENSE` with the recorded build options. The diff alone covers edits to C files. Retain upstream notices. **Rollback** by building the original folder with the original options. PVE never overwrites it. Choose a new destination on every attempt.
+A successful repair writes `archive-measured/approved`, `archive-measured/record` and `archive-measured/evidence.html`. Check the exact inputs, four outputs and executable digests. Use the complete approved source tree including `exact.h` and `PVE-LICENSE` with the recorded build options. The diff alone covers edits to C files. Retain upstream notices. **Roll back** by building the original folder with the original options. PVE never overwrites it. Choose a new destination on every attempt.
 
 An offline replay exports nothing by default. If you independently trust this release and its recorded manifest digest, try the pinned export below. For your own measurements, store the trusted digest separately at capture time. Recomputing a digest from untrusted files cannot establish provenance.
 
@@ -72,3 +72,7 @@ python3 -B workflow.py project replay --record examples/archive/record --expect-
 **Self-check** · Which file was untouched? `src/archive.c`. Would changing the two vendor files suffice? See the remaining twenty failures in the partial report. Can you approve a changed configuration from the old record? Capture it again.
 
 [Return to the codelab](../../CODELAB_EN.md) · [Source notices](../../THIRD_PARTY.md)
+
+---
+
+[PVE](../../README.md) · [Support matrix](../../guide/support.md)

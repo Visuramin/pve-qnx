@@ -11,7 +11,18 @@ The study uses the PVE decimal reader and one additional Clang AST check for a d
 
 ## Two-scale result
 
-The [recorded comparison](observations.json) orders columns as original, read only, print only, then both. The two-scale generator is `wide.py`. Selection on QNX yielded 0, 0, 7 and 24 matches on 24 documents. Separate confirmation yielded 0, 0, 19 and 48 matches on 48 documents. Removing the reader lost 29 documents. Removing the display edit lost all 48. A document has to match at both boundaries. In a different, smaller-magnitude trial the initially selected reader alone failed on four of 48 reserved documents. This was a rejection. The two-scale data were reserved separately.
+The [recorded comparison](observations.json) counts QNX documents that matched both the expected binary64 values and the complete transcript. The two-scale generator is `wide.py`.
+
+| Edits | Selection → confirmation |
+| --- | ---: |
+| None | 0/24 → 0/48 |
+| Reader only | 0/24 → 0/48 |
+| Formatting only | 7/24 → 19/48 |
+| Both | 24/24 → 48/48 |
+
+Removing the reader edit cost 29 matches in confirmation. Removing the formatting edit cost all 48.
+
+In a separate trial with smaller magnitudes, the selected reader-only candidate failed on four of 48 reserved documents. PVE rejected it. The two-scale trial used a separate reserve.
 
 The separate notification experiment detected all 24 true changes and eliminated 24 false alarms among 24 unchanged inputs. These records come from the other upstream executable and the PVE message adapter.
 
@@ -27,7 +38,7 @@ python3 -B guide/qnx-impact/stage.py --archive "$ARCHIVE" --disk "$PVE_DISK" --c
 python3 -IB guide/qnx-impact/referee.py measured discovery
 ```
 
-The corpus generator writes new random seeds before the search. An already opened reserve is a regression fixture. Save the selection digest separately and use it only if the result is `PROPOSED`. A normal command exit reports successful data collection. Read the actual decision in `lock.json`. A failed run can leave diagnostic files without a lock. Discard that output directory as a result. Never mix two experiments.
+The corpus generator writes new random seeds before the search. Once you inspect the reserved inputs, use them only for regression testing. Save the selection digest separately and use it only if the result is `PROPOSED`. A normal command exit reports successful data collection. Read the actual decision in `lock.json`. A failed run can leave diagnostic files without a lock. Discard that output directory as a result. Never mix two experiments.
 
 If a candidate printed every selection row correctly but later failed the display check, inspect the rejected measurement with `python3 -IB guide/qnx-impact/diagnose.py discovery measured corpus "$pin"`. This requires complete raw captures and the absence of a confirmation lock. It reports the first failing row under the original selection. Another variant that happens to pass on those same inputs must not be promoted from this diagnostic.
 
@@ -46,3 +57,7 @@ python3 -IB guide/qnx-impact/rebuild.py "$ARCHIVE" measured "$accepted" --execut
 ```
 
 The fixed-decimal console study covers bounded finite normal values, C locale, nearest-even and an output path that ignores the return value and floating-point exception flags. The QNX message check covers one local node, two concurrent senders, one receiver, one tightly constrained input schema and deliberate protocol errors. It measures no physical hardware latency, maximum throughput or field impact. Data hashes support consistency checks and carry no external attestation.
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Support matrix](../../guide/support.md)

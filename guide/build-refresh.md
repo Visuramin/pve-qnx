@@ -12,8 +12,8 @@ python3 -B workflow.py import-project \
   --out import-lab/watch.json
 ```
 
-After the first report, save your source edits and press Enter once.
-Compare `watch.json` with `watch.2.json`. Enter `q` to finish. Every report
+After the first report, save your source edits. Press Enter once to generate
+`watch.2.json` and compare it with `watch.json`. Enter `q` to finish. Every report
 must have a new path outside the source tree. Use a fresh invocation to
 export a compatible discovery contract.
 
@@ -44,8 +44,8 @@ on a behavioral result.
 
 ## Read a function-pointer result
 
-A `TRIAL` site can now refer to an earlier private function returning
-`strtod` on every path of a supported conditional. Read `binding_chain`
+A `TRIAL` site can refer to a private function defined earlier in the file
+that returns a pointer to `strtod` on every supported branch. Read `binding_chain`
 from the called token through local aliases and `static-return` entries.
 Each entry records declaration and origin positions. The trial replaces
 only the final callee token and keeps the original producer invocation,
@@ -64,3 +64,7 @@ For a function supplied by another translation unit, use the explicit
 [linked target inspection](linked.md) path. It preserves the unit-level
 review and adds a separate target-level trial when the required evidence
 is present. An inspection never grants permission to export.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)
