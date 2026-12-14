@@ -9,7 +9,7 @@ import tempfile
 from .build import ROOT
 from .numeric_trial import save, tree_nodes
 from .preview import clang, patch
-from .source_review import compiler_flags, standard_signature
+from .source_review import compiler_flags, standard_signature, written_prototype
 from .target import digest
 
 
@@ -43,6 +43,8 @@ def _symbols(tree):
             return set(), "A local implementation or redirected strtod symbol needs manual tracing."
         if not standard_signature(node):
             return set(), "The standard strtod type cannot be established from this declaration."
+        if not written_prototype(node):
+            return set(), "Include the complete strtod prototype. Compiler-supplied arguments are insufficient."
         declarations.add(node["id"])
     top = {node.get("id") for node in tree["inner"]}
     if not declarations.issubset(top):
@@ -260,7 +262,6 @@ def preview(path, out, includes=(), defines=(), selected=None):
         save(stage / "receipt.json", receipt)
         if Path(path).is_symlink() or Path(path).resolve() != source or source.read_bytes() != raw:
             raise ValueError("Source changed during the trial. Inspect the current file again.")
-        if out.exists() or out.is_symlink():
-            raise FileExistsError(out)
-        stage.rename(out)
+        from .discover import publish
+        publish(stage, out)
     return receipt

@@ -1,4 +1,5 @@
 """Create a host-compiled decimal conversion trial without executing a user's code."""
+import codecs
 import difflib
 from pathlib import Path
 import re
@@ -71,6 +72,9 @@ def preview(path, out, includes=(), defines=()):
     # identify the original call after moving the file and including exact.h.
     candidate = changed(raw, site).replace(b'#include "exact.h"\n',
         f'#include "exact.h"\n#line 1 "{source.name}"\n'.encode(), 1)
+    if raw.startswith(codecs.BOM_UTF8):
+        # Keep Clang's byte offsets while placing the marker before the new header.
+        candidate = codecs.BOM_UTF8 + candidate.replace(codecs.BOM_UTF8, b"", 1)
     flags = compiler_flags(includes, defines)
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         work = Path(temp).resolve()
@@ -106,9 +110,8 @@ def preview(path, out, includes=(), defines=()):
             "next": "Review source.patch and measure both builds on your target before using the trial.",
         }
         save(stage / "receipt.json", receipt)
-        if path.is_symlink() or path.read_bytes() != raw:
+        if path.is_symlink() or path.resolve() != source or path.read_bytes() != raw:
             raise ValueError("Source changed during the trial. Inspect the current file again.")
-        if out.exists() or out.is_symlink():
-            raise FileExistsError(out)
-        stage.rename(out)
+        from .discover import publish
+        publish(stage, out)
     return receipt

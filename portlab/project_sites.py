@@ -268,7 +268,6 @@ def preview(path, out, includes=(), defines=(), selected=None):
         save(stage / "receipt.json", receipt)
         if Path(path).is_symlink() or Path(path).resolve() != source or source.read_bytes() != raw:
             raise ValueError("Source changed during the trial. Inspect the current file again.")
-        if out.exists() or out.is_symlink():
-            raise FileExistsError(out)
-        stage.rename(out)
+        from .discover import publish
+        publish(stage, out)
     return receipt

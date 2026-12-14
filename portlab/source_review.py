@@ -20,6 +20,15 @@ def standard_signature(declaration):
     return re.fullmatch(r"double\s*\(\s*const\s+char\s*\*\s*,\s*char\s*\*\s*\*\s*\)", normalized) is not None
 
 
+def written_prototype(declaration):
+    """Clang may assign its builtin type to a written, unprototyped strtod()."""
+    if declaration.get("isImplicit"):
+        return True
+    params = [n for n in declaration.get("inner", []) if n.get("kind") == "ParmVarDecl"]
+    return (not declaration.get("variadic") and len(params) == 2
+            and not any(p.get("isImplicit") for p in params))
+
+
 def compiler_flags(includes, defines):
     return ["-std=c11", "-D_XOPEN_SOURCE=700", *["-I"+str(Path(p).resolve()) for p in includes],
             *["-D"+v for v in defines]]
@@ -52,6 +61,8 @@ def inspect_source(path, *, includes=(), defines=()):
                 return review("The translation unit defines its own strtod.")
             if not standard_signature(f):
                 return review("The declared strtod type differs from the standard two-argument conversion.")
+            if not written_prototype(f):
+                return review("Include the complete strtod prototype. Compiler-supplied arguments are insufficient.")
     refs, calls = set(), []
     for function in tree["inner"]:
         if function.get("loc", {}).get("includedFrom"):
