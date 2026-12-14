@@ -60,4 +60,14 @@ python3 -B -m portlab.guide init guide/mixed/measure.c --kind decimal-pair --cas
 python3 -B -m portlab.guide preview --profile pair-profile --out mixed-pair-preview
 ```
 
-Exercise. Explain why four distinct rows do not establish the need to edit either call. Identify the next observation needed on the target. Inspect the two candidate ranges even though both calls appear in one function. A fresh independent selection and a separate confirmation are required to establish necessity.
+Expect `"rows": 4` and `"negative_controls": 2` from the first command. Two lines contain valid pairs. The other two exercise an empty field and a question mark. Look for `PLAN`, two calls and `UNMEASURED` in the preview. Inspect both edits in `mixed-pair-preview/preview.patch`, then check the original against its snapshot.
+
+```sh
+python3 -B -m portlab.guide verify --project guide/mixed/measure.c --profile pair-profile
+```
+
+Look for `Original and snapshot match`. Both calls appear in one function. Which of them needs to change? These four rows define what to test. A decision requires measurements, selection and separate confirmation.
+
+---
+
+[PVE](../../README.md) · [Codelab](../../CODELAB_EN.md) · [Discovery](../../guide/discovery.md)

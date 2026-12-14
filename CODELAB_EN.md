@@ -9,8 +9,8 @@ By the end of this lab you will be able to tell a conversion error from a displa
 | Path | What you need | What you get |
 |---|---|---|
 | 1–2 · Offline | Complete source checkout, Python 3.11+ | Recalculate a recorded decision. No SDK, extra packages or network access required. |
-| 3 · Inspect | Linux x86-64, Clang 17 and C development headers | Preview a source change without running the application. |
-| 4 · Measure | The reviewed YAJL sources, Linux tools and your own licensed QNX environment | Build and run the program on both systems. PVE exports a separate source tree only after confirmation passes. |
+| 3 · Inspect | Python 3.11+, Linux x86-64, Bash, Clang 17 and C development headers | Preview a source change without running the application. |
+| 4 · Measure | Step 3 tools, the reviewed YAJL sources, QEMU and a licensed QNX environment | Build and run the program on both systems. PVE exports a separate source tree only after confirmation passes. |
 
 [Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. **Keep this page open.** The ZIP contains an earlier edition of the guide. Both editions use the same code and measurement records. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
 
@@ -63,7 +63,7 @@ python3 -B replay/view.py --out walkthrough.html
 ~~~
 
 1. Select **Original → array 1 → Second value → Show bits**.
-2. Switch to **Reader only**, then **Both edits**. Which edit changes the word? Which one restores the printed digits?
+2. Compare **Reader only**, **Display only** and **Both edits**. Which edit changes the word? Which combination restores the printed digits while keeping the correct word?
 3. Return to **Original**, select **array 36** and choose **First value**. Predict what will change when you switch to **Display only**, then try it.
 
 The grid scores both numbers together. The message below the table describes only the selected number.
@@ -136,7 +136,7 @@ Each row in the input contains **two numbers**. A column earns one match only wh
 - Remove the reader edit and a8 passes 10. **48 − 10 = 38** arrays fail.
 - Remove the display edit and a1 passes 28. **48 − 28 = 20** arrays fail.
 
-Some arrays belong to both failure sets. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These deliberately difficult rounding cases describe this batch alone.
+The two sets share **19 arrays**, so **38 + 20 − 19 = 39** distinct arrays fail at least one of these trials. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These deliberately difficult rounding cases describe this batch alone.
 
 </details>
 
@@ -172,7 +172,11 @@ The diagnostic writes a parse error to standard error and exits with **0**. Chec
 
 ## 3. Inspect a C file
 
-In a Linux Bash shell, inspect [a meter that reads millimetres](examples/reading/reading.c). This example uses a **text contract**. It teaches you to inspect a reader before moving to the two-stage terminal contract in step 4. Under WSL, use a native Linux directory for working files.
+In a Linux Bash shell at the repository root, inspect [a meter that reads millimetres](examples/reading/reading.c). This example checks one line of text. You need Python 3.11+, Clang 17 and C development headers. Under WSL, use a native Linux directory for working files. Keep the same shell open for all of step 3.
+
+**Before you preview the edit**, predict what happens at the upper limit. The meter accepts readings from −384.941 to +384.941 mm, including both endpoints. The sample pairs an input with its expected classification, binary64 word, character count and error code.
+
+**In the preview JSON**, look for `"target_measurement": "UNMEASURED"` and `"approval_issued": false`. The final command checks the files.
 
 ~~~sh
 WORK=$(mktemp -d)
@@ -191,16 +195,27 @@ Expect `PLAN`. Locate this proposed change.
 +    double value = pve_exact(line, &end);
 ~~~
 
-The second argument still points to `end` so the program can check the unit suffix. The final command checks the original and the snapshot against their saved digests. Stop at `PLAN`. Expect `Partial numeric coverage` because the ` mm` suffix prevents the numeric separation check required for approval. This preview measures no target behavior.
+The second argument still points to `end` so the program can check the unit suffix. Expect `Original and snapshot match` from `verify`. Stop at `PLAN`. Expect `Partial numeric coverage` because the ` mm` suffix prevents the numeric separation check required for approval. The preview does not run the application.
 
 In a [separate recorded test of this reader](examples/reading/README.md), the original QNX build classified `384.941 mm` as `HIGH`. The adapted build returned `IN`, as required by the inclusive limit. Step 4 uses a different program.
 
-**Try your own file.** Start with a reviewed, standalone C11 program that takes one line from standard input. Use a fresh `WORK` directory. Replace both occurrences of the file name and supply one input and its exact expected output without the final newline. Read `$WORK/profile/CONTRACT.md` and inspect `$WORK/plan/plan.json` before any execution. For multiple translation units, start with the [project importer](guide/import-project.md).
+### Inspect your own reader
 
-**Practice rejecting a change.** A separate historical cJSON test tries a wider conversion.
+Use a reviewed, standalone C11 file that reads one line from standard input. For multiple translation units, start with the [project importer](guide/import-project.md).
+
+1. In the [step 3 commands](#3-inspect-a-c-file), replace `examples/reading/reading.c` in **both** `init` and `verify` with your file path. Quote paths containing spaces.
+2. Replace the two arguments after `--sample` with one input and its exact expected output, omitting the final newline. The expected output comes from your application contract.
+3. Run the block from the first line to create a fresh directory. Check `$WORK/profile/CONTRACT.md` and `$WORK/plan/plan.json` alongside the patch. If a step returns `REVIEW`, stop and read the reason before continuing.
+
+A matching snapshot confirms file integrity. A preview cannot authorize an export.
+
+### Read a rejection
+
+A separate historical cJSON test tries a wider conversion. Run this command separately if your shell stops on a nonzero exit.
 
 ~~~sh
-python3 -B workflow.py overlay --try-wide --out "$WORK/rejected"
+REVIEW_DIR=$(mktemp -d) && \
+  python3 -B workflow.py overlay --try-wide --out "$REVIEW_DIR/rejected"
 ~~~
 
 Expect `REVIEW | REJECT wide at cJSON`, exit 2 and no `rejected` directory. That example belongs to the older library workflow. Its counts and status codes are separate from the terminal experiment.
@@ -242,7 +257,7 @@ Expect two possible readers and one display. Two choices per reader and three di
 
 Use `$T/app/build.json` as a template beside your source directory. Declare the source inventory, ordered compiler arguments, link order and libraries. The build file supplies no repair locations. The [preparation code](guide/console/projects.py) and [case generator](guide/console/cases.py) show the exact schemas.
 
-Use the `terminal6-v1` profile, with `argv` set to `[]` or `["-m"]`. Each valid row has a single-line `input`, exact `stdout` fragment and ordered `words` array of 16-digit lowercase hexadecimal values. Put the final prompt or suffix in `tail`. Each negative entry supplies `input`, `stdout`, `stderr` and integer `exit`. Include both kinds of case. Prepare distinct selection and confirmation sets before choosing a solution.
+Use the `terminal6-v1` profile, with `argv` set to `[]` or `["-m"]`. Each valid row has a single-line `input`, an exact `stdout` fragment and an ordered `words` array. Encode each finite binary64 value as 16 lowercase hexadecimal digits. Put the final prompt or suffix in `tail`. Each negative entry supplies `input`, `stdout`, nonempty `stderr` and an integer `exit` from 0 to 125. Include both kinds of case. Prepare distinct selection and confirmation sets before choosing a solution.
 
 This profile recognizes direct standard `strtod` calls and standalone literal `%f` or `%g` statements such as `printf("double: %g\n", value);` with a single `double`. Use the C locale, finite binary64, nearest-even rounding and masked traps. The caller must ignore the display call’s return value and floating-point flags. Dynamic formats, arbitrary command lines and programs requiring identical side effects across independent conversions need separate review. See the [terminal contract](guide/console/README.md) and [optional single-call API](guide/cformat/profiles/DECIMAL15.md).
 
@@ -316,7 +331,7 @@ Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that 
 
 **Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library used its own input set, so compare the two builds within each row.
 
-![QNX configurations with a stored value mismatch fell from 25 of 69 to zero for tomlc99 and from 20 of 69 to zero for tomlc17. Each library used a separate set of 69 configurations.](guide/config-replay.png)
+![QNX configurations with a stored value mismatch fell from 25 to zero for tomlc99 and 20 to zero for tomlc17. Each library had its own 69 configurations. For 384.941 the last hex digit changed from 4 to 3 in both libraries.](guide/config-replay.png)
 
 - [JSON conversions](guide/json-lab.md) · See why a wider intermediate can still round twice. [Jansson document checks](guide/jansson/README.md) distinguish a wrong value from a rejected document.
 - [Calendar](guide/calendar-lab.md) · See how a date can parse successfully and route a request to the wrong queue.

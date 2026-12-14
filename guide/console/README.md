@@ -93,3 +93,7 @@ On ACCEPT, the measured files are under `$T/check/delivery/source`. Keep `delive
 ## What the two display methods do
 
 The general method computes the full decimal coefficient with base-10⁹ limbs. The compact alternative specializes the six-digit contract. For fixed formatting it scales the exact binary magnitude to millionths before rounding once. For general formatting it rounds to six significant digits before choosing fixed or exponent notation. Both use integer arithmetic on the binary64 representation. [Compact implementation](../../qualification/console6.h) · [General implementation](../lua/extended/lua_decimal_format.h) · [Return to the codelab](../../CODELAB_EN.md)
+
+---
+
+[PVE](../../README.md) · [Back to step 4](../../CODELAB_EN.md#4-run-on-qnx-8) · [Support matrix](../../guide/support.md)

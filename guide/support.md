@@ -26,3 +26,7 @@ All target results here are QNX OS 8.0.0 x86pc on a local x86-64 QEMU guest. No 
 The application demonstrator combines the project's own archive checker with licensed upstream readers. See [third-party notices](../THIRD_PARTY.md), the license files beside the original C sources and [the project license](../LICENSE). The new diagnostic streams, numerical cases and holdout examples are project-generated. `examples/discovery/capture` stores evidence for the checker with the original sources shared by reference. `examples/discovery/document-checks.json` holds numerical test data. Its distribution makes this a reproducible exercise, not an unseen evaluation for future development.
 
 The added printing adapter reuses the project's own decimal code. Bring the YAJL, Jansson or Lua archive for the relevant upstream exercise. Live QNX runs require your own SDK and guest image. The exercises build the target executables locally. No paid model, online account or external service runs during discovery. AI assistance was used in development and review. Candidate ranking and evidence checks are deterministic code.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Replay](../replay/README.md)

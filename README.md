@@ -2,36 +2,44 @@
 
 **A passing output test can hide a wrong value.** PVE uses Clang to find supported calls in C code, generates candidate patches and tests them on Linux and QNX 8.
 
-For your own program, you supply build instructions, test inputs and expected results. In the YAJL lab, an independent calculation gives the expected values and printed digits. PVE selects a patch that passes both checks with the fewest changed calls. Once it passes confirmation on separate inputs, PVE exports a copy for review and leaves your original source tree intact.
+In our YAJL 2.1.0 test, correct output hid wrong values in **25 arrays**. With two edits, **48/48** arrays passed both the value and output checks on QNX, up from **9/48**.
 
-[Try the codelab](CODELAB_EN.md) · [Watch the demo](https://www.youtube.com/watch?v=EgylMB4dI-E) · [Inspect your C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](guide/console/README.md) · [Limits](guide/support.md)
-
-![YAJL on QNX. Of 48 arrays, 9 passed both checks, 25 printed correctly despite a value error and 14 failed the output check. With two calls changed, all 48 passed both checks.](guide/yajl-confirmation.png)
-
-On QNX 8, the **YAJL 2.1.0** diagnostic printed both numbers correctly for 34 of 48 arrays. **In 25 of those 34, at least one underlying value was wrong.** With just the active reader and the display call changed, **48/48** arrays passed both checks, up from **9/48**.
-
-[Inspect the record](replay/README.md) from [the measured source](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678). Later revisions update the guides and illustrations.
+[Start offline](#try-the-recorded-case) · [Codelab](CODELAB_EN.md) · [Demo](https://www.youtube.com/watch?v=EgylMB4dI-E) · [Inspect a C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](CODELAB_EN.md#4-run-on-qnx-8) · [Evidence](#why-two-checks) · [Scope](guide/support.md)
 
 ## Try the recorded case
 
-From an extracted copy of this repository, use Python 3.11 or newer. On Windows use `python` or `py -3` in place of `python3`. No compiler, network connection or QNX license is needed for this step.
+Extract the [measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) or use a full checkout. Open a terminal beside `workflow.py`. Use **Python 3.11+**. On Windows, replace `python3` with `py -3` or `python`. Replay requires no compiler, network access or QNX license.
 
 ```sh
 python3 -B replay/check.py --source
+```
+
+Look for `Offline check passed  |  a9  |  No guest started`.
+
+![YAJL on QNX. Of 48 arrays, 9 passed both checks, 25 printed correctly despite a value error and 14 failed the output check. With two calls changed, all 48 passed both checks.](guide/yajl-confirmation.png)
+
+### Inspect the first array
+
+**Terminal** · Run `python3 -B replay/check.py --row 1` and compare **Input 2**.
+
+**Browser** · Choose an unused HTML filename after `--out`.
+
+```sh
 python3 -B replay/view.py --out walkthrough.html
 ```
 
-1. Look for `Offline check passed  |  a9  |  No guest started`.
-2. Open the generated HTML file in a browser with JavaScript enabled. Select **Original → array 1 → Second value → Show bits**.
-3. Both rows show `-263466`. Compare the binary64 words, then switch to **Reader only** and **Both edits**. Which edit changes the value? Which one restores the digits?
+1. Open the generated HTML file in a browser with JavaScript enabled. Select **Original → array 1 → Second value → Show bits**.
+2. Compare the two rows. Both print `-263466`. Which hexadecimal digits differ?
+3. Switch to **Reader only**, **Display only** and **Both edits**. Which version gets the value and the printed digits right?
 
-**Another report.** If `walkthrough.html` already exists, use a new filename after `--out`, such as `walkthrough-2.html`.
+[Inspect the record](replay/README.md) · [Developer guide](#choose-your-next-step)
 
-**Terminal view.** Run `python3 -B replay/check.py --row 1`.
+<details>
+<summary>Check your answer for array 1</summary>
 
-**If you see `Replay stopped`**, check the reported problem and rerun the first command from a clean copy of the same revision.
+The reader edit corrects the value but changes the printed result to `-263467`. The display edit alone leaves the value wrong. Only the pair gets both right.
 
-**Array 1 · Second value** — These numbers are one binary64 step apart. The test `value <= -263466.5` would yield **false** for the original QNX value and **true** for the reference. [Check that comparison yourself](CODELAB_EN.md#try-a-threshold).
+The two values below are one binary64 step apart. The test `value <= -263466.5` would yield **false** for the original QNX value and **true** for the reference. [Check that comparison yourself](CODELAB_EN.md#try-a-threshold).
 
 ~~~text
 Source     Printed  Binary64 word
@@ -41,18 +49,27 @@ Reference  -263466  c11014aa00000000
 
 ![Recorded report for array 1, second value. QNX and the reference show -263466 with different binary64 words. The original passes both checks on 9 of 48 arrays.](replay/array-one.png)
 
+</details>
+
+<details>
+<summary>What if the replay stops?</summary>
+
+Check `python3 --version` (`py -3 --version` on Windows) and look for `replay/confirm.json` in the current directory. If a digest differs, keep your edits and retry from a clean copy of the same revision. To keep an existing report, run `python3 -B replay/view.py --out walkthrough-2.html` with an unused filename.
+
+</details>
+
 ## Why two checks?
 
-A display can round two neighboring doubles to the same text. Conversely, a program can receive the expected double and still print a different digit. An exact value check and a transcript check catch different failures.
+Two adjacent doubles can print alike. A correct double can also print with a wrong final digit.
 
-For a real example we used the **YAJL 2.1.0 diagnostic CLI** (`yajl_test -m`), with two numbers per array. The table covers a separate confirmation batch on **QNX OS 8.0.0, x86-64 QEMU**. Each column counts arrays out of 48.
+The **YAJL 2.1.0** diagnostic (`yajl_test -m`) read two numbers per array on **QNX OS 8.0.0 in x86-64 QEMU**. Of the 34 arrays whose digits matched, only nine also had both values right. Each column counts arrays out of 48 in the separate confirmation set.
 
-| Source variant | Both binary64 words match | Both printed numbers match | Both checks pass |
+| QNX build | Values match | Text matches | Both |
 |---|---:|---:|---:|
 | Original | 10 | 34 | 9 |
 | Active reader only | 48 | 28 | 28 |
 | Compact display only | 10 | 40 | 10 |
-| **Active reader and compact display** | **48** | **48** | **48** |
+| **Both edits** | **48** | **48** | **48** |
 
 On Linux, the original and patched builds matched the expected values and printed digits in all 48 arrays. For all eight malformed inputs, the patched program preserved the expected standard output, reported a parse error on standard error and exited with status zero.
 
@@ -60,10 +77,12 @@ These inputs stress rounding boundaries. They do not estimate the frequency of a
 
 ## From source to a reviewable change
 
+For your own program, you supply build instructions, test inputs and expected results. In the YAJL lab, an independent calculation gives the expected values and printed digits. PVE selects a patch that passes both checks with the fewest changed calls.
+
 1. **Locate.** Clang finds two possible readers and one display in the reviewed C11 project. Two choices per reader and three display choices give 12 combinations.
-2. **Measure.** Run each variant on Linux and cross-compile with `qcc` for the QNX guest. Compare the ordinary output and a separate trace of the values with an independent arithmetic reference.
+2. **Measure.** Run each variant on Linux and cross-compile with `qcc` for the QNX guest. Check ordinary output and a separate trace of the values against that reference.
 3. **Select.** Use 24 arrays, save the decision digest, then confirm on 48 separate arrays. The eight malformed inputs check error behavior separately.
-4. **Review.** Inspect the change in the delivered source copy. The original project stays intact.
+4. **Review.** After confirmation passes, PVE exports a separate copy. Your original source tree stays intact.
 
 Four candidates passed. The two with the fewest edits, `a5` and `a9`, each changed two calls and left the second reader untouched.
 
@@ -79,22 +98,27 @@ Starting from `a9`, removing the reader edit caused **38 of 48** confirmation ar
 
 These measurements describe size. Execution time requires a separate test.
 
-**Live runs** require reviewed source and inputs, Linux, Clang 17, an authorized QNX SDP 8 with `qcc`, QEMU and a licensed x86-64 QNX OS 8 guest image. Bring the pinned upstream archive separately. Follow the [terminal lab](guide/console/README.md). The [controller](portlab/console.py) prepares variants. The [target runner](portlab/target.py) collects program results. The [offline checker](replay/check.py) reconstructs streams and recomputes the reference with independent arithmetic. A replay cannot approve a changed build.
+## Choose your next step
+
+| Goal | Start here |
+|---|---|
+| Preview your own C file | [Adapt the example](CODELAB_EN.md#inspect-your-own-reader) on Linux with Clang 17. For several translation units, [import a project](guide/import-project.md). |
+| Measure a fresh build | [QNX setup and commands](CODELAB_EN.md#4-run-on-qnx-8) · [Terminal contract](guide/console/README.md). Bring the reviewed upstream archive, licensed QNX SDP 8 and your own x86-64 QEMU guest. |
+| Trace a decision | [Controller](portlab/console.py) → [Target runner](portlab/target.py) → [Recorded results](replay/runs.json). The [offline checker](replay/check.py) recomputes the reference. A replay cannot approve a changed build. |
+| Check applicability | [Supported profiles and evidence](guide/support.md) · [Where to stop](#where-to-stop) |
+
+See the [measured revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678) for the exact code and records. Its ZIP includes earlier guides. Keep this page open for the current instructions.
 
 ## Explore other workflows
 
-Two further examples show why the contract depends on the application.
+These earlier experiments have their own inputs and acceptance rules. Their results are separate from the YAJL counts above.
 
-- [Jansson 2.14](guide/jansson/README.md) · On QNX, the original CLI handled **24/44** valid documents correctly. The adapted CLI handled **44/44** and rejected all **8** negative controls.
+- [Jansson 2.14](guide/jansson/README.md) · On QNX, the original CLI handled **24/44** valid documents correctly. The adapted CLI handled **44/44** and rejected all **8** negative controls. [Inspect document 2](guide/jansson/README.md#start-with-the-recorded-guest-output) or [check the decision](jansson-record/decision.json).
 - [Date parsing](guide/calendar-lab.md) exposed a weekday field that stayed at zero even after consuming the entire input. The selected changes reduced 11 differences in 40 cases to zero.
 
-| Developer task | Where to start |
-|---|---|
-| Review your own supported C project | [Inspect a project and a proposed diff](guide/discovery.md) |
-| Change one target while preserving its neighbor | [Controlled Make and CMake example](guide/linked-build.md) |
-| Trace a false overflow in Jansson 2.14 | [Inspect document 2](guide/jansson/README.md#start-with-the-recorded-guest-output) · [Review the 44-document decision](jansson-record/decision.json) |
-| Revisit cJSON, Parson, tomlc99, tomlc17, calendar and IPC records | Run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in that directory. |
-| Understand a conversion's side effects | [Optional single-call receipt and limits](guide/cformat/profiles/DECIMAL15.md) |
+**Working with an existing project?** [Inspect a proposed diff](guide/discovery.md), [preserve a neighboring Make or CMake target](guide/linked-build.md) or [check a conversion’s side effects](guide/cformat/profiles/DECIMAL15.md).
+
+**Browse earlier records.** For cJSON, Parson, tomlc99, tomlc17, calendar and IPC, run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in that directory.
 
 Run the host test suite with `python3 -B -m unittest discover -s tests -v`. Some tests need Linux and a C toolchain. A host test pass alone does not qualify a target change.
 

@@ -4,7 +4,7 @@ A maintenance desk handles weekday requests. A separate on-call team handles wee
 
 In this lab you will capture the fields returned by the target C library, generate a C source change for a supported caller, cross-build it, and check the resulting routing decisions against an independent calendar. The application is a controlled teaching example.
 
-![For Thursday, 29 February 2024, the original QNX example routed a request to ON_CALL. Both the PVE and manual UTC fixes routed it to DESK.](routing.png)
+![On 29 February 2024 the original QNX program routed a Thursday request to ON_CALL. PVE and manual UTC both selected DESK. Across 148,800 date slots, wrong routing or rejection decisions fell from 104,355 to zero with either fix.](routing.png)
 
 ## 1. Replay the observation
 
@@ -128,3 +128,7 @@ Compare your results with [the recorded verification](../measured/checks.txt) an
 | The output path already exists | Supply a new destination. For a full repeat, choose a new `RUN`. |
 | A manual implementation differs | Check `TZ=UTC0`, the target time representation and the normalized input fields. Inspect the first differing raw row before changing the reference. |
 | No target is available | Replay the 40 cases and examine the distributed edge transcripts and verification summary. A new target measurement requires executing the target binaries. |
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

@@ -127,3 +127,7 @@ See the [hands-on codelab](../CODELAB_EN.md) for the wider workflow and
 [the console guide](../guide/console/README.md) for a fresh target run.
 The original programs ran on Linux and QNX OS 8.0.0 in an x86-64 QEMU guest.
 YAJL source is supplied separately. See its [license notice](../guide/console/YAJL-COPYING.txt).
+
+---
+
+[PVE](../README.md) · [Compare the digits](../CODELAB_EN.md#1-compare-the-digits) · [Support matrix](../guide/support.md)

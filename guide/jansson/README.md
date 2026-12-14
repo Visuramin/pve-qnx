@@ -45,3 +45,7 @@ python3 -B workflow.py inspect --input /path/to/unit.c -I /path/to/headers -D FE
 The inspector uses the supplied include directories and simple preprocessor definitions. It explains macro, indirect, mixed, ambiguous and incompatible declarations. A trial identifies a source location to measure. The Jansson qualification command accepts only its pinned upstream archive. It does not qualify an arbitrary project or an interposed runtime symbol.
 
 The archive includes Jansson's MIT notice. The QNX driver uses a disposable guest overlay, checks the transferred payload hashes and verifies the received transcript. File hashes detect changes relative to the supplied record. They are not independent platform attestations. Measurements here cover x86-64 QEMU, the C locale and the documented finite-value conversion scope. Native handling in other process contexts can differ.
+
+---
+
+[PVE](../../README.md) · [Other labs](../../CODELAB_EN.md#more-labs) · [Support matrix](../../guide/support.md)

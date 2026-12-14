@@ -2,7 +2,7 @@
 
 You are moving a maintenance dispatcher from Linux to QNX. A request for 29 February 2024 parses successfully with the explicit ISO format. Which queue gets the request? By the end you will have located the difference, inspected a generated repair, run it on QNX and checked a full Gregorian cycle. The examples model service logs, shift updates, event exports and packet identifiers. They run as small standalone C programs.
 
-![PVE compares Linux and QNX results, selects a calendar rule, locates the call with Clang and verifies the change on QNX. An unexplained result or an undeclared call triggers review.](workflow.png)
+![Compare Linux and QNX date fields, choose a rule, locate the declared caller with Clang, then check it on QNX against an independent calendar. Investigate unexplained results or undeclared calls.](workflow.png)
 
 ## 1 · See the original observation
 
@@ -26,7 +26,7 @@ The first command reads the original 40 cases. The second verifies the supplied 
 
 **What if we only expand the date alias?** Look at `alias-only` in the replay. The count rises from 11 to 13 before the complete repair brings it to zero. A case counts once even though the lab runs it with two initial error states.
 
-![QNX date parsing differences against Linux across 40 cases. Native 11, alias expansion alone 13, all selected repairs 0.](results.png)
+![Of 40 date cases, 11 differed from Linux on native QNX, 13 with alias expansion alone and zero with all selected repairs. Each case counted once across two initial errno values.](results.png)
 
 ## 2 · Prepare a host for fresh measurements
 
@@ -127,3 +127,7 @@ The experiment was run by the project team on one target architecture. Human tim
 | The reference profile or any expected row changes | Keep the run directory. Compare the first differing line with the corresponding raw reference. An unfamiliar profile must be investigated. |
 | The output directory exists | Use a new directory for a new experiment. Use `replay --record` to inspect an existing one. |
 | Your computer lacks an SDK or image | Run steps 1 and, with Clang 17 under Linux, 3 and 5's source-review exercise. Fresh target execution requires the licensed environment. |
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

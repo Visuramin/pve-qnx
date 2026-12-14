@@ -2,7 +2,7 @@
 
 A replay pipeline compares stored binary64 words. It reads the same historical GeoJSON response on Linux and QNX. Both parsers succeed and display familiar decimal values. Will their stored words agree? In this lab you will inspect an actual catalog field, evaluate candidate implementations, build the libraries, run them in a QNX guest and see a plausible alternative rejected.
 
-![PVE compares Linux and QNX values, selects a conversion, builds it with qcc and checks results on held-out inputs through QNX IPC before acceptance.](numeric-workflow.png)
+![Compare binary64 values on Linux and QNX, select a conversion on calibration inputs, then locate the reader with Clang and build with qcc. QNX IPC carries the results for independent checks on held-out inputs.](numeric-workflow.png)
 
 ## 1 · Read a real document
 
@@ -27,7 +27,7 @@ Read the measured recipe selection in the console. It measures 110 calibration i
 | Wider intermediate, then cast | 8 | It resolves many inputs but can round twice near a midpoint. |
 | Bounded nearest conversion | 0 | Selected for application tests. |
 
-![QNX conversion errors out of 110 calibration inputs. Native 41, wider intermediate 8, bounded nearest 0.](numeric-results.png)
+![QNX conversion errors on the same 110 calibration inputs. Native 41, wider intermediate followed by a cast 8, bounded nearest 0. These counts describe calibration only.](numeric-results.png)
 
 Clang finds the direct libc conversion in cJSON's `parse_number` and Parson's `parse_number_value`. Open `numeric-record/c.patch` and `numeric-record/p.patch`. PVE binds each edit to the original bytes and the resolved call. The fix first calls libc for lexical consumption and errno. For small exact operands it uses one rounded operation. Otherwise it tests exact integer midpoints around the returned binary64 value. Outside its bounded normal-number domain the wrapper uses the native result. It checks the rounding mode and the decimal separator. Very long input, extreme exponents, special values, other locales and floating-point exception flags do not carry a general parity guarantee.
 
@@ -87,3 +87,7 @@ Run `python3 -B pve.py`. Eleven of forty native cases differ. In the integrated 
 | A candidate fails only on the held-out rows | Open the report and compare the first differing word with the exact oracle. Keep the full returned traces. |
 | An IPC record disagrees or the worker exits early | Inspect the received per-value stream and summary. Only complete, matching candidate runs can materialize an overlay. |
 | An output already exists | Pick a new output path. Replay can inspect the earlier record in place. |
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)

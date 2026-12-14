@@ -56,3 +56,7 @@ LC_ALL=C ./qnx-trial < cases.txt > qnx-trial.txt
 Return both text files to the repository root on the host. Run `python3 -B examples/reading/check.py qnx-native.txt qnx-trial.txt`. Check the trial and the original independently. A different target may already place both limits in the intended group.
 
 [Recorded plan](record/reading-plan.json) · [Source change](record/source.patch) · [Preview receipt with local paths replaced](record/receipt-portable.json) · [Compiler commands and hashes](record/build.json) · [Guest identity](record/identity.txt)
+
+---
+
+[PVE](../../README.md) · [Back to step 3](../../CODELAB_EN.md#3-inspect-a-c-file) · [Support matrix](../../guide/support.md)

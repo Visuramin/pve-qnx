@@ -77,3 +77,7 @@ The bundled V12 checker has a pinned historical replay exception. It measured re
 | 2 | Command syntax error | Check the relevant subcommand help. Historical commands may use their own status conventions. |
 
 Run from the extracted root. The guide prints one JSON decision on stdout and progress on stderr. Keep the original evidence and its independent seal together with your review notes. Anyone able to replace all inputs and their digests can create a new, internally consistent history.
+
+---
+
+[PVE](../README.md) · [Codelab](../CODELAB_EN.md) · [Support matrix](../guide/support.md)
