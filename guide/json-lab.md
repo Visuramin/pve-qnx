@@ -23,8 +23,8 @@ Read the measured recipe selection in the console. It measures 110 calibration i
 
 | Candidate | Errors on these 110 QNX inputs | Interpretation |
 |---|---:|---|
-| Native conversion | 41 | The port builds, yet some returned words disagree. |
-| Wider intermediate, then cast | 8 | It resolves many inputs but can round twice near a midpoint. |
+| Native conversion | 41 | The port builds, but some binary64 values differ from the reference. |
+| Wider intermediate, then cast | 8 | A wider intermediate fixes many cases but can introduce double rounding near a binary64 midpoint. |
 | Bounded nearest conversion | 0 | Selected for application tests. |
 
 ![QNX conversion errors on the same 110 calibration inputs. Native 41, wider intermediate followed by a cast 8, bounded nearest 0. These counts describe calibration only.](numeric-results.png)

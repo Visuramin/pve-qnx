@@ -4,15 +4,15 @@
 
 You are reviewing a change to a C program that prints JSON numbers. Its output matches the reference. Would you ship it?
 
-By the end of this lab you will be able to tell a conversion error from a display error, decide which call sites need edits, and check a proposed change on inputs kept separate from selection.
+By the end of this lab, you’ll be able to distinguish conversion errors from formatting errors, identify which calls need to change, and check a patch on inputs held back from selection.
 
 | Path | What you need | What you get |
 |---|---|---|
-| 1–2 · Offline | Complete source checkout, Python 3.11+ | Recalculate a recorded decision. No SDK, extra packages or network access required. |
+| 1–2 · Offline | Complete source checkout, Python 3.11+ | Verify a recorded decision offline. No SDK, extra packages or network access required. |
 | 3 · Inspect | Python 3.11+, Linux x86-64, Bash, Clang 17 and C development headers | Preview a source change without running the application. |
 | 4 · Measure | Step 3 tools, the reviewed YAJL sources, QEMU and a licensed QNX environment | Build and run the program on both systems. PVE exports a separate source tree only after confirmation passes. |
 
-[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. **Keep this page open.** The ZIP contains an earlier edition of the guide. Both editions use the same code and measurement records. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
+[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. **Keep this page open.** The ZIP contains an earlier version of this guide. The implementation and measurement records are unchanged. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
 
 Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 
@@ -34,7 +34,7 @@ a9 Both edits             -263466
 
 The expected text is `-263466`. **Write down which versions you would keep.** If the reader edit makes the digits wrong, would you discard it?
 
-Now look one step earlier. A binary64 word is the 64 bits of the number passed to the display, shown here as 16 hexadecimal digits. The uninstrumented program supplied the text. A separate traced build supplied the words. The ordinary output had to agree across both builds.
+Now examine the value before formatting. Here, 16 hexadecimal digits show the 64 bits of the value passed to the formatting function. We call this bit pattern a binary64 word. PVE recorded the printed output from the uninstrumented build and the binary64 words from a separate traced build. Both builds had to print exactly the same text.
 
 ~~~sh
 python3 -B replay/check.py --row 1
@@ -50,7 +50,7 @@ python3 -B replay/check.py --row 1
 | a8 | -263466 | `c11014a9ffffffff` | Changing the display alone left the value wrong. |
 | a9 | -263466 | `c11014aa00000000` | Both checks passed. |
 
-**Keep a9 for this comparison.** The two words are adjacent representable values. Six significant digits cannot reveal every such difference. The same initial and final text concealed two different computations.
+**Keep a9 for this comparison.** The two words are adjacent representable values. Six significant digits cannot reveal every such difference. Here, the original and patched builds printed the same digits for different values.
 
 </details>
 
@@ -66,7 +66,7 @@ python3 -B replay/view.py --out walkthrough.html
 2. Compare **Reader only**, **Display only** and **Both edits**. Which edit changes the word? Which combination restores the printed digits while keeping the correct word?
 3. Return to **Original**, select **array 36** and choose **First value**. Predict what will change when you switch to **Display only**, then try it.
 
-The grid scores both numbers together. The message below the table describes only the selected number.
+Each grid cell reports the combined result for both numbers in the array. The message below the table describes only the selected number.
 
 For the same comparison in a terminal, run `python3 -B replay/check.py --row 36`.
 
@@ -118,7 +118,7 @@ Check all 12 combinations and the 17 source and license files bound to the recor
 python3 -B replay/check.py --all --source
 ~~~
 
-Each row in the input contains **two numbers**. A column earns one match only when both numbers meet that condition. The following four builds used the same 48 confirmation arrays.
+Each input row contains **two numbers**. A row passes a check only if both numbers meet its criteria. The following four builds used the same 48 confirmation arrays.
 
 | QNX build | Correct words | Correct text | Both |
 |---|---:|---:|---:|
@@ -136,7 +136,7 @@ Each row in the input contains **two numbers**. A column earns one match only wh
 - Remove the reader edit and a8 passes 10. **48 − 10 = 38** arrays fail.
 - Remove the display edit and a1 passes 28. **48 − 28 = 20** arrays fail.
 
-The two sets share **19 arrays**, so **38 + 20 − 19 = 39** distinct arrays fail at least one of these trials. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These deliberately difficult rounding cases describe this batch alone.
+The two sets share **19 arrays**, so **38 + 20 − 19 = 39** distinct arrays fail at least one of these trials. The original failed at least one check on **39** arrays. The original and selected Linux builds each passed both checks on all 48. These counts apply only to this set of rounding cases.
 
 </details>
 
@@ -218,7 +218,7 @@ REVIEW_DIR=$(mktemp -d) && \
   python3 -B workflow.py overlay --try-wide --out "$REVIEW_DIR/rejected"
 ~~~
 
-Expect `REVIEW | REJECT wide at cJSON`, exit 2 and no `rejected` directory. That example belongs to the older library workflow. Its counts and status codes are separate from the terminal experiment.
+Expect `REVIEW | REJECT wide at cJSON`, exit 2 and no `rejected` directory. This example uses an earlier library workflow. Its results and status codes are separate from those of the terminal experiment.
 
 ## 4. Run on QNX 8
 
@@ -302,7 +302,7 @@ Expect `OFFLINE_RECHECK` with `delivery_intact: true` and `approval_issued: fals
 
 ### Inspect the result and roll back
 
-Open `$T/check/a9.diff` if your winner was a9. The parser and display changed. The tree reader stayed untouched because adding that edit passed no extra arrays. Among correct two-edit options, a5 and a9 tied at **55,712 file bytes**. The `code` objective preferred a9 because its allocated executable sections used **30,946 bytes** versus **31,730**. This choice optimizes a size metric. File length and execution time are separate measurements.
+Open `$T/check/a9.diff` if your winner was a9. The parser and display changed. The tree reader remained unchanged because modifying it produced no additional passing arrays. Among correct two-edit options, a5 and a9 tied at **55,712 file bytes**. The `code` objective preferred a9 because its allocated executable sections used **30,946 bytes** versus **31,730**. This choice optimizes a size metric. File length and execution time are separate measurements.
 
 | Terminal result | Next step |
 |---|---|
@@ -325,11 +325,11 @@ In the recorded YAJL result, compare these selected lines from the a9 patch with
 + pve_line2("double: %g\n", doubleVal);
 ~~~
 
-Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that reader, using `python3 -B replay/check.py --all`. Extra edits need evidence of a benefit. These inputs already pass with the two changes above.
+Why leave `src/yajl_tree.c` alone? Compare a9 with a11, which also changes that reader, using `python3 -B replay/check.py --all`. Extra edits need evidence of a benefit. The two edits already pass both checks on the selection and confirmation arrays.
 
 ## More labs
 
-**Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library used its own input set, so compare the two builds within each row.
+**Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library was evaluated on a separate input set. Compare the original and adapted builds within the same experiment.
 
 ![QNX configurations with a stored value mismatch fell from 25 to zero for tomlc99 and 20 to zero for tomlc17. Each library had its own 69 configurations. For 384.941 the last hex digit changed from 4 to 3 in both libraries.](guide/config-replay.png)
 

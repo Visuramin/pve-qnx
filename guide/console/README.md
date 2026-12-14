@@ -1,12 +1,14 @@
-# Which edit fixed what the operator saw?
+# Which edit fixes the value, and which fixes the output?
 
-A program can read the wrong double and still print the expected six digits. The opposite is possible too. This lab checks both the exact binary64 word sent to a display and the complete terminal transcript. It compares **actual binaries** on Linux and QNX OS 8 in an x86-64 QEMU guest. One application can need both an input and an output edit.
+<a name="which-edit-fixed-what-the-operator-saw"></a>
+
+A program can read an incorrect binary64 value and still produce the expected output. It can also read the correct value and print it incorrectly. This lab checks both the exact binary64 word sent to a display and the complete terminal transcript. It compares **actual binaries** on Linux and QNX OS 8 in an x86-64 QEMU guest. Correcting both failures may require changes to numerical conversion and output formatting.
 
 Use a reviewed C11 source project, not an arbitrary build script. The terminal tool recognizes direct standard `strtod` calls and standalone `printf("prefix%f\n", x)` or `printf("prefix%g\n", x)` statements with one double and a short literal prefix. Use a dot radix, finite binary64, round to nearest with ties to even and a program that does not observe the formatting call's floating-point flags. The helper leaves the native call in place outside its format profile. This mode makes **no** promise about repeated native calls having identical side effects. See [the single-call API](../cformat/profiles/DECIMAL15.md).
 
 ## 1. Prepare a real parser
 
-Use Python 3.11+ with the tarfile data filter, Linux, Clang 17 and writable Linux storage. Work from the source root. Bring the [YAJL 2.1.0 tag tarball](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) at the exact digest in [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
+Use Python 3.11+ with the tarfile data filter, Linux, Clang 17 and writable Linux storage. Work from the source root. Download the [YAJL 2.1.0 source archive](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and verify its SHA-256 digest against [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
 
 In Bash, provide the archive path. Continue only if the SHA-256 matches `3fb73364a5a30efe615046d07e6db9d09fd2b41c763c5f7d3bfb121cd5c5ac5a`. Keep the [upstream notices](../../THIRD_PARTY.md) with the source.
 
@@ -22,13 +24,13 @@ python3 -B guide/console/cases.py yajl "$T/cases" --seed 2150301
 python3 -B -m portlab.console preview --build "$T/app/build.json"
 ~~~
 
-Inspect the preview. Two possible readers are visible, but an AST match alone cannot say which callback the CLI uses. There is one display operation. Choices for each reader are native and exact. The display can remain native, use the general decimal formatter or use the compact six-digit implementation. This yields 2 × 2 × 3 = 12 combinations. No edit location appears in the input contract.
+Inspect the preview. Static analysis identifies two possible conversion calls, but an AST match alone does not establish which callback the CLI executes. There is one display operation. Choices for each reader are native and exact. The display can remain native, use the general decimal formatter or use the compact six-digit implementation. This yields 2 × 2 × 3 = 12 combinations. PVE finds these sites in the source. The input contract supplies no edit locations.
 
 For the optional second project, finish the YAJL exercise first. Start again with a fresh `T` and replace `yajl` with `jansson` in both setup commands. Use the [Jansson 2.14 archive and its own digest](../jansson/README.md) in place of the YAJL archive and use seed `2151101`. This exercises an interactive program with a different output grammar.
 
 ## 2. Review the contract before execution
 
-The build file declares a closed source inventory, ordered C11/O2 compiler arguments, link order and optional libm. Keep it beside the source directory. For your own program, use the same project schema and supply your own expected transcripts. Do not name a repair. Every valid input is one line in a **single batch process**. Each row has an exact `stdout` fragment and an ordered list of binary64 words observed at supported display operations. Include any trailing prompt in `tail`. Use a separate negative entry per rejected input. Its fields are `input`, `stdout`, `stderr` and `exit`. This YAJL diagnostic reports malformed JSON through stderr and can return zero. Requiring only an exit code would miss the error.
+The build file declares a closed source inventory, ordered C11/O2 compiler arguments, link order and optional libm. Keep it beside the source directory. For your own program, use the same project schema. Supply the expected transcripts and leave the choice of edits to PVE. Every valid input is one line in a **single batch process**. Each row has an exact `stdout` fragment and an ordered list of binary64 words observed at supported display operations. Include any trailing prompt in `tail`. Use a separate negative entry per rejected input. Its fields are `input`, `stdout`, `stderr` and `exit`. This YAJL diagnostic reports malformed JSON through stderr and can return zero. Requiring only an exit code would miss the error.
 
 Run the program with no arguments or with `-m`. Review each case file against these limits.
 
@@ -65,7 +67,7 @@ For a host-only rehearsal, add `--host-only` and use a fresh output directory. K
 
 Inspect `review.json` for the earliest wrong row, measured sizes and each rejected alternative. Patches use `aN.diff`. The `aN` programs produce the ordinary transcript. The `tN` builds also record the binary64 values passed to the display.
 
-Only candidates matching both systems and every required error are eligible. The QNX executable must be at most 1.5 times the original file size. Fewer changed sites win first. `--objective file` then minimizes complete file bytes. `--objective code` instead minimizes the sum of allocated executable ELF section sizes, followed by file bytes. The last tie-break is stable enumeration order. These byte counts do not measure elapsed time, peak RAM or energy.
+Only candidates matching both systems and every required error are eligible. The QNX executable must be at most 1.5 times the original file size. PVE ranks eligible candidates by the number of changed call sites, fewest first. `--objective file` then minimizes complete file bytes. `--objective code` instead minimizes the sum of allocated executable ELF section sizes, followed by file bytes. The last tie-break is stable enumeration order. These size measurements do not establish execution time, peak memory consumption, or energy use.
 
 ## 4. Confirm, audit and return to the original
 

@@ -1,4 +1,6 @@
-# Discover and check a decimal repair
+# Find and verify a decimal conversion fix
+
+<a name="discover-and-check-a-decimal-repair"></a>
 
 [Step 3 of the codelab](../CODELAB_EN.md#3-inspect-a-c-file) shows how to preview a change with `portlab.guide`. This guide covers that interface and the underlying `workflow.py` commands. Both use the same decision logic. For the YAJL experiment in step 4, follow the [terminal guide](console/README.md).
 
@@ -16,7 +18,9 @@ A measured profile requires 1–64 compilation units, one configuration per file
 
 The guide saves original hashes and a selected snapshot. A changed source or header calls for a new profile. `verify` compares the supplied project and snapshot with the saved inventories. It does not authenticate an externally modified profile. Review the copied sources, every target assumption, the generated contract and the effective arguments before running anything.
 
-## State behavior independently
+<a name="state-behavior-independently"></a>
+
+## Define expected behavior independently
 
 Use distinct printable ASCII lines of 1–2,048 characters, up to 4,096 rows in one case array, partitioned into batches of up to 512 for execution. Each JSON case contains `input`, `expected` and `group`. The runner supplies a final LF on input. Each case launches a new process in a shared directory. Use a deterministic program with no dependence on prior files. The environment includes the C locale, UTC0, JSON_REAL_PRECISION=17 and HASHSEED=1. Limit each captured stream to 640,000 bytes.
 

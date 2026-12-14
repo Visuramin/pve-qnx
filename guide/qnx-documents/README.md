@@ -17,7 +17,7 @@ The [record](nested.json) contains the input and all four real program outputs f
 | Selection | 24 | 2 | 24 | 24 | 52 of 120 → 0 |
 | Separate confirmation | 48 | 3 | 48 | 48 | 103 of 240 → 0 |
 
-The second set has 192 distinct real values. One real occurs twice in each document. No real word overlaps selection. A different shape uses a nested device, a readings array, a factor and metadata. The CLI is the unmodified entry point of Jansson 2.14, built with its library as 13 C units. This extends the earlier one-real array exercise in the same program. The inputs are generated test documents. No customer deployment was measured.
+The second set has 192 distinct real values. One real occurs twice in each document. No real word overlaps selection. A different shape uses a nested device, a readings array, a factor and metadata. The CLI is the unmodified entry point of Jansson 2.14, built with its library as 13 C units. This extends the earlier one-real array exercise in the same program. The inputs are generated test documents. No customer deployments were evaluated.
 
 ## Prepare your own typed contract
 

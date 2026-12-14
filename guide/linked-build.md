@@ -1,4 +1,6 @@
-# Repair one target and preserve its neighbor
+# Repair one build target and preserve the behavior of another
+
+<a name="repair-one-target-and-preserve-its-neighbor"></a>
 
 Use this exercise when two programs share the same source, but only one
 program should change. The recorder stores a pair of binary64 words. The monitor

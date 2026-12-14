@@ -1,4 +1,6 @@
-# The passing test that hid a different value
+# The passing test that hid a wrong value
+
+<a name="the-passing-test-that-hid-a-different-value"></a>
 
 Take the second number in array 1. Both the original and selected programs print
 `-263466`. Would an output test tell them apart?
@@ -12,8 +14,7 @@ python3 -B replay/check.py --row 1 --text-only
 python3 -B replay/check.py --row 1
 ~~~
 
-Read the second input in each report. The text-only switch hides the words
-in the display. The underlying checks still run.
+Read the second input in each report. The `--text-only` option hides the binary64 representations from the report without disabling the underlying checks.
 
 | QNX build | Text | Word passed to the display |
 |---|---:|---|
@@ -23,11 +24,11 @@ in the display. The underlying checks still run.
 | Both edits | -263466 | `c11014aa00000000` |
 | Reference | -263466 | `c11014aa00000000` |
 
-Changing the reader put the expected value into the display call. At that point
-the visible result changed in the wrong direction. The second edit brought
-the printed digits back into agreement while keeping the expected value.
+Changing the reader put the expected value into the display call. The printed result no longer matched the reference. The display edit restored the expected digits and preserved the corrected value.
 
-## How often would the text test miss a difference?
+<a name="how-often-would-the-text-test-miss-a-difference"></a>
+
+## What would an output-only test miss?
 
 ~~~sh
 python3 -B replay/check.py
@@ -45,8 +46,7 @@ a column only if **both** numbers meet that condition.
 | `a9` Both edits | 48 | 48 | 48 |
 
 On the original QNX build, 34 arrays had the expected digits. Only 9 of those
-also had the expected values. An output comparison would miss a value
-difference in **25 arrays**. The original and selected Linux builds each
+also had the expected values. An output-only test would miss a value error in **25 of the 48 confirmation arrays**. The original and selected Linux builds each
 passed both checks on all 48. These inputs deliberately exercise rounding
 boundaries. The counts describe this batch and cannot estimate a field error rate.
 
@@ -88,15 +88,14 @@ after normalizing CRLF to LF. Run that one from the full source checkout.
 
 The selected combination `a9` is `[1, 0, 2]`. Removing the first edit leaves
 the display-only result (`a8`). Removing the display edit leaves the reader-only
-result (`a1`). Editing the second reader as well (`a11`) adds no passing rows.
+result (`a1`). Changing the second reader as well (`a11`) adds no passing arrays.
 
 The controller first requires all checks on both systems and enforces a QNX
 executable size ceiling of 1.5 times the original. Among those candidates, the
 `code` objective prefers fewer changed sites, then fewer bytes in allocated
 executable sections, then smaller file size, then enumeration order.
 `a5` and `a9` both use two edits and have equal file lengths of 55,712 bytes.
-The measured sections total 31,730 and 30,946 bytes respectively. These sizes
-do not measure latency or memory use.
+The measured sections total 31,730 and 30,946 bytes respectively. Execution time and memory use require separate measurements.
 
 ## What can be checked offline?
 
@@ -119,9 +118,8 @@ do not measure latency or memory use.
    digests. A missing or changed evidence file stops the check.
 5. The report compares the computed winner with the recorded decision and
    source tree digest. Its scope is consistency with this pinned snapshot.
-   A local digest cannot authenticate the measurement environment. The
-   replay cannot rebuild the binaries, inspect a previously exported tree,
-   issue a new approval or launch a guest.
+   A matching digest confirms consistency with the record but cannot authenticate the measurement environment.
+   Offline replay does not rebuild executables, inspect previously exported source trees, launch a QNX guest, or issue new approvals.
 
 See the [hands-on codelab](../CODELAB_EN.md) for the wider workflow and
 [the console guide](../guide/console/README.md) for a fresh target run.

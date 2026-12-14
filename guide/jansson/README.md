@@ -1,10 +1,12 @@
-# Qualify a JSON reader at the largest finite binary64 value
+# Verify JSON number parsing near the largest finite binary64 value
+
+<a name="qualify-a-json-reader-at-the-largest-finite-binary64-value"></a>
 
 Jansson 2.14 reads a JSON number through a C library conversion and can reject the document if the conversion reports overflow. This exercise follows one number from the original JSON text through three loading APIs to the bits stored in memory and back to JSON. It also runs Jansson’s original json_process CLI with both the original and adapted conversion.
 
-On QNX OS 8.0.0 in x86-64 QEMU, the original CLI produced the expected value for 24 of 44 finite documents, produced a different value for 16 and rejected four. The adapted CLI and each of the three loaders handled all 44 correctly. Each loader preserved the value through both serializers. All four true overflows and all four syntax errors were rejected on every tested path. Across two runs with the same toolchain, Linux and QNX each reproduced their own output. All eight executable hashes matched across runs. For the published run, inspect the [decision](../../jansson-record/decision.json) and [executable hashes](../../jansson-record/build.json).
+On QNX OS 8.0.0 in x86-64 QEMU, the original CLI produced the expected value for 24 of 44 finite documents, produced a different value for 16 and rejected four. The adapted CLI and all three evaluated loading APIs correctly processed all 44 valid documents. Each loader preserved the value through both serializers. All four true overflows and all four syntax errors were rejected on every tested path. Across two runs with the same toolchain, Linux and QNX each reproduced their own output. All eight executable hashes matched across runs. For the published run, inspect the [decision](../../jansson-record/decision.json) and [executable hashes](../../jansson-record/build.json).
 
-![QNX Jansson CLI on 44 valid documents. Originally 24 correct, 16 wrong values and 4 false rejections. The adapted CLI got all 44 right and rejected the 8 separate negative controls.](cli-outcomes.png)
+![QNX Jansson CLI on 44 valid documents. Originally 24 correct, 16 wrong values and 4 false rejections. The adapted CLI correctly processed all 44 valid documents and rejected all eight negative controls.](cli-outcomes.png)
 
 ## Start with the recorded guest output
 
@@ -14,9 +16,9 @@ From the repository root, run the following with Python 3.11 or later. On Window
 python3 -B workflow.py jansson --record jansson-record
 ```
 
-Open [the original input documents](../../jansson-record/docs), [the Linux transcript](../../jansson-record/linux.txt) and [the QNX transcript](../../jansson-record/qnx.txt). Search for `@@RUN 2 appn` and `@@RUN 2 appc`. Record 2 contains `1.7976931348623157e308`. Under round-to-nearest, ties-to-even, its expected binary64 word is `7fefffffffffffff`. In this capture the original CLI rejects the document at the conversion. The qualified CLI writes a finite JSON real. Each document gets its own process outcome. A missing value is recorded as a rejection, separate from a difference in two observed words.
+Open [the original input documents](../../jansson-record/docs), [the Linux transcript](../../jansson-record/linux.txt) and [the QNX transcript](../../jansson-record/qnx.txt). Search for `@@RUN 2 appn` and `@@RUN 2 appc`. Record 2 contains `1.7976931348623157e308`. Under round-to-nearest, ties-to-even, its expected binary64 word is `7fefffffffffffff`. In this run, the original CLI rejected the document during number conversion. The adapted CLI wrote the expected finite JSON real. The record reports a separate process outcome for each document. A missing value is recorded as a rejection, separate from a difference in two observed words.
 
-For the same document, inspect `bitsn` and `bitsc`. Each driver invokes `json_loadf`, `json_loads` and `json_loadb`. For accepted objects it reports the stored word, a string from `json_dumps`, and the stream produced by `json_dumpf`. The reviewer decodes every output with an exact-rational reference and checks that the fields following the number survive. Repeat with `1e309`, which must be rejected as numeric overflow. The [registered cases and criteria](qualification.json) cover 44 finite documents and eight rejection controls.
+For the same document, inspect `bitsn` and `bitsc`. Each driver invokes `json_loadf`, `json_loads` and `json_loadb`. For accepted objects it reports the stored word, a string from `json_dumps`, and the stream produced by `json_dumpf`. The verifier checks each output against an exact rational reference and confirms that the fields following the number are preserved. Repeat with `1e309`, which must be rejected as numeric overflow. The [registered cases and criteria](qualification.json) cover 44 finite documents and eight rejection controls.
 
 [Explore two more Jansson experiments](../qnx-impact/README.md). One Jansson program prints a pair of numbers. A separate experiment tests whether a change in a reading triggers a notification.
 
@@ -42,7 +44,7 @@ Two builds using the same toolchain can also compare the four executable SHA-256
 python3 -B workflow.py inspect --input /path/to/unit.c -I /path/to/headers -D FEATURE=1
 ```
 
-The inspector uses the supplied include directories and simple preprocessor definitions. It explains macro, indirect, mixed, ambiguous and incompatible declarations. A trial identifies a source location to measure. The Jansson qualification command accepts only its pinned upstream archive. It does not qualify an arbitrary project or an interposed runtime symbol.
+The inspector uses the supplied include directories and simple preprocessor definitions to analyze the source. It flags macros, indirect calls, mixed or ambiguous bindings, and incompatible declarations. A trial identifies a source location to measure. The Jansson qualification command accepts only its pinned upstream archive. It does not qualify an arbitrary project or an interposed runtime symbol.
 
 The archive includes Jansson's MIT notice. The QNX driver uses a disposable guest overlay, checks the transferred payload hashes and verifies the received transcript. File hashes detect changes relative to the supplied record. They are not independent platform attestations. Measurements here cover x86-64 QEMU, the C locale and the documented finite-value conversion scope. Native handling in other process contexts can differ.
 

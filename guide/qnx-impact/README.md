@@ -1,4 +1,6 @@
-# Two different failures in a number's journey
+# How numerical discrepancies affect output and notifications
+
+<a name="two-different-failures-in-a-numbers-journey"></a>
 
 This optional study uses two upstream programs from the pinned Jansson 2.14 archive. It requires an inspected local archive and never downloads one. Keep Jansson's MIT license and the original source notices with both programs.
 

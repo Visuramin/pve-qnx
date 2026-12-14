@@ -33,7 +33,7 @@ portable profile with a root-relative clang-17 C11 O2 record for every C file,
 simple paths, one configuration and optional trailing libm. Discovery also
 defines `_XOPEN_SOURCE=700` and the QNX compiler defines `_QNX_SOURCE`.
 Recheck preprocessing and behavior under those settings. Omit `--contract` when
-inspecting other builds. A successful host link establishes no target verdict.
+inspecting other builds. Successful host linking does not establish correctness on the QNX target.
 
 ## Your records
 
