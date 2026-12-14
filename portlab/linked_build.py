@@ -143,12 +143,19 @@ def assess(args):
     engine = {n:digest((ROOT / n).read_bytes()) for n in
               ("portlab/intake.py", "portlab/linked.py", "portlab/linked_build.py",
                "portlab/bindings.py", "portlab/target.py", "portlab/discovery_build.py",
+               "portlab/multisite.py", "portlab/project_sites.py", "portlab/source_review.py",
+               "portlab/preview.py", "portlab/discover.py", "portlab/field.py",
                "portlab/project.py", "qualification/exact.h", "LICENSE")}
-    return dict(version=1, platform="QNX 8.0.0 x86pc and Linux x86_64",
+    plan = dict(version=1, platform="QNX 8.0.0 x86pc and Linux x86_64",
                 type="cmake" if args.cmake else "make", configuration=args.configuration,
                 records=[r[0] for r in records], archives=grouped, links=links,
                 target=args.target, sibling=next(n for n in links if n != args.target),
-                files=files, consumer=name, guard=guard, sites=sites, engine=engine)
+                files=files, consumer=name, guard=guard, sites=sites, engine=engine,
+                host_compiler_sha256=intake._compiler_identity())
+    pin = getattr(args, "preview_sha256", None)
+    require(pin is None or pin == digest(pack(plan)),
+            "The source, build or tools differ from the reviewed preview. Run --host-preview again.")
+    return plan
 
 
 def snapshot(root, dst, plan):
@@ -172,6 +179,20 @@ def materialize(original, dst, plan, mask, trace=False):
         require(digest(data) == plan["engine"][src], "Helper changed.")
         with (path.parent / name).open("xb") as f:
             f.write(data)
+
+
+def source_patch(original, updated):
+    """Keep CRLF bytes and mark partial last lines so Git can apply and reverse the patch."""
+    lines = []
+    for name in sorted(inventory(updated)):
+        prev = original / name
+        diff = difflib.diff_bytes(difflib.unified_diff,
+            prev.read_bytes().splitlines(True) if prev.exists() else [],
+            (updated / name).read_bytes().splitlines(True),
+            ("a/" + name).encode() if prev.exists() else b"/dev/null", ("b/" + name).encode())
+        for line in diff:
+            lines.append(line if line.endswith(b"\n") else line + b"\n\\ No newline at end of file\n")
+    return b"".join(lines)
 
 
 def staged(tree, plan):
@@ -236,10 +257,19 @@ def active_check(plan, tree, records, target_name, system, mask, native):
                                 "Provider differs on QNX. Review its conditional branches.")
                     require((site["provider_file"], a) in lines, "Missing provider.")
                 if site["unit"] == i:
-                    for n in [site["line"], *(x["origin"]["line"] for x in site["binding_chain"])]:
-                        pos = site["file"], n
-                        require(base.get(pos) and base[pos] == native["linux", i].get(pos),
-                                "Consumer differs on QNX. Inspect branches and declarations.")
+                    # A matching origin and call alone can hide a target-only
+                    # reassignment, alias escape or different conditional arm.
+                    host = native["linux", i]
+                    first = min(x["declaration"]["line"] for x in site["binding_chain"])
+                    last = site["line"]
+                    positions = {(site["file"], first), (site["file"], last)}
+                    require(all(host.get(pos) for pos in positions),
+                            "Missing consumer declaration or call.")
+                    def region(mapping):
+                        return {k:v for k,v in mapping.items()
+                                if k[0] == site["file"] and first <= k[1] <= last}
+                    require(region(base) == region(host),
+                            "Consumer differs on QNX. Inspect branches, uses and declarations.")
         results[i] = digest(pack(sorted(lines.items())))
     return results
 
@@ -390,30 +420,81 @@ def evaluate(args, stage):
     output = stage/"export"
     materialize(original, output, plan, w)
     require(inventory(output)==builds["a"+str(w)]["source"], "Export differs from measured source.")
-    patch = []
-    for name in sorted(inventory(output)):
-        prev = original/name
-        patch.extend(difflib.diff_bytes(difflib.unified_diff,
-            prev.read_bytes().splitlines(True) if prev.exists() else [], (output/name).read_bytes().splitlines(True),
-            ("a/"+name).encode() if prev.exists() else b"/dev/null", ("b/"+name).encode()))
-    (stage/"changes.patch").write_bytes(b"".join(patch))
+    (stage/"changes.patch").write_bytes(source_patch(original, output))
     return dict(proof, status="ACCEPT", exported=True, files=inventory(output))
+
+
+def host_preview(args):
+    """Link both host targets before and after every proposed edit, without running either."""
+    root = args.root.resolve()
+    intake._output(args.out, root)
+    plan = assess(args)
+    pin = digest(pack(plan))
+    mask = (1 << len(plan["sites"])) - 1
+    native, builds = {}, {}
+    with tempfile.TemporaryDirectory(dir=args.out.parent) as tmp:
+        stage = Path(tmp).resolve() / "preview"
+        stage.mkdir()
+        original, trial = stage / "original", stage / "trial"
+        snapshot(root, original, plan)
+        materialize(original, trial, plan, mask)
+        for tree, bits in ((original, 0), (trial, mask)):
+            records = staged(tree, plan)
+            builds[tree.name] = {}
+            for name in (plan["target"], plan["sibling"]):
+                active = active_check(plan, tree, records, name, "linux", bits, native)
+                with tempfile.TemporaryDirectory() as dest:
+                    build = intake._build(tree, records, plan["archives"], plan["links"][name], Path(dest))
+                builds[tree.name][name] = dict(active=active, build=build)
+        before, after = inventory(original), inventory(trial)
+        modified = sorted(k for k in after if before.get(k) != after[k])
+        patch = source_patch(original, trial)
+        save(stage / "profile.json", plan)
+        save(stage / "builds.json", builds)
+        (stage / "changes.patch").write_bytes(patch)
+        result = dict(status="HOST_PREVIEW", execution="UNMEASURED", approval_issued=False,
+                      exported=False, target=plan["target"], sibling=plan["sibling"],
+                      sibling_active_source_unchanged=True, configuration=plan["configuration"],
+                      profile_sha256=pin, patch_sha256=digest(patch), changed_files=modified,
+                      preview_mask=mask, calls=len(plan["sites"]),
+                      next="Review the all-sites trial. Use --preview-sha256 with the profile digest "
+                           "for measured selection. The winning subset may differ.")
+        save(stage / "preview.json", result)
+        require(before == plan["files"] and digest(pack(assess(args))) == pin,
+                "Source or configuration changed during preview. Review it again.")
+        save(stage / "manifest.json", inventory(stage))
+        publish(stage, args.out)
+    print("HOST_PREVIEW", args.out, "|", len(plan["sites"]), "calls | no application executed")
+    print("Reviewed profile for measurement: --preview-sha256", pin)
+    return 0
 
 
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("root", "base", "selection", "confirmation", "out", "lock", "disk"):
+    for name in ("root", "base", "out"):
         p.add_argument("--"+name, type=Path, required=True)
-    for name in ("configuration","target","confirm-sha256"):
+    for name in ("configuration","target"):
         p.add_argument("--"+name, required=True)
+    for name in ("selection", "confirmation", "lock", "disk"):
+        p.add_argument("--"+name, type=Path)
+    p.add_argument("--confirm-sha256")
+    p.add_argument("--preview-sha256", help="require the reviewed host profile before measuring")
     spec = p.add_mutually_exclusive_group(required=True)
     spec.add_argument("--cmake", type=Path)
     spec.add_argument("--make-log",type=Path)
     p.set_defaults(database=None,link=None)
     p.add_argument("--extra", action="append", default=[], help="reviewed build template or notice, root-relative")
-    p.add_argument("--execute-reviewed", action="store_true", required=True,
-                   help="run reviewed C programs on Linux and isolated QNX guests")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--execute-reviewed", action="store_true",
+                      help="run reviewed C programs on Linux and isolated QNX guests")
+    mode.add_argument("--host-preview", action="store_true",
+                      help="compile and link both Linux targets without executing applications or starting a guest")
     a = p.parse_args(argv)
+    measurement = (a.selection, a.confirmation, a.lock, a.disk, a.confirm_sha256)
+    if a.host_preview and any(v is not None for v in (*measurement, a.preview_sha256)):
+        p.error("Use contracts, profile digests and guest options only with --execute-reviewed.")
+    if a.execute_reviewed and not all(measurement):
+        p.error("Execution requires --selection, --confirmation, --lock, --disk and --confirm-sha256.")
     require(a.root.is_dir() and not a.root.is_symlink(), "Choose a regular project directory.")
     return a
 
@@ -496,7 +577,8 @@ def run_profiles(args):
 
 def main(argv=None):
     try:
-        return run_profiles([parse(argv)])[0]
+        args = parse(argv)
+        return host_preview(args) if args.host_preview else run_profiles([args])[0]
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print("REVIEW:", exc, file=sys.stderr)
         return 13
