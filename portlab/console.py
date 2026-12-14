@@ -273,10 +273,18 @@ def compare(data,plain,traced):
             bad.append(dict(row=i,text=text,words=sub))
         off+=size
         wi+=len(row['words'])
-    return dict(correct=len(rows)-len(bad),total=len(rows),bad=bad,rejected=sum(rejects),
+    result=dict(correct=len(rows)-len(bad),total=len(rows),bad=bad,rejected=sum(rejects),
                 negatives=len(rejects),valid_exit=exits,trace=trace_ok,transcript=plain[0][1]==expected,
                 wrong_words=sum(a!=b for a,b in itertools.zip_longest(words,wanted)),
                 ok=exits and all(rejects) and plain[0][1]==expected and trace_ok and words==wanted and not bad)
+    # A missing measurement can look like a wrong value when slicing the trace.
+    # Keep the diagnostics but never use a broken pair as evidence for an edit.
+    if not (exits and trace_ok and all(rejects) and len(words)==len(wanted)
+            and len(observed)==len(expected.splitlines(True))
+            and plain[0][1].endswith(data['tail'])
+            and plain[0][1].endswith('\n')==expected.endswith('\n')):
+        result['incomplete']=True
+    return result
 
 def adjudicate(table,results,objective='file'):
     require(objective in ('file','code'),'Unknown objective.')
@@ -296,11 +304,15 @@ def adjudicate(table,results,objective='file'):
     first=min(eligible,key=lambda r:r['changes'])
     selected=min(eligible,key=lambda r:(r['changes'],r['code'] if objective=='code' else 0,r['bytes']))
     witnesses=[]
+    if results['a0']['qnx'].get('incomplete') or not results['a0']['linux']['ok']:
+        return dict(status='REVIEW',reason='Check the original Linux result and QNX capture.',options=rows)
     for index,k in enumerate(selected['choice']):
         if not k:continue
         deleted=selected['choice'][:]
         deleted[index]=0
         prior=next(r['id'] for r in rows if r['choice']==deleted)
+        if results[prior]['qnx'].get('incomplete'):
+            return dict(status='REVIEW',reason=f'Incomplete QNX comparison for {prior}. Repeat selection.',options=rows)
         require(results[prior]['qnx']['bad'] and results[prior]['linux']['ok'],
                 'Each chosen edit needs a failing QNX row when removed and a correct Linux comparison.')
         witnesses.append(dict(site=index,without=prior,first=results[prior]['qnx']['bad'][0]))

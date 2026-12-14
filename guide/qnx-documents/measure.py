@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import statistics
 import subprocess
 import sys
@@ -21,15 +22,30 @@ from portlab.target import digest, capture, target
 
 
 def summarize(raw):
-    lines=raw.decode().splitlines()
-    clock=int(lines.pop(0).split()[1])
-    entries=[list(map(int,line.split())) for line in lines]
-    values=[e for e in entries if e[0]==1]
-    require(len(values)==36 and all(x[-1]>0 for x in values),'Expected 18 complete pairs.')
+    lines=raw.decode('ascii').split('\n')
+    require(lines[-1]=='' and re.fullmatch(r'CLOCK [1-9][0-9]{0,8}',lines[0]),
+            'Expected the clock resolution and a complete timing record.')
+    clock=int(lines[0].split()[1])
+    entries=[list(map(int,line.split())) for line in lines[1:-1]]
+    require(all(len(e)==5 and 0<e[4]<2**64 for e in entries),'Invalid process timing.')
+    # Replay the calibration in paired.c before reading any timed pairs.
+    loops=24
+    offset=0
+    while True:
+        warm=entries[offset:offset+2]
+        require(loops<=384 and [x[:4] for x in warm]==[[0,-1,arm,loops] for arm in (0,1)],
+                'Missing or inconsistent warmup.')
+        offset+=2
+        if min(x[4] for x in warm)>=150*clock:
+            break
+        loops*=2
+    values=entries[offset:]
+    require(len(values)==36,'Expected 18 complete pairs.')
     pairs=[]
     for i in range(18):
         a,b=values[i*2:i*2+2]
-        require(a[1:3]==[i,i%2] and b[1:3]==[i,1-i%2] and a[3]==b[3],'Ordering mismatch.')
+        require(a[:4]==[1,i,i%2,loops] and b[:4]==[1,i,1-i%2,loops],
+                'Timing order or calibrated workload changed.')
         native,fixed=(a,b) if i%2==0 else (b,a)
         pairs.append(dict(native_ns=native[-1],trial_ns=fixed[-1],ratio=fixed[-1]/native[-1],
                           processes=native[3]))
@@ -39,7 +55,7 @@ def summarize(raw):
     blocks=[med(ratios[i:i+6]) for i in (0,6,12)]
     return dict(clock_resolution_ns=clock,pairs=pairs,ratios_median=med(ratios),
                 separate_medians_ratio=med(p['trial_ns'] for p in pairs)/med(p['native_ns'] for p in pairs),
-                smallest_ticks=min(x[-1] for x in values)/max(clock,1),
+                smallest_ticks=min(x[-1] for x in values)/clock,
                 blocks=blocks,beats_native=wins,speed_gate=wins>=15 and max(blocks)<=.95,
                 absolute_delta_ns=med(p['trial_ns']-p['native_ns'] for p in pairs),
                 mad=med(abs(x-med(ratios)) for x in ratios),maximum=max(ratios),
@@ -54,23 +70,42 @@ def words(line):
 
 
 def inspect_ipc(raw,rows,expected):
-    lines=raw.decode().splitlines()
+    require(raw.endswith(b'\n'),'Incomplete receiver output.')
+    lines=raw.decode('ascii').split('\n')[:-1]
+    count=len(expected)
+    require(2<=count<=128 and len(rows)==2 and all(len(r)==count for r in rows)
+            and len(lines)==3+2*(count+5),'Wrong receiver record count.')
     pid=lines[0].split()
-    require(pid[0]=='PIDS' and len(set(pid[1:]))==3,'Missing three distinct processes.')
-    frames=[line.split() for line in lines if line.startswith('FRAME ')]
-    controls=[line for line in lines if line.startswith('CONTROL ')]
-    require(len(controls)==10 and len(frames)==2*len(expected) and lines[-1].endswith(' TIMEOUT')
-            and lines[-2].startswith('CLOSED '),'Missing IPC controls.')
-    seq=[0,0]; diff=[0,0]
-    for _,arm,index,changed,*values in frames:
-        s=int(arm); i=int(index)
-        require(seq[s]==i and words(rows[s][i]['stdout'])==values and
-                int(changed)==int(values!=expected[i]),'IPC frame, order or decision mismatch.')
+    require(len(pid)==4 and pid[0]=='PIDS' and len(set(pid[1:]))==3 and
+            all(re.fullmatch('[1-9][0-9]*',p) for p in pid[1:]),'Missing three distinct processes.')
+    # receiver.c, QNX 8 x86-64. The two senders may interleave. Each must
+    # submit its five invalid messages between the first and second rows.
+    # Short, long, duplicate, out of range, nonfinite. Use guest errno values.
+    refusals=[(4,22),(56,22),(48,237),(48,34),(48,33)]
+    seq=[0,0]; diff=[0,0]; controls=[0,0]
+    for line in lines[1:-2]:
+        parts=line.split()
+        if parts[:1]==['CONTROL']:
+            require(len(parts)==4 and parts[1] in pid[2:],'Unknown control sender.')
+            s=pid[2:].index(parts[1])
+            k=controls[s]
+            require(seq[s]==1 and k<len(refusals) and parts[2:]==list(map(str,refusals[k])),
+                    'Wrong IPC control, length, order or error code.')
+            controls[s]+=1
+            continue
+        require(len(parts)==9 and parts[0]=='FRAME' and parts[1] in ('0','1'),'Invalid IPC frame.')
+        _,arm,index,changed,*values=parts
+        s=int(arm); i=seq[s]
+        require(i<count and index==str(i) and (not i or controls[s]==len(refusals))
+                and words(rows[s][i]['stdout'])==values and changed==str(int(values!=expected[i])),
+                'IPC frame, order or decision mismatch.')
         seq[s]+=1
         diff[s]+=int(changed)
-    require(seq==[len(expected)]*2 and lines[-1].split()[1:5]==list(map(str,seq+diff)),
-            'Wrong IPC result count.')
-    return dict(rows_per_sender=seq,changed=diff,controls=len(controls),close=lines[-2],timeout=True)
+    require(seq==[count,count] and controls==[len(refusals)]*2 and
+            re.fullmatch(r'CLOSED [1-9][0-9]*',lines[-2]) and
+            lines[-1].split()==['COMPLETE',*map(str,seq+diff),'TIMEOUT'],
+            'Missing IPC controls, closure or complete result counts.')
+    return dict(rows_per_sender=seq,changed=diff,controls=sum(controls),close=lines[-2],timeout=True)
 
 
 def run(args):
