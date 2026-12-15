@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVE · Where the comparison changes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#102235;font:16px/1.5 system-ui,sans-serif;--muted:#485f73;--line:#c1d1db;--card:white;--good:#006657;--bad:#a54309}
+@media(prefers-color-scheme:dark){body{background:#081422;color:#ecf5ff;--muted:#b1c9da;--line:#40556c;--card:#122539;--good:#60eed3;--bad:#ffc480;color-scheme:dark}}
+main{max-width:1024px;padding:clamp(12px,4vw,42px);margin:auto}header,.row,.tools,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:14px}header,small,label{font-size:13px;color:var(--muted);font-weight:650}
+h1{line-height:1.1;font-size:clamp(26px,5.1vw,46px);letter-spacing:-.04em;margin:24px 0 14px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+select,button{font:600 15px system-ui;cursor:pointer;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+select{width:100%;margin-top:4px}button:hover,select:hover{border-color:var(--good)}
+button:focus-visible,select:focus-visible{outline:3px solid #1582dd;outline-offset:2px}
+section,article{padding:clamp(13px,2.8vw,26px);border:1px solid var(--line);border-radius:14px;background:var(--card)}
+section{background:#0a253d;color:white;border:0}section small{color:#93e4e0}
+#expr{font-size:clamp(17px,3.6vw,33px);margin:10px 0;display:block}
+code{font:550 1em/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+h2{font-size:18px;margin:0}article div{margin-top:10px}strong{color:var(--good)}.miss{color:var(--bad)}
+b{font-size:24px;letter-spacing:-.03em}mark{color:inherit;background:transparent;border-bottom:3px solid currentColor}
+nav{justify-content:flex-start;gap:8px}#next{background:#076354;color:white}
+footer{margin:25px 0 0;color:var(--muted);font-size:14px}summary{cursor:pointer;font-weight:650}details{margin:1em 0}
+@media(max-width:675px){.tools{grid-template-columns:1fr 1fr}.tools label:last-child{grid-column:1/-1}#cards{grid-template-columns:1fr}article div{margin-top:6px}nav button{flex:auto}header{gap:3px}}
+</style>
+<main><header><span>PVE &nbsp; / &nbsp; TinyExpr</span><span>Recorded data · offline</span></header>
+<h1>Would the comparison hold?</h1>
+<div class="tools">
+<label>Study<select id="stage"><option value="choose">Selection</option><option value="verify">Confirmation</option><option value="relay">Receiver set</option></select></label>
+<label>Platform<select id="system"><option value="qnx">QNX 8</option><option value="linux">Linux</option></select></label>
+<label>Case<select id="item"></select></label>
+</div>
+<section><small id="context"></small><code id="expr"></code><div id="ref"></div></section>
+<div id="cards" aria-live="polite"></div>
+<nav><button id="next">Next wrong decision</button><button id="control">Simple control</button><button id="invalid">Invalid input</button></nav>
+<p id="detail"></p>
+<details id="more"><summary>Compare the other approaches</summary><div id="arms"></div></details>
+<footer>First round the literal once to the nearest binary64 value, breaking ties to even. Then compare that value with the integer. Underlining marks hexadecimal digits that differ from the reference. QNX ran in an x86-64 QEMU guest. This report reads a saved experiment. It never starts a guest or approves a patch.</footer>
+</main>
+<script>
+'use strict';
+const [inputs,observations,set,row]=/*ROWS*/null;
+const el=id=>document.getElementById(id),group=el('stage'),item=el('item'),system=el('system');
+const verdict=d=>d===null?'Invalid':d?'True':'False';
+const kind={edge:'Near a limit',invalid:'Invalid expression',control:'Simple control'};
+const names={a:'Original',n:'Span edit',m:'Manual control',b:'Display B',c:'Display C'};
+function draw(){
+ const key=group.value,i=+item.value,r=inputs[key][i],samples=observations[key][system.value];
+ const ok=r.kind!=='invalid',expected=ok?r.decision:null,ipc=key==='relay'&&system.value==='qnx';
+ el('context').textContent=ipc?'QNX receiver · caller records → message → reply':'Expression evaluated by TinyExpr';
+ el('expr').textContent=r.literal+(ok?' '+r.op+' '+r.limit:'');
+ el('ref').textContent=ok?'Expected '+verdict(expected)+'  ·  binary64  '+r.word:'Expected a parse error. Do not compare a value.';
+ function describe(a){
+   const [w,t,d]=samples[a][i],match=d===expected,wordOK=!ok||w===r.word;
+   const digits=ok?[...w].map((c,j)=>c===r.word[j]?c:'<mark>'+c+'</mark>').join(''):'No value';
+   const box=document.createElement('article');
+   box.innerHTML='<h2>'+names[a]+'</h2><div class="row"><small>Printed</small><b></b></div><div class="row"><small>Word</small><code>'+digits+'</code></div><div class="row"><small>'+(ipc?'Receiver':'Result')+'</small><strong class="'+(match?'':'miss')+'">'+verdict(d)+' · '+(match?'expected':'wrong')+'</strong></div>';
+   box.querySelector('b').textContent=ok?t:'Parse error';
+   if(!wordOK)box.querySelector('code').className='miss';
+   return box;
+ }
+ el('cards').replaceChildren(describe('a'),describe('n'));
+ el('more').hidden=key==='relay';
+ el('arms').replaceChildren(...(key==='relay'?[]:['b','c','m'].map(describe)));
+ let desc=!ok?'Both builds reported an error. No numeric result was used.':samples.a[i][2]!==expected?
+ 'Both builds print the same digits. Only the span edit gets the decision right.':samples.a[i][0]!==r.word?
+ 'The original word differs even though the decision agrees. A decision check alone would miss that difference.':'Both builds agree with the reference on this input.';
+ el('detail').textContent=desc+(ipc?' The receiver compared the transmitted word with the limit. Printed digits come from the separate calculator run.':key==='relay'?' This Linux run checks the expression on the same inputs. Only QNX ran the message exchange.':'');
+}
+function go(i){item.value=String(i);draw()}
+function loadSet(i){
+ item.replaceChildren(...inputs[group.value].map(r=>new Option(r.id+' · '+kind[r.kind],r.id)));go(i)
+}
+group.value=set;loadSet(row);group.onchange=()=>loadSet(0);item.onchange=system.onchange=draw;
+el('next').onclick=()=>{
+ const rs=inputs[group.value],orig=observations[group.value][system.value].a;
+ for(let n=1;n<=rs.length;n++){const j=(+item.value+n)%rs.length;if(rs[j].kind==='edge'&&orig[j][2]!==rs[j].decision)return go(j)}
+};
+for(const k of ['control','invalid'])el(k).onclick=()=>go(inputs[group.value].findIndex(r=>r.kind===k));
+</script></html>

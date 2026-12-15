@@ -151,6 +151,18 @@ def _compile(root, base, row, number):
     return record, flags, source
 
 
+def _make_frame(root, text):
+    """Recognize one complete GNU Make -C transcript in the C locale."""
+    lines = text.splitlines()
+    first = re.fullmatch(r"make: Entering directory '(/[^']+)'", lines[0]) if lines else None
+    if first is None:
+        return None, text
+    require(lines[-1] == "make: Leaving directory '" + first[1] + "'",
+            "The Make transcript has no matching final working directory.")
+    folder = root / _inside(root, root, first[1], "dir")
+    return folder, "\n".join(lines[1:-1])
+
+
 def _records(root, cwd, text, cmake=False):
     """Read a transcript as data. No shell, project Makefile or CMake invocation."""
     rows, archives, targets = [], {}, {}
@@ -174,13 +186,21 @@ def _records(root, cwd, text, cmake=False):
             require(not cmake and len(files)==1,"Expected one .c input in a Make compilation.")
             rows.append({"directory":str(cwd),"file":files[0],"arguments":argv})
         else:
-            order, output = [], None
+            order, output, dependency = [], None, None
             i=1
             while i < len(argv):
                 op, value, i = _option(argv,i)
                 if op=="-o":
                     require(output is None,"Repeated link output.")
                     output = _inside(root,cwd,value)
+                elif cmake and op == "-Xlinker":
+                    # CMake 3.31 Unix Makefiles can request an auxiliary linker depfile.
+                    # Never forward this output path to a compiler on the reviewed tree.
+                    require(dependency is None and i < len(argv) and re.fullmatch(
+                        r"--dependency-file=CMakeFiles/[A-Za-z0-9_.+-]+\.dir/link\.d", argv[i]),
+                        "Expected one CMake linker dependency file. Review other linker flags.")
+                    dependency = argv[i]
+                    i += 1
                 elif op=="-lm" or _COMMON.fullmatch(op) or _DIALECT.fullmatch(op):
                     order.append(op)
                 elif op=="-D" and _DEFINE.fullmatch(value):
@@ -190,6 +210,9 @@ def _records(root, cwd, text, cmake=False):
                 else:
                     raise ValueError("Unsupported link argument. Review the recorded link line.")
             require(output and output not in targets, "Supply one unique -o output per recorded target.")
+            require(dependency is None or dependency ==
+                    f"--dependency-file=CMakeFiles/{Path(output).name}.dir/link.d",
+                    "CMake dependency record and executable target differ.")
             targets[output] = order
     return rows, archives, targets
 
@@ -206,7 +229,10 @@ def _load(root, base, args):
         return rows, link.get("archives",{}), link["targets"]
     require(not args.link, "--link is only used with --database.")
     if args.make_log:
-        return _records(root,base,_small(args.make_log).read_text(encoding="utf-8"))
+        folder, text = _make_frame(root, _small(args.make_log).read_text(encoding="utf-8"))
+        require(folder is None or not args.base or folder == base,
+                "The Make working directory conflicts with --base.")
+        return _records(root, folder or base, text)
     build = root/_inside(root,root,str(args.cmake.absolute()),"dir")
     rows = read(_small(build/"compile_commands.json"))
     links = sorted((build/"CMakeFiles").glob("*.dir/link.txt"))

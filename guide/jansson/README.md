@@ -6,6 +6,8 @@ Jansson 2.14 can reject an entire JSON document if a C library conversion report
 
 On QNX OS 8.0.0 in x86-64 QEMU, the original CLI returned the expected value for 24 of 44 valid documents. It returned a different value for 16 and rejected four. **The adapted CLI and all three adapted loading paths passed all 44 valid documents.** Each adapted loader preserved the value through both serializers. Every tested path rejected all four true overflows and all four syntax errors.
 
+An offline `ACCEPT` reports the original decision in the supplied record. It grants no approval to a new build.
+
 Across two runs with the same toolchain, Linux and QNX each reproduced their own output. All eight executable hashes matched across runs. Inspect the published [decision](../../jansson-record/decision.json) and [executable hashes](../../jansson-record/build.json).
 
 ![QNX Jansson CLI on 44 valid documents. Originally 24 correct, 16 wrong values and 4 false rejections. The adapted CLI correctly processed all 44 valid documents and rejected all eight negative controls.](cli-outcomes.png)

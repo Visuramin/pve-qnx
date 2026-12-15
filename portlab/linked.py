@@ -12,7 +12,27 @@ from .numeric_trial import tree_nodes
 from .target import digest
 
 
-def _immutable(body):
+def _bounded_index(index, parameter, count):
+    """Prove a literal, a parameter-selected literal pair or a masked int is in bounds."""
+    def literal(expr):
+        node = sites._bare(expr)
+        return node.get("kind") == "IntegerLiteral" and 0 <= int(node["value"]) < count
+
+    node = sites._bare(index)
+    if literal(node):
+        return True
+    args = node.get("inner", [])
+    if not args or bindings._ref(sites._bare(args[0])) != parameter["id"]:
+        return False
+    if node.get("kind") == "ConditionalOperator" and len(args) == 3:
+        return all(literal(arm) for arm in args[1:])
+    # The right operand is a nonnegative int literal smaller than count.
+    # Masking by it cannot set the sign bit or any bit outside the mask.
+    return (node.get("kind") == "BinaryOperator" and node.get("opcode") == "&"
+            and sites._type(node) == "int" and len(args) == 2 and literal(args[1]))
+
+
+def _immutable(body, parameter):
     """A const local with no intervening statements and one return use."""
     stmts = body.get("inner", [])
     if (len(stmts)!=2 or stmts[0].get("kind")!="DeclStmt" or
@@ -38,7 +58,7 @@ def _immutable(body):
         length=re.fullmatch(r"const [A-Za-z_]\w*\[(\d+)\]",spelling)
         arr,index=result["inner"]
         if (not length or int(length[1])!=len(values) or
-                index.get("kind")!="IntegerLiteral" or not 0<=int(index["value"])<len(values) or
+                not _bounded_index(index,parameter,len(values)) or
                 arr.get("castKind")!="ArrayToPointerDecay" or bindings._ref(arr["inner"][0])!=var["id"]):
             return []
     elif result.get("kind")=="MemberExpr":
@@ -48,7 +68,7 @@ def _immutable(body):
     else:
         return []
     # All slots, including those not selected, must be the same standard
-    # function. A missing element, cast or runtime index is never inferred.
+    # function. A missing element, cast or unbounded index requires review.
     return [bindings._leaf(v) for v in values]
 
 
@@ -65,7 +85,7 @@ def _provider(node, raw, symbols):
                 for n in tree_nodes(node))):
         return
     try:
-        leaves=_immutable(body)
+        leaves=_immutable(body, node["inner"][0])
         if leaves:
             total=True
         else:
@@ -191,7 +211,11 @@ def resolve(units,indexes,target):
                 provider_sha256=by_id[provider]["sha256"],consumer_sha256=unit["sha256"],
                 provider_edge=edge))
     if not result["sites"]:
-        result["reason"]="No proven provider in this target. Inspect consumer and provider declarations."
+        declined = sorted({r["name"] for i in indexes for r in by_id[i]["link_summary"]["requests"]})
+        result["reason"] = ("Review " + ", ".join(declined) +
+            ". Require one matching provider, complete returns and, for tables, bounded indexes "
+            "with every slot bound to strtod." if declined else
+            "No proven consumer. Inspect the local pointer, its initializers and all uses.")
     return result
 
 

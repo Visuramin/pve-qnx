@@ -8,6 +8,7 @@ target distinguished by an explicit integer compile definition.
 import argparse
 import codecs
 import difflib
+from fractions import Fraction
 import os
 from pathlib import Path
 import re
@@ -18,6 +19,7 @@ import tempfile
 
 from . import intake, linked, project, target
 from .build import ROOT
+from .contract import DECIMAL, word
 from .discovery_build import trace_func
 from .discovery_io import TRACE
 from .discover import publish
@@ -39,6 +41,35 @@ def contracts(path):
     inputs = [row["input"] for row in rows]
     require(len(inputs) == len(set(inputs)), "Duplicate input in contract.")
     return rows
+
+
+def separation(selection, confirmation):
+    """Check raw inputs plus complete decimal fields in the linked example's pipe format."""
+    def fields(rows):
+        inputs, names, rationals, words = set(), set(), set(), set()
+        other = 0
+        for row in rows:
+            inputs.add(row["input"])
+            for field in row["input"].split("|"):
+                text = field.strip()
+                if not DECIMAL.fullmatch(text):
+                    other += 1
+                    continue
+                try:
+                    words.add(word(text))
+                except OverflowError as exc:
+                    raise ValueError("A decimal field is outside finite binary64.") from exc
+                names.add(text)
+                rationals.add(Fraction(text))
+        return dict(inputs=inputs, spellings=names, rationals=rationals, binary64=words), other
+    a, left = fields(selection)
+    b, right = fields(confirmation)
+    counts = {}
+    for key in a:
+        require(a[key].isdisjoint(b[key]), "Selection and confirmation overlap in " + key + ".")
+        counts[key] = dict(selection=len(a[key]), confirmation=len(b[key]), shared=0)
+    return dict(counts=counts, nondecimal_fields=dict(selection=left, confirmation=right),
+                scope="Input lines and full decimal fields separated by |. Other fields only checked by line.")
 
 
 def flags(options):
@@ -104,19 +135,27 @@ def inventory(tree):
             for p in tree.rglob("*") if p.is_file()}
 
 
+def cmake_configuration(build):
+    cache = intake._small(build / "CMakeCache.txt").read_text()
+    entries = re.findall(r"^CMAKE_BUILD_TYPE:STRING=(.*)$", cache, re.M)
+    require(len(entries) == 1 and re.fullmatch(r"[A-Za-z0-9_.+-]+", entries[0]),
+            "Require one named CMake build type in the cache.")
+    return entries[0]
+
+
 def assess(args):
     root = args.root.resolve()
     base = root / intake._inside(root, root, str(args.base.absolute()), "dir")
     rows, archives, targets = intake._load(root, base, args)
     if args.cmake:
-        cache = intake._small(args.cmake/"CMakeCache.txt").read_text()
-        require(re.findall(r"^CMAKE_BUILD_TYPE:STRING=(.*)$", cache, re.M) == [args.configuration],
+        require(base == args.cmake.resolve() and cmake_configuration(base) == args.configuration,
                 "Check the generated CMake build type against the requested configuration.")
     require(1 <= len(rows) <= 64, "Expected a small build, at most 64 compilation records.")
     records = [intake._compile(root, base, r, i) for i, r in enumerate(rows, 1)]
     grouped, links = intake._resolve(records, archives, targets)
     require(len(links) == 2 and args.target in links,
-            "Select one of two targets. List records with workflow.py import-project --list.")
+            "Select one of two targets. Recorded targets " + ", ".join(sorted(links)) +
+            ". Inspect the compile definitions with workflow.py import-project --list.")
     require(all(r[0]["recorded"][0] == "clang-17" and not any(
         x.startswith("-g") for x in r[0]["normalized"]) for r in records),
         "Record clang-17 builds without path-dependent debug symbols.")
@@ -130,7 +169,8 @@ def assess(args):
     proof = linked.resolve(units, intake._units(links[args.target], grouped), args.target)
     sites = sorted(proof["sites"], key=lambda s: s["offset"])
     require(1 <= len(sites) <= 6 and len({s["file"] for s in sites}) == 1,
-            "Need 1-6 proven cross-unit calls in one consumer. Review providers and archive order.")
+            "Need 1-6 proven cross-unit calls in one consumer. " +
+            proof.get("reason", "Review providers and archive order."))
     name = sites[0]["file"]
     guard = selector(records, name, links, grouped, args.target)
     for extra in args.extra:
@@ -141,7 +181,7 @@ def assess(args):
     require(not any((root / Path(name).parent / n).exists() for n in ("exact.h", "PVE-LICENSE")),
             "A helper name is already in use.")
     engine = {n:digest((ROOT / n).read_bytes()) for n in
-              ("portlab/intake.py", "portlab/linked.py", "portlab/linked_build.py",
+              ("portlab/intake.py", "portlab/linked.py", "portlab/linked_build.py", "portlab/contract.py",
                "portlab/bindings.py", "portlab/target.py", "portlab/discovery_build.py",
                "portlab/multisite.py", "portlab/project_sites.py", "portlab/source_review.py",
                "portlab/preview.py", "portlab/discover.py", "portlab/field.py",
@@ -297,6 +337,47 @@ def compile_set(plan, original, base, jobs):
     return receipts, programs
 
 
+def check_phase(folder, jobs, batches, receipts, values, plan):
+    """Reconcile saved bytes with this live invocation before any score can be used."""
+    tags = {job[0] for job in jobs}
+    require(len(tags) == len(jobs) and tags == set(receipts), "Incomplete linked builds.")
+    expected = {"guest.log", "guest.serial", "guest.txt", "payload.json", "builds.json", "runs.json"}
+    require((folder/"guest.txt").read_bytes() == b"QNX 8.0.0 x86pc\n" and
+            (folder/"builds.json").read_bytes() == pack(receipts) and
+            (folder/"runs.json").read_bytes() == pack(values), "Changed target, build or execution record.")
+    aliases = read(folder/"payload.json")
+    require(type(aliases) is dict and set(aliases) == tags | set(batches) and
+            all(type(v) is str and re.fullmatch(r"p\d+v\d+", v) for v in aliases.values()) and
+            len(set(aliases.values())) == len(aliases), "Incomplete or duplicate guest payload.")
+    prefixes = set()
+    for label, rows in batches.items():
+        expected.add(label + ".json")
+        require((folder/(label+".json")).read_bytes() == pack(rows), "The saved contract changed.")
+        stdin = digest("".join(row["input"]+"\n" for row in rows).encode())
+        for tag, mask, neighbor, trace in jobs:
+            trial = receipts[tag]
+            require(trial["mask"] == mask and trial["trace"] is trace and
+                    trial["target"] == plan["sibling" if neighbor else "target"] and
+                    set(trial["builds"]) == {"linux","qnx"}, "Changed trial or missing system.")
+            for system, binary in (("linux","host_binary_sha256"), ("qnx","qnx_binary_sha256")):
+                build = trial["builds"][system]
+                code = build["build"]["exit"]
+                require(type(code) is int and code == 0 and build["build"][binary] == build["sha256"],
+                        "Failed build or binary mismatch.")
+                key = system+"-"+label+"-"+tag
+                prefixes.add(key)
+                expected.update({key+".out", key+".err"})
+                entry = values.get(key)
+                require(entry and entry["binary"] == build["sha256"] and entry["input"] == stdin and
+                        type(entry["exit"]) is int and entry["exit"] == 0 and
+                        entry["stdout"] == digest((folder/(key+".out")).read_bytes()) and
+                        entry["stderr"] == digest((folder/(key+".err")).read_bytes()),
+                        "Missing result or changed program, input, exit code or output.")
+    require(set(values) == prefixes and {p.name for p in folder.iterdir()} == expected and
+            all(p.is_file() and not p.is_symlink() for p in folder.iterdir()),
+            "Missing or unexpected phase records.")
+
+
 def execute(args, folder, jobs, original, plan, batches):
     """One fresh guest per stage. Requests are plain stdin text, not shell fragments."""
     folder.mkdir()
@@ -318,9 +399,8 @@ def execute(args, folder, jobs, original, plan, batches):
                 for label, rows in batches.items():
                     if guest:
                         out = target.capture(guest, "./"+alias[tag]+" < "+alias[label]+" 2> err")
-                        err = target.capture(guest, "cat err") if trace else b""
-                        if not trace:
-                            guest("test ! -s err")
+                        guest("test -f err")
+                        err = target.capture(guest, "cat err")
                     else:
                         proc = subprocess.run([file], input=raw[label], cwd=file.parent,
                                               env={"LC_ALL":"C","TZ":"UTC0"},
@@ -328,8 +408,7 @@ def execute(args, folder, jobs, original, plan, batches):
                         out, err = proc.stdout, proc.stderr
                     prefix = system+"-"+label+"-"+tag
                     (folder / (prefix+".out")).write_bytes(out)
-                    if err:
-                        (folder / (prefix+".err")).write_bytes(err)
+                    (folder / (prefix+".err")).write_bytes(err)
                     events = set()
                     if trace:
                         text = err.decode()
@@ -348,12 +427,17 @@ def execute(args, folder, jobs, original, plan, batches):
         measure("linux")
         yield base/"payload", folder, measure
         save(folder/"runs.json", values)
+        check_phase(folder, jobs, batches, receipts, values, plan)
     return values, receipts
 
 
 def choose(scores, n):
     """All binary masks are measured. Never accept an untested deletion."""
-    require(set(scores) == set(range(1 << n)), "Missing production mask.")
+    require(type(n) is int and 1 <= n <= 6 and all(type(k) is int for k in scores)
+            and set(scores) == set(range(1 << n)), "Missing production mask.")
+    require(all(type(wrong) is list and all(type(i) is int and i > 0 for i in wrong)
+                and wrong == sorted(set(wrong)) for wrong in scores.values()),
+            "Each mask requires a complete list of distinct failed row numbers.")
     passing = [m for m, wrong in scores.items() if not wrong]
     if not passing:
         return None
@@ -383,19 +467,19 @@ def evaluate(args, stage):
     errors = scores(search, masks, "select")
     w = choose(errors, n)
     decision = dict(target=plan["target"], configuration=args.configuration, profile=before,
-                    winner=w, search=errors, confirmation_digest=args.confirm_sha256)
+                    winner=w, search=errors, search_sha256=digest(pack(inventory(stage/"search"))),
+                    confirmation_digest=args.confirm_sha256)
     if not w:
         stable()
         return dict(decision, status="KEEP" if w == 0 else "REVIEW", exported=False)
     require(not search["linux-select-a0"]["wrong"], "The original Linux program violates the contract.")
-    lock = dict(decision, search_sha256=digest(pack(inventory(stage/"search"))))
+    lock = dict(decision)
     save(stage/"selection-lock.json", lock)
     stable()
     require(digest(intake._small(args.confirmation).read_bytes()) == args.confirm_sha256,
             "Confirmation contract differs from its independently retained digest.")
     confirmed = contracts(args.confirmation)
-    require(not {r["input"] for r in selection} & {r["input"] for r in confirmed},
-            "Selection and confirmation must be disjoint.")
+    overlap = separation(selection, confirmed)
     removals = [w ^ (1 << j) for j in range(n) if w >> j & 1]
     ms = sorted({0,w,*removals})
     jobs = production(ms)+[("t",w,False,True),("b0",0,True,False),("b1",w,True,False)]
@@ -411,17 +495,44 @@ def evaluate(args, stage):
             require(output("b0")==output("b1"), "Neighboring target changed. Export denied.")
             require(output("t")==output("a"+str(w)), "Trace differs from production. Export denied.")
     proof = dict(decision, confirmation=hold, removals=removals, sibling_preserved=True,
+                 separation=overlap, confirmation_phase_sha256=digest(pack(inventory(stage/"confirm"))),
                  lock=digest(pack(lock)), guest="QNX 8.0.0 x86pc")
     stable()
-    require(read(args.confirmation)==confirmed and digest(pack(inventory(stage/"search")))==lock["search_sha256"]
+    require(digest(intake._small(args.confirmation).read_bytes()) == args.confirm_sha256
+            and read(args.confirmation)==confirmed and digest(pack(inventory(stage/"search")))==lock["search_sha256"]
             and (stage/"selection-lock.json").read_bytes()==pack(lock), "Selection changed after locking.")
     if hold[w] or not hold[0] or not all(errors[i] and hold[i] for i in removals):
         return dict(proof, status="REVIEW", exported=False)
     output = stage/"export"
     materialize(original, output, plan, w)
     require(inventory(output)==builds["a"+str(w)]["source"], "Export differs from measured source.")
-    (stage/"changes.patch").write_bytes(source_patch(original, output))
-    return dict(proof, status="ACCEPT", exported=True, files=inventory(output))
+    patch = source_patch(original, output)
+    (stage/"changes.patch").write_bytes(patch)
+    return dict(proof, status="ACCEPT", exported=True, files=inventory(output), patch_sha256=digest(patch))
+
+
+def check_delivery(stage, profile, decision):
+    """Recheck the live batch after other profiles have finished, before publication."""
+    original = stage / "original"
+    require(digest(pack(profile)) == decision["profile"] and
+            (stage/"profile.json").read_bytes() == pack(profile) and
+            inventory(original) == profile["files"] and
+            digest(pack(inventory(stage/"search"))) == decision["search_sha256"],
+            "The reviewed source, build profile or search changed during the batch.")
+    if "confirmation" in decision:
+        require(digest((stage/"selection-lock.json").read_bytes()) == decision["lock"] and
+                digest(pack(inventory(stage/"confirm"))) == decision["confirmation_phase_sha256"],
+                "Changed confirmation or selection lock.")
+    output = stage / "export"
+    patch = stage / "changes.patch"
+    if decision["status"] == "ACCEPT":
+        require("confirmation" in decision and decision["exported"] and
+                inventory(output) == decision["files"] and digest(patch.read_bytes()) == decision["patch_sha256"]
+                and patch.read_bytes() == source_patch(original, output),
+                "The delivery differs from the measured source or patch.")
+    else:
+        require(not decision["exported"] and not output.exists() and not patch.exists(),
+                "A declined run cannot export a source or patch.")
 
 
 def host_preview(args):
@@ -471,10 +582,11 @@ def host_preview(args):
 
 def parse(argv):
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("root", "base", "out"):
+    for name in ("root", "out"):
         p.add_argument("--"+name, type=Path, required=True)
-    for name in ("configuration","target"):
-        p.add_argument("--"+name, required=True)
+    p.add_argument("--target", required=True)
+    p.add_argument("--base", type=Path, help="required for Make logs without directory markers")
+    p.add_argument("--configuration", help="Make profile name or expected CMake build type")
     for name in ("selection", "confirmation", "lock", "disk"):
         p.add_argument("--"+name, type=Path)
     p.add_argument("--confirm-sha256")
@@ -496,6 +608,18 @@ def parse(argv):
     if a.execute_reviewed and not all(measurement):
         p.error("Execution requires --selection, --confirmation, --lock, --disk and --confirm-sha256.")
     require(a.root.is_dir() and not a.root.is_symlink(), "Choose a regular project directory.")
+    root = a.root.resolve()
+    if a.cmake:
+        build = root / intake._inside(root, root, str(a.cmake.absolute()), "dir")
+        if a.base is None:
+            a.base = build
+        if a.configuration is None:
+            a.configuration = cmake_configuration(build)
+    else:
+        if a.base is None:
+            a.base, _ = intake._make_frame(root, intake._small(a.make_log).read_text(encoding="utf-8"))
+        require(a.base and a.configuration,
+                "Name the Make --configuration and supply --base or a complete make -C log.")
     return a
 
 
@@ -565,7 +689,7 @@ def run_profiles(args):
         codes = []
         for i in sorted(results):
             conf,work,decision = results[i]
-            require(digest(pack(assess(conf)))==decision["profile"], "Target changed while waiting.")
+            check_delivery(work, assess(conf), decision)
             save(work/"decision.json", decision)
             seal = inventory(work)
             save(work/"manifest.json", seal)

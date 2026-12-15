@@ -36,3 +36,7 @@ The mixed-document exercise provides PVE input data and recorded observations of
 ## Optional terminal lab
 
 The [YAJL 2.1.0 upstream tag](https://github.com/lloyd/yajl/tree/2.1.0) is supplied separately by the user. The tested tarball has SHA-256 `3fb73364a5a30efe615046d07e6db9d09fd2b41c763c5f7d3bfb121cd5c5ac5a`. Its archive metadata identifies `a0ecdde0c042b9256170f2f8890dd9451a4240aa`. The preparation tool preserves COPYING and the source notices, including those of Lloyd Hilaiel and Florian Forster, under the [ISC terms](guide/console/YAJL-COPYING.txt). Keep them with any redistributed work. The test uses the original parsing diagnostic and library C sources with a direct C11 link, not the upstream shared-library installation. Retain the full notices for any source context you include when sharing patches. The Jansson exercise uses the previously documented MIT archive and keeps its LICENSE. The QNX SDK and images, CMake and Ubuntu packages are external tools. They are not part of this release.
+
+## TinyExpr calculator study
+
+[TinyExpr](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0) by Lewis Van Winkle is distributed under the [zlib license](https://github.com/codeplea/tinyexpr/blob/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0/LICENSE). Obtain the pinned files separately. This repository includes the experiment and its observations. A locally staged copy retains the supplied license and identifies the altered source. Keep the upstream notice with any copy.

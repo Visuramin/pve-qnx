@@ -22,6 +22,8 @@ Open the new file with JavaScript enabled. Use a new filename if one already exi
 
 ## Follow the evidence
 
+![On QNX 8 in QEMU, the original archive raised 60 false alarms on 104 unchanged records. The selected build raised none. Both flagged all eight deliberate changes and identified all eight invalid messages.](receiver-outcomes.png)
+
 | Step | Original | Selected |
 | --- | ---: | ---: |
 | Selection · mismatched application rows | 28/48 | 0/48 |
@@ -33,6 +35,8 @@ Open the new file with JavaScript enabled. Use a new filename if one already exi
 The selected patch changed all three reads. Removing one edit at a time left 14, 22, or 20 mismatches in the confirmation set. The original and selected Linux programs matched all 120 expected outputs in the receiver exercise. These are deliberately constructed cases. The snapshot comparison is an application example, not a field error rate.
 
 **What crossed the process boundary?** Each uninstrumented program wrote its ordinary output to a file. A [QNX sender](../qnx-cost/receiver.c) read that file and sent the message ID, status and three words. A second process compared the words with the snapshot in the input. It returned its own decision for valid messages and checked invalid frames separately. Both variants rejected a truncated message and timed out on an empty channel.
+
+![A sender reads the archive output file and sends the ID, status and three words. For valid messages the QNX receiver compares those words with its snapshot and replies. Message 0 changes from CHANGED to MATCH.](receiver-path.png)
 
 The independent check derives the nearest binary64 word from each decimal using exact fractions and adjacent values. It compares the receiver trace with the ordinary output and the reference. The [record](record.json) links the phases to the selected diff, the delivered source inventory, and four clean executable digests. The offline check reconstructs the ordinary streams and validates the saved decision counts. It does not recompile, exercise IPC, or issue approval.
 

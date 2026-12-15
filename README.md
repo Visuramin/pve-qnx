@@ -10,11 +10,13 @@ In a YAJL 2.1.0 experiment on QNX, 34 of 48 arrays printed correctly. **25 of th
 
 <a name="try-the-recorded-case"></a>
 
-**Would the value change a decision?** In a [separate QNX archive experiment](guide/decision-path/README.md), an automatically selected patch cleared 60 false alarms on 104 matching snapshots. The receiver still flagged all eight deliberate changes. Explore one message offline with `python3 -B guide/decision-path/check.py --row 0` from this checkout.
+**Would the value change a decision?** In the [TinyExpr calculator](guide/threshold/README.md), every literal in 72 boundary cases printed as expected. The original build gave 16 wrong comparison results on each system. One change to the reader reduced that count to zero. [Try the comparison offline](CODELAB_EN.md#5-follow-a-value-into-another-process).
+
+In a [separate QNX archive experiment](guide/decision-path/README.md), an automatically selected patch cleared 60 false alarms on 104 matching snapshots. The receiver still flagged all eight deliberate changes. Explore one message offline with `python3 -B guide/decision-path/check.py --row 0` from this checkout.
 
 ## Quick start with offline verification
 
-Extract the [measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) for the original YAJL exercise, or use a full checkout of this revision for both exercises. **Keep this page open.** The original ZIP predates the new receiver exercise. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
+**For all three studies**, open the repository root at this revision on GitHub and choose **Code → Download ZIP**. Extract the archive. The [original measured ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) covers the YAJL exercise and predates both receiver studies. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
 
 ```sh
 python3 -B replay/check.py --source
@@ -149,7 +151,7 @@ The adapted Jansson CLI also rejected all eight negative controls. [Inspect docu
 
 **Working with an existing project?** [Inspect a proposed diff](guide/discovery.md), [preserve a neighboring Make or CMake target](guide/linked-build.md) or [check a conversion’s side effects](guide/cformat/profiles/DECIMAL15.md).
 
-**Browse earlier records.** To explore the earlier experiments, run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in that directory.
+**Browse earlier records.** To explore the earlier experiments, run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in that directory. The `approved` folder contains a previously recorded example. Replaying it does not approve a new build.
 
 Run the host test suite with `python3 -B -m unittest discover -s tests -v`. Some tests require Linux and a C toolchain. Passing host tests alone does not establish correctness on the QNX target.
 

@@ -22,10 +22,10 @@ in one shell.
 T=$(mktemp -d)
 cp -r guide/linked-case "$T/meter"
 mkdir "$T/meter/build"
-(cd "$T/meter/build" && make -f ../Makefile PROFILE=Debug) > "$T/make.log"
+LC_ALL=C make -C "$T/meter/build" -f ../Makefile PROFILE=Debug > "$T/make.log"
 printf '1.5|-7.25\nbad|0\n' | "$T/meter/build/recorder"
 printf '1.5|-7.25\nbad|0\n' | "$T/meter/build/monitor"
-python3 -B workflow.py import-project --root "$T/meter" --base "$T/meter/build" \
+python3 -B workflow.py import-project --root "$T/meter" \
   --make-log "$T/make.log" --target build/recorder --linked --out "$T/preview.json"
 python3 -B guide/linked-case/contracts.py Debug "$T/contracts"
 ~~~
@@ -38,8 +38,10 @@ and caller belong to the selected link. The preview has no guest results.
 For CMake, use a fresh copy in a new temporary directory, configure with
 `cmake -G "Unix Makefiles" -S "$T/meter" -B "$T/meter/build" -DCMAKE_C_COMPILER=clang-17 -DCMAKE_BUILD_TYPE=Debug`
 and run `cmake --build "$T/meter/build" --verbose`. Replace
-`--make-log "$T/make.log"` with `--cmake "$T/meter/build"` in both commands.
-The importer requires the real compilation database and link records.
+`--make-log "$T/make.log"` with `--cmake "$T/meter/build"` throughout this guide.
+The importer reads the compilation database and link records. The linked
+runner also reads the configuration from `CMakeCache.txt`. You can omit
+`--configuration Debug` for CMake. An explicit name must match the cache.
 For Release, use a fresh copy, change Debug to Release everywhere and regenerate
 both contracts. The Release tags are 21 and 22.
 
@@ -51,13 +53,18 @@ After creating the Make record in step 1 of the linked build guide, run the foll
 
 ~~~sh
 python3 -B -m portlab.linked_build --host-preview \
-  --root "$T/meter" --base "$T/meter/build" \
+  --root "$T/meter" \
   --make-log "$T/make.log" --target build/recorder --configuration Debug \
   --extra Makefile --extra setup.h.in --extra CMakeLists.txt --extra qnx.cmake \
   --out "$T/host-review"
 ~~~
 
-For a reviewed CMake build, use `--cmake "$T/meter/build"` in place of the Make log option. Use the same configuration and extras for preview and measurement.
+GNU Make prints its working directory at the start and end of this log.
+For a plain list of commands without those lines, supply
+`--base "$T/meter/build"`. Nested or incomplete directory records require
+review. For Make, check the profile name against the flags and generated
+header yourself. The transcript alone cannot prove the name of the profile.
+Use the same configuration and extras for preview and measurement.
 
 Open `preview.json` and `changes.patch`. A `HOST_PREVIEW` result means that the original and trial versions of both programs linked on Linux. The trial includes every eligible linked call in the selected profile. The preprocessor check compares the neighboring program's active source before and after. Runtime behavior remains unmeasured.
 
@@ -78,7 +85,7 @@ and boots two disposable guests. Both programs read one line per sample from
 standard input and emit one line per sample with no diagnostics.
 
 ~~~sh
-python3 -B -m portlab.linked_build --root "$T/meter" --base "$T/meter/build" \
+python3 -B -m portlab.linked_build --root "$T/meter" \
   --make-log "$T/make.log" --target build/recorder --configuration Debug \
   --extra Makefile --extra setup.h.in --extra CMakeLists.txt --extra qnx.cmake \
   --selection "$T/contracts/selection.json" --confirmation "$T/contracts/confirmation.json" \
@@ -102,6 +109,9 @@ refers to the first recorded site. Exit 0 with ACCEPT produces `export`. KEEP
 returns 10 and REVIEW returns 13. A stopped run may report only a reason.
 A wrong confirmation digest, reused input, incomplete output, changed
 monitor output or ambiguous provider must never produce an accepted source tree.
+Each measured run preserves separate `.out` and `.err` files, including empty
+diagnostics. Before scoring a phase, PVE compares these files with the bytes
+captured during that run. Reopening a saved folder cannot issue a new approval.
 
 Only after ACCEPT, rebuild a copy of the export. Avoid changing sealed evidence.
 
@@ -135,6 +145,19 @@ Generated headers are checked as inputs. Add all needed reviewed templates,
 build files and notices with `--extra`. The snapshot only contains the
 inspected dependencies and requested extras. Only the selected profile has
 evidence. Reinspect after any change to the build or application.
+
+An external provider can return a pointer from a fully initialized local
+constant table. Every entry must name the same standard `strtod` declaration.
+For example, with an `int row` parameter and a two-entry table, PVE can
+verify `table[row & 1]` and `table[row ? 0 : 1]`. A bare `table[row]`, a
+missing slot or a second possible function requires review. The provider
+and its argument still execute. Only the later call through the pointer changes.
+
+Keep the selection and confirmation inputs distinct. In this pipe-delimited
+example, PVE checks each complete decimal field across both sets by spelling,
+exact value and binary64 representation. Rewriting `1.0` as `10e-1` does
+not make it independent. For nondecimal text, only whole-line reuse is checked.
+Inspect the separation counts and unrecognized field counts in the decision.
 
 ---
 

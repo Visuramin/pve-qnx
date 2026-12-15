@@ -4,6 +4,7 @@
 
 Start with the task you want to complete. Run commands from the repository root.
 
+- [Check a calculator comparison](threshold/README.md) offline. Generic cursor hints require review. Only the pinned TinyExpr revision supports staging.
 - [Replay the recorded YAJL decision](../replay/README.md) offline.
 - [Preview a change in one C file](source-preview.md) or [import a project](import-project.md) on Linux.
 - [Run a fresh selection and confirmation on QNX](console/README.md) with your own SDK and guest image.
