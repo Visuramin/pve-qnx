@@ -6,7 +6,7 @@
 
 In a YAJL 2.1.0 experiment on QNX, 34 of 48 arrays printed correctly. **25 of those 34 hid at least one wrong value.** With two calls changed, **48 of 48** arrays passed both checks, up from **9 of 48**.
 
-[Start offline](#quick-start-with-offline-verification) · [Codelab](CODELAB_EN.md) · [Demo](https://www.youtube.com/watch?v=EgylMB4dI-E) · [Inspect a C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](CODELAB_EN.md#4-run-on-qnx-8) · [Evidence](#why-check-both-values-and-output) · [Scope](#scope-and-limitations)
+[Start offline](#quick-start-with-offline-verification) · [Codelab](CODELAB_EN.md) · [Demo](https://www.youtube.com/watch?v=M4wObQleLnM) · [Inspect a C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](CODELAB_EN.md#4-run-on-qnx-8) · [Evidence](#why-check-both-values-and-output) · [Scope](#scope-and-limitations)
 
 <a name="try-the-recorded-case"></a>
 
