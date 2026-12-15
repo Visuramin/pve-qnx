@@ -43,6 +43,30 @@ The importer requires the real compilation database and link records.
 For Release, use a fresh copy, change Debug to Release everywhere and regenerate
 both contracts. The Release tags are 21 and 22.
 
+### Preview both linked programs without a guest
+
+Use a reviewed pair of build targets with a shared consumer and a unique provider. This step links four programs using Clang 17 and ar. It runs neither application and starts no guest. You can stop here to inspect the proposed source changes.
+
+After creating the Make record in step 1 of the linked build guide, run the following command from the project root in the same shell.
+
+~~~sh
+python3 -B -m portlab.linked_build --host-preview \
+  --root "$T/meter" --base "$T/meter/build" \
+  --make-log "$T/make.log" --target build/recorder --configuration Debug \
+  --extra Makefile --extra setup.h.in --extra CMakeLists.txt --extra qnx.cmake \
+  --out "$T/host-review"
+~~~
+
+For a reviewed CMake build, use `--cmake "$T/meter/build"` in place of the Make log option. Use the same configuration and extras for preview and measurement.
+
+Open `preview.json` and `changes.patch`. A `HOST_PREVIEW` result means that the original and trial versions of both programs linked on Linux. The trial includes every eligible linked call in the selected profile. The preprocessor check compares the neighboring program's active source before and after. Runtime behavior remains unmeasured.
+
+In `profile.json`, inspect the recorded commands, link order, generated headers, consumer locations, target guard and provider. `builds.json` holds the host build commands and binary digests. The original and trial directories contain the inspected files and any requested extras. Keep the original project unchanged.
+
+Save the printed profile digest separately. Add `--preview-sha256` followed by that digest to the existing `--execute-reviewed` command in step 2. The measurement command checks the current profile against your saved digest before building candidates. The confirmation contract still needs its own independent `--confirm-sha256`. A changed project, host compiler, tracked tool or normalized build profile requires a new review.
+
+Only the measured command can choose a subset and export an accepted tree. Read the final `changes.patch` because that subset may differ from the all-sites preview. Continue using the original project if a check fails.
+
 ## 2. Measure and confirm
 
 Use your own licensed QNX SDP 8 installation and authorized local QNX 8.0

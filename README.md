@@ -10,9 +10,11 @@ In a YAJL 2.1.0 experiment on QNX, 34 of 48 arrays printed correctly. **25 of th
 
 <a name="try-the-recorded-case"></a>
 
+**Would the value change a decision?** In a [separate QNX archive experiment](guide/decision-path/README.md), an automatically selected patch cleared 60 false alarms on 104 matching snapshots. The receiver still flagged all eight deliberate changes. Explore one message offline with `python3 -B guide/decision-path/check.py --row 0` from this checkout.
+
 ## Quick start with offline verification
 
-Extract the [measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) or use a full checkout of that revision. **Keep this page open.** The ZIP contains an earlier guide. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
+Extract the [measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) for the original YAJL exercise, or use a full checkout of this revision for both exercises. **Keep this page open.** The original ZIP predates the new receiver exercise. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
 
 ```sh
 python3 -B replay/check.py --source
@@ -139,7 +141,7 @@ Each row counts either correct results or errors. The inputs and acceptance crit
 | [Decimal formatting](guide/cformat/README.md) · Exact output matches | 228/600 → 600/600 |
 | [QNX IPC](guide/qnx-cost/README.md) · Incorrect receiver decisions | 54/120 → 0/120 |
 
-The YAJL replay checks the first row only. The IPC experiment measured a known patch on 120 historical rows. It did not select the patch. The last two links explain how to repeat earlier studies. Their full raw runs are outside this repository.
+The YAJL replay covers only the first study in the table. The earlier IPC study used a known patch on 120 historical rows. The [automatic selection study](guide/decision-path/README.md) uses separate data. The last two links explain how to repeat earlier studies. Their full raw runs are outside this repository.
 
 These x86-64 QEMU results apply to the recorded inputs. Do not pool the counts as independent observations or extrapolate them to other programs, field error rates, or physical hardware.
 

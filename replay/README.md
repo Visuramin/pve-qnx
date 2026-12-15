@@ -75,8 +75,15 @@ python3 -B replay/check.py --source
 ~~~
 
 The first command displays all 12 combinations. The second additionally
-compares 17 local source and license files with their recorded SHA-256 values
-after normalizing CRLF to LF. Run that one from the full source checkout.
+checks 17 source and license files after normalizing CRLF to LF. Use a complete checkout.
+This revision checks its own [regression record](regression.json). The updated
+controller requires complete traces to justify each edit. Both phases ran
+again on Linux and QNX with the original data. All 96 ordinary and traced
+stream digests match. A clean QNX rebuild of the exported program also
+reproduced both ordinary streams. The new review digests identify the new
+run. The original [measurements](runs.json) and their source digests remain
+unchanged. To inspect the original controller, run the same command in the
+[measured revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678).
 
 [Build records](runs.json) store three choices in this order.
 

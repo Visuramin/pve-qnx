@@ -10,7 +10,7 @@ Choose how far to go, or [explore other projects](#more-labs).
 - **[Step 3 · Inspect](#3-inspect-a-c-file)** — Preview a C edit on x86-64 Linux with Bash, Clang 17, and C development headers. The preview does not run the application.
 - **[Step 4 · Measure](#4-run-on-qnx-8)** — Add the reviewed YAJL archive, QEMU, and a licensed QNX environment to build and run on both systems.
 
-[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) and extract it, or use a complete clone. **Keep this page open.** The ZIP contains an earlier version of this guide. The implementation and measurement records are unchanged. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
+[Download the measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) to follow the original YAJL exercise, or use a full checkout of this revision. **Keep this page open.** The ZIP has an earlier guide. This checkout adds stricter checks on incomplete traces and a [separate controller regression](replay/regression.json). The original YAJL data remain intact. [Watch the offline controls](https://www.youtube.com/watch?v=EgylMB4dI-E&t=119s).
 
 Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 
@@ -335,6 +335,14 @@ In the recorded YAJL result, compare these selected lines from the a9 patch with
 Why leave `src/yajl_tree.c` alone? Run `python3 -B replay/check.py --all` and compare `a9` with `a11`. Both pass all 48 confirmation arrays, so the extra reader edit in `a11` fixes no additional cases here. Extra edits need evidence of a benefit.
 
 ## More labs
+
+**Does a change in the last bit affect another process?** Use a checkout that contains [the archive exercise](guide/decision-path/README.md). Before opening the result, predict how a receiver would classify a supposedly unchanged snapshot if one of three readings differed by one binary64 step.
+
+~~~sh
+python3 -B guide/decision-path/check.py --row 0 --out receiver.html
+~~~
+
+Open the generated HTML file. Compare message 0 with 104 and 112. Why would a program that always answers MATCH fail? Check the three reference words and the saved snapshot before reading the explanation. The recorded QNX programs exchanged numeric words, so this exercise tests a different path from the printed YAJL output.
 
 **Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library was evaluated on a separate input set. Compare the original and adapted builds within the same experiment.
 

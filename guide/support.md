@@ -13,6 +13,8 @@ All recorded target runs here used QNX OS 8.0.0 x86pc in a local x86-64 QEMU gue
 
 **[YAJL 2.1.0 replay](../replay/README.md)** — On QNX, 34 of 48 arrays printed correctly. Of those 34, **25** contained at least one incorrect binary64 value at the formatting call. The patch raised the count passing both checks from 9 to 48. Run `python3 -B replay/check.py --source` to verify the public record and source hashes offline.
 
+**[Archive receiver](decision-path/README.md)** — For the bundled four-unit example, PVE found three reads, checked eight subsets, confirmed the selected patch on 72 separate inputs and rebuilt the delivered source. A separate QNX process checked 120 messages against saved snapshots. The same inputs count only once across repeat runs.
+
 **[Terminal selection](console/README.md)** — PVE tested 12 YAJL candidates on 24 selection arrays and used 48 separate confirmation arrays. The two edits preserved 48/48 Linux results and all eight expected malformed-input responses. [Read the status before confirming](console/README.md#3-select-without-touching-the-source). Supply reviewed upstream source and a bounded contract for direct `strtod` calls and supported standalone `printf` calls with literal `%f` or `%g` formats.
 
 **[Linked programs](linked-build.md)** — A recorder and a monitor share a static library. The monitor must retain its original output on each platform. The reviewed profile covers two targets and 1–6 verified calls across source files in one configuration.
