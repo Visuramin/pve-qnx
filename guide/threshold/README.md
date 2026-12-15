@@ -7,7 +7,9 @@ python3 -B guide/threshold/check.py --row 1 --out threshold.html
 python3 -B guide/threshold/check.py --set relay --row 4
 ~~~
 
-Predict the result of `31426.999999999997 >= 31427` before looking at the bits. Open the file you generated in a browser with JavaScript enabled. The report starts at confirmation case 1. The second command shows a separate receiver case in the terminal. The original calculator prints **31427** and answers **true**. The edited program prints **31427** and answers **false**. Its stored value is one binary64 step below 31427.
+Predict the result of `31426.999999999997 >= 31427` before looking at the bits. Open the file you generated in a browser with JavaScript enabled. The report starts at confirmation case 1. In that case, both builds print **31427**. The original calculator answers **true**. The edited program answers **false** because its stored value is one binary64 step below 31427.
+
+The second command shows receiver case 4 in the terminal. Here the limit is **63220** and the QNX receiver’s reply changes from 1 to 0.
 
 ## Why the answer depends on the contract
 
@@ -39,7 +41,7 @@ Each column counts cases. The same counts occurred on Linux and QNX OS 8.0.0 in 
 
 Select **Receiver set → QNX 8 → case 4**. The original word equals the limit, but the reference lies one step above it. Both programs display 63220. The receiver changes its answer to `<= 63220` from true to false. Try **Simple control** and **Invalid input**.
 
-**Reading an invalid result.** For receiver cases 104–111, both builds report a parse error. The [receiver](relay.c#L83) replies `-1` without comparing a number. The report repeats a note about comparing the word with the limit. That note applies only to valid inputs.
+> **Invalid input · cases 104–111.** Both builds report a parse error. The [QNX receiver](relay.c#L83) replies `-1` without comparing a number. The sentence “The receiver compared the transmitted word with the limit” applies only to valid inputs.
 
 The calculator evaluated each expression. A [separate caller](words.c) used the same library to write the literal's bits or error status to a file. A child read that file and sent the ID, status and word via `MsgSend`. The [QNX receiver](relay.c) used its own limit and operator to compare the word and reply. It never received the expected answer. Short, duplicate, out-of-order and invalid-state messages triggered errors. An empty receive timed out.
 

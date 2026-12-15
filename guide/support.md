@@ -24,7 +24,7 @@ All recorded target runs here used QNX OS 8.0.0 x86pc in a local x86-64 QEMU gue
 
 **[Single-call receipt](cformat/profiles/DECIMAL15.md)** — This opt-in API compares a native `strtod` result with a corrected value and retains the error status and floating-point flags from the same call. The caller decides how to handle a native range error alongside a corrected finite value.
 
-**[Discovery and confirmation](discovery.md)** — The four-unit archive checker improved from 38/48 to 48/48 in selection and from 61/96 to 96/96 on reserved rows. The Jansson CLI improved from 20/38 to 38/38 and from 23/32 to 32/32, respectively. `workflow.py`, `portlab/discover.py` and `discovery_*.py` cover one reviewed local C11 profile and select decimal calls without user-supplied sites.
+**[Discovery and confirmation](discovery.md)** — The four-unit archive checker improved from 38/48 to 48/48 in selection and from 61/96 to 96/96 on reserved rows. The Jansson CLI improved from 20/38 to 38/38 and from 23/32 to 32/32, respectively. The bundled discovery capture covers the archive checker. For this Jansson trial, the repository provides inputs and expected results, so the two baseline counts require a separate run to reproduce. `workflow.py`, `portlab/discover.py` and `discovery_*.py` cover one reviewed local C11 profile and select decimal calls without user-supplied sites.
 
 **[Import](import-project.md)** — `portlab/intake.py` reads recorded commands, lists configurations and links on the host. It does not run arbitrary builds. Successful import alone cannot establish eligibility for QNX execution.
 

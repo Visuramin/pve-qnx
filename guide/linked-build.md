@@ -143,7 +143,9 @@ Use two links, one shared consumer, a distinct numeric target definition,
 1–6 verified cross-unit calls, unambiguous providers, stable Clang 17 recipes
 without debug symbols and a C-locale nearest-rounding conversion. Each batch
 contains 1–512 unique printable ASCII input lines and exact expected lines,
-each up to 512 bytes. Use the matching target configuration for every rebuild.
+each up to 512 bytes. For the [sample meter](linked-case/meter.c#L25-L26),
+limit each input to 510 bytes so the line feed and terminating null byte
+fit in its 512-byte buffer. Use the matching target configuration for every rebuild.
 Generated headers are checked as inputs. Add all needed reviewed templates,
 build files and notices with `--extra`. The snapshot only contains the
 inspected dependencies and requested extras. Only the selected profile has

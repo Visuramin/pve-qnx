@@ -15,7 +15,7 @@ python3 -B workflow.py project replay --record variants/partial --out two-reader
 python3 -B workflow.py project replay --record variants/controls --out controls-only
 ```
 
-Open `project-review/evidence.html` locally or [view the recorded comparison for case 82](../../guide/archive-comparison.png). Search for `481.38859531109` and inspect case 82. The three words each moved by one representable step. Compare the last digits, the label and the expected line. In **Source & diff**, find the calls in [the combined patch](record/project.patch). In **Receipt**, compare the executable identities with [the build record](record/build.json). Restore reconstructs two captures using shared bytes and verifies their hashes. Replay checks the recordings without running the C programs.
+Open `project-review/evidence.html` locally, search for `481.38859531109` and select case 82. The [screenshot of case 82](../../guide/archive-comparison.png) shows the same comparison. The three words each moved by one representable step. Compare the last digits, the label and the expected line. In **Source & diff**, find the calls in [the combined patch](record/project.patch). In **Receipt**, compare the executable identities with [the build record](record/build.json). Restore reconstructs two captures using shared bytes and verifies their hashes. Replay checks the recordings without running the C programs.
 
 <details>
 <summary>Case 82 · Read the QNX words as text</summary>
