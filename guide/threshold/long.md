@@ -14,7 +14,11 @@ From a full checkout, run Python 3.11 or later. On Windows use `py -3` with a co
 python3 -B guide/threshold/long_replay.py
 ~~~
 
-The [record](long_results.json) contains the extracted observations and build identifiers. The script checks the record and relevant source digests, regenerates each input, and computes a reference from exact fractions. Each literal has a separate comparison expression. The original REPL printed both lines. A [second client](long_words.c) captured their binary64 words, error numbers and floating-point flags.
+The replay prints totals for two sets. The opening example with trailing zeros is a separate illustration. For a recorded case, open [the observations](long_results.json) and look at index 6 (the seventh row) in `boundary → qnx → span → observations`. Compare the same row under `longspan`.
+
+The 801-digit input rounds to 157 in binary64. The earlier edit printed `-nan` and answered false for `value <= 157`. The optional edit printed `157` and answered true. Both rows still record the same floating-point flags.
+
+The script checks the record and source digests, regenerates each input and computes a reference from exact fractions. Each literal has a separate comparison expression. The original REPL printed both lines. A [second client](long_words.c) captured their binary64 words, error numbers and floating-point flags.
 
 | Set and build | Wrong values | Wrong printed literals | Wrong comparisons |
 | --- | ---: | ---: | ---: |

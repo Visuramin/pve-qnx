@@ -46,9 +46,11 @@ inspecting other builds. Successful host linking does not establish correctness 
 * Use `--database` plus `--link`, or use `--make-log` with one plain compiler,
   archive or link command per line. The Make transcript must include the
   target link command and every input object. Select its exact `-o` name.
-* For existing CMake Makefile exports, `--cmake BUILD` expects
-  `compile_commands.json` and top-level `CMakeFiles/*.dir/link.txt` with paths
-  relative to BUILD. This reader was tested with reconstructed CMake metadata.
+* For CMake Makefile exports, `--cmake BUILD` reads `BUILD/compile_commands.json`.
+  It looks for `CMakeFiles/*.dir/link.txt` in `BUILD` and in the compiler working
+  directories recorded under it. A relative `output` field starts at `BUILD`.
+  A relative `-o` argument starts at the compiler’s working directory.
+  Both must identify the same object. Tests used reconstructed CMake metadata.
   For other generators, provide the database and explicit ordered links.
 * The importer keeps recorded optimization and language options, simple
   definitions and undefinitions, project `-I`, `-iquote`, `-isystem` and separate

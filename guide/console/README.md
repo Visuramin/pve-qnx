@@ -34,8 +34,8 @@ For the optional second project, finish the YAJL exercise first. Start again wit
 
 The build file lists all source files, ordered C11/O2 compiler arguments, link order and optional libm. Keep it beside the source directory. For your own program, use the same project schema. Supply the expected behavior and let PVE choose the edits.
 
-- **Valid inputs** run one line at a time in a **single batch process**. For each row, provide the exact `stdout` fragment and the ordered list of expected binary64 words at supported formatting calls. Include any trailing prompt in `tail`.
-- **Negative controls** run separately. Provide `input`, `stdout`, `stderr` and `exit` for each rejected input. The YAJL diagnostic can report malformed JSON on `stderr` and still exit with status zero. Checking the exit code alone would miss the error.
+- **Valid inputs** run in one process. For each line, provide the exact `stdout` fragment and at least one expected binary64 word in display order. Include any final prompt in `tail`. Both builds must exit with status zero and print the expected output. The ordinary build must leave `stderr` empty. The traced build may write only `@pve6` records there.
+- **Negative controls** run separately. Specify `input`, `stdout`, `stderr` and `exit` for each case. Both builds must match that response exactly. Choose inputs that fail before the first traced display call. The YAJL diagnostic reports malformed JSON on `stderr` but can still exit with status zero.
 
 Run the program with no arguments or with `-m`. Review each case file against these limits.
 
@@ -104,7 +104,7 @@ python3 -B -m portlab.console verify-delivery --selection "$T/search" \
 
 Expect `OFFLINE_RECHECK`, `"delivery_intact": true` and `"approval_issued": false`. The verifier checks both locked reviews, disjoint input and binary64 sets, the selected candidate and every delivered source byte. It does not start a guest or issue a fresh approval. Reusing the first data, changing one reviewed file, passing the wrong pin or choosing an existing destination must stop the workflow.
 
-On `ACCEPT`, the measured files are under `$T/check/delivery/source`. Keep `delivery/decision.json` with them. Build the delivered files in a separate directory using the compiler argument arrays and link array stored under the winning key in `builds.json`. Run only reviewed recipes. The original path remains untouched. To revert, rebuild the original tree using the `a0` recipe. You do not need to apply a reverse patch to user files.
+On `ACCEPT`, keep `$T/check/delivery/source` with `$T/check/delivery/decision.json`. [Rebuild each platform in its own copy](../../CODELAB_EN.md#rebuild-without-changing-the-reviewed-files) and compare the resulting binary with its recorded digest. For the original, use a fresh copy of the original tree and the `a0` recipe. Compiling in the reviewed tree would add files to its inventory.
 
 ## What the two display methods do
 

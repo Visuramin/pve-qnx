@@ -59,7 +59,7 @@ Before a live run, compare your image with the [target runner](../portlab/target
 | Identity | `uname -srm` prints exactly `QNX 8.0.0 x86pc`. A different identity stops the run before transfer. |
 | Transfer | QEMU attaches a second IDE drive. The guest needs a DOS filesystem driver and permission to mount `/dev/hd1t6` read-only at `/tmp/pve-in`. |
 | Workspace | The runner creates `/tmp/pve-in` and `/data/pve`. Both must be new. Their parent directories must be writable. Programs run from `/data/pve`. |
-| Utilities | Provide `uname`, `mkdir`, `mount`, `cp`, `chmod`, `base64`, `wc` and `openssl` with SHA-256 support. |
+| Utilities | Provide `sh` with `printf` and `echo`, plus `uname`, `mkdir`, `mount`, `cp`, `chmod`, `cat`, `rm`, `base64`, `wc` and `openssl` with SHA-256 support. |
 
 If either directory already exists, preserve its contents and use a clean compatible guest image. The runner creates the directories and mounts the drive itself.
 

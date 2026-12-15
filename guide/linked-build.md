@@ -78,8 +78,10 @@ Only the measured command can choose a subset and export an accepted tree. Read 
 
 Use your own licensed QNX SDP 8 installation and authorized local QNX 8.0
 x86-64 guest with the prerequisites in the main guide. Source the SDP environment.
-Set `DISK` to the approved raw image, `LOCK` to a dedicated shared guest lock
-outside both trees and `PIN` to the confirmation digest printed in step 1.
+Set `DISK` to the approved raw image and `PIN` to the confirmation digest printed in step 1.
+For `LOCK`, use the same dedicated path for every runner sharing this guest.
+Choose an existing directory outside the source and output trees. The lock file itself
+may be absent or an empty regular file. A symbolic link is rejected.
 Keep that digest independently. This step executes the reviewed C code locally
 and boots two disposable guests. Both programs read one line per sample from
 standard input and emit one line per sample with no diagnostics.

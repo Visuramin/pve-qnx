@@ -20,6 +20,8 @@ Choose an unused filename and open the generated file with JavaScript enabled. T
 
 **What happened.** In message 0, each original word was one representable step from the reference. Only the selected build matched the snapshot. In message 104, both builds raised the intended alert. Both identified message 112 as invalid.
 
+**Why does the replay say `60 unchanged`?** It compares all 120 replies across builds. Of the 104 unchanged snapshots, 44 already matched and 60 triggered false alarms. The patch corrected those 60 alarms. The other 60 replies stayed the same across builds — 44 matches, eight alerts for deliberate changes and eight invalid messages.
+
 ## Follow the evidence
 
 ![On QNX 8 in QEMU, the original archive raised 60 false alarms on 104 unchanged records. The selected build raised none. Both flagged all eight deliberate changes and identified all eight invalid messages.](receiver-outcomes.png)

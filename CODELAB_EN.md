@@ -204,7 +204,7 @@ Check that `&end` stays in place so the meter can still inspect the unit suffix.
 
 **Stop at `PLAN`.** The ` mm` suffix prevents the numeric separation check needed for approval. That is why you see `Partial numeric coverage` even when the snapshot matches.
 
-In a [separate recorded test of this reader](examples/reading/README.md), the original QNX build classified `384.941 mm` as `HIGH`. The adapted build returned `IN`, as required by the inclusive limit. Step 4 uses a different program.
+In a [separate recorded test of this reader](examples/reading/README.md), the original QNX build classified `384.941 mm` as `HIGH`. The adapted build returned `IN`, as required by the inclusive limit. Step 4 uses a different program. To continue offline, [follow a value into a second process](#5-follow-a-value-into-another-process).
 
 ### Inspect your own reader
 
@@ -270,7 +270,10 @@ Expect two possible readers and one display. Two choices per reader and three di
 
 Use `$T/app/build.json` as a template beside your source directory. Declare the source inventory, ordered compiler arguments, link order and libraries. The build file supplies no repair locations. The [preparation code](guide/console/projects.py) and [case generator](guide/console/cases.py) show the exact schemas.
 
-Use the `terminal6-v1` profile, with `argv` set to `[]` or `["-m"]`. Each valid row has a single-line `input`, an exact `stdout` fragment and an ordered `words` array. Encode each finite binary64 value as 16 lowercase hexadecimal digits. Put the final prompt or suffix in `tail`. Each negative entry supplies `input`, `stdout`, nonempty `stderr` and an integer `exit` from 0 to 125. Include both kinds of case. Prepare distinct selection and confirmation sets before choosing a solution.
+Use `terminal6-v1` with `argv` set to `[]` or `["-m"]`. Prepare separate selection and confirmation sets. Include both kinds of input in each set.
+
+- **Valid batch.** Give each row a single-line `input`, its exact `stdout` fragment and one or more entries in `words`. List the finite binary64 values in display order, each as 16 lowercase hexadecimal digits. Put the final prompt or suffix in `tail`. The batch must exit with status zero. The ordinary build must leave `stderr` empty. Only `@pve6` records may appear there in the traced build.
+- **Negative controls.** Run each input separately. Both builds must produce the specified `stdout`, nonempty `stderr` and integer `exit` status from 0 to 125. Choose inputs that fail before the first traced display call so a trace cannot alter the error response.
 
 This profile recognizes direct standard `strtod` calls and standalone literal `%f` or `%g` statements such as `printf("double: %g\n", value);` with a single `double`. Use the C locale, finite binary64, nearest-even rounding and masked traps. The caller must ignore the display call’s return value and floating-point flags. Dynamic formats, arbitrary command lines and programs requiring identical side effects across independent conversions need separate review. See the [terminal contract](guide/console/README.md) and [optional single-call API](guide/cformat/profiles/DECIMAL15.md).
 
@@ -330,9 +333,13 @@ If `a9` won, open `$T/check/a9.diff`. Compare the recorded finalists. Both `a5` 
 - `ACCEPT` — Keep `$T/check/delivery/source` with `$T/check/delivery/decision.json`.
 - `OFFLINE_RECHECK` — Inspect integrity of an existing record. No new decision is issued.
 
-For a separate rebuild, copy `$T/check/delivery/source` to an empty working directory. Inspect the compiler and link arrays under the winning key in `$T/check/builds.json`. Rebuild from the copy with the same toolchain and reviewed arguments in the recorded order. Run the newly built program on the confirmation cases and compare standard output, standard error, and exit status. A clean transcript alone cannot confirm the binary64 words.
+### Rebuild without changing the reviewed files
 
-For recovery, rebuild the untouched `$T/app/parser` using the `a0` recipe. No reverse patch to your working files is required. Keep the evidence and digests you need, then discard only temporary working copies you created. Choose a fresh output path for another run.
+1. For each platform, start in a fresh copy of `$T/check/delivery/source`. Compiling creates object files and an `application` binary in the working directory.
+2. In `$T/check/builds.json`, find the selected candidate, then `linux` or `qnx`. Review the commands before running them. With the recorded toolchain, run each `objects` entry’s `argv` in order, followed by `link`. Compare the SHA-256 of `application` with `binary` for that platform.
+3. On the corresponding system, run the YAJL diagnostic with `-m`. Send the valid confirmation rows in one batch and run each malformed input separately. Compare both output streams and the exit status. A matching transcript alone cannot confirm the binary64 words.
+
+To recover the original, repeat the build in a fresh copy of `$T/app/parser` using the `a0` entry. Keep your evidence and digests. Choose an unused output path for another run.
 
 ### Review the two calls
 
@@ -381,7 +388,7 @@ Answer from your results before opening the notes.
 </details>
 
 ## More labs
-**Can adding one zero change a comparison?** Try the [long decimal exercise](guide/threshold/long.md). Predict what happens to `1.` followed by 800 zeros. From this full checkout, run `python3 -B guide/threshold/long_replay.py` and compare the earlier span edit with the optional replacement. Both sets should report zero wrong comparisons for the replacement. Check why that result still leaves error flags for the caller to review.
+**Can a long decimal change a decision?** In the [long decimal exercise](guide/threshold/long.md), boundary case 6 rounds to 157 in binary64. Predict the result of `value <= 157`. Run `python3 -B guide/threshold/long_replay.py` for the two sets of totals. The optional replacement should report zero wrong comparisons in both sets. Inspect the individual record in the guide. What would a caller learn from the floating-point flags alone?
 
 
 **Can a one-step difference trigger an alert in another process?** Use a checkout that contains [the archive exercise](guide/decision-path/README.md). Before opening the result, predict how a receiver would classify a supposedly unchanged snapshot if one of three readings differed by one binary64 step.
@@ -391,6 +398,8 @@ python3 -B guide/decision-path/check.py --row 0 --out receiver.html
 ~~~
 
 Open the generated HTML file. Compare message 0 with 104 and 112. Why would a program that always answers MATCH fail? Check the three reference words and the saved snapshot before reading the explanation. In message 0, the reply changes from `CHANGED` to `MATCH`. Both builds report `CHANGED` for message 104 and `INVALID` for 112. The QNX receiver compared three words for each valid message. It skipped the comparison for invalid input.
+
+**Two counts to distinguish.** The terminal’s `60 unchanged` counts replies that stayed the same across builds. The 104 unchanged snapshots are the inputs used to count false alarms. [See how the 120 replies break down](guide/decision-path/README.md#inspect-one-decision-offline).
 
 **Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. The `approved` directory holds an earlier example. This review issues no new approval. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library was evaluated on a separate input set. Compare the original and adapted builds within the same experiment.
 
