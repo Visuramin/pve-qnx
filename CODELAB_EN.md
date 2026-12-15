@@ -11,7 +11,11 @@ Choose how far to go, or [explore other projects](#more-labs).
 - **[Step 4 · Measure](#4-run-on-qnx-8)** — Add the reviewed YAJL archive, QEMU, and a licensed QNX environment to build and run on both systems.
 - **[Step 5 · Trace a decision](#5-follow-a-value-into-another-process)** — Use Python to replay a recorded QNX receiver decision. You can skip steps 3 and 4 for this exercise.
 
-**For all five steps**, choose **Code → Download ZIP** at the repository root for this revision and extract it. If you use the [original measured ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip), stop after step 4. It contains an earlier guide. Keep this page open. This checkout adds stricter checks on incomplete traces and a [separate controller regression](replay/regression.json). The original YAJL data remain intact. [Watch the YAJL walkthrough](https://www.youtube.com/watch?v=M4wObQleLnM&t=13s).
+**For all five steps**, open the repository root at this revision, choose **Code → Download ZIP** and extract the archive. This revision preserves the original YAJL measurements, adds stricter checks for incomplete traces and includes a [separate controller regression](replay/regression.json).
+
+**Using the [original measured ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip)?** Follow the guide bundled with that archive. It predates the `--for-profile` check in step 3 and the receiver exercise in step 5.
+
+[Watch the YAJL walkthrough](https://www.youtube.com/watch?v=M4wObQleLnM&t=13s).
 
 Open a terminal at the repository root, beside `workflow.py`. Run `python3 --version` (`py -3 --version` on Windows) and check for Python 3.11 or later. On Windows, replace `python3` with `py -3` throughout the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 

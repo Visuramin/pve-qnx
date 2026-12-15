@@ -12,7 +12,7 @@ Use a full checkout of this revision and Python 3.11 or later. Start in the repo
 python3 -B guide/decision-path/check.py --row 0 --out receiver.html
 ~~~
 
-Open the new file with JavaScript enabled. Use a new filename if one already exists. The terminal alone also works. Omit `--out receiver.html` to inspect one message.
+Choose an unused filename and open the generated file with JavaScript enabled. The HTML report opens at message 0. To follow the same steps in the terminal, omit `--out receiver.html` and run the command three times with `--row 0`, `--row 104` and `--row 112` in turn.
 
 1. Compare the last hexadecimal digit of each word in message **0**. Does the snapshot match the original reading or the independent reference?
 2. Choose **Deliberate change** (ID 104). Would an implementation that always answers MATCH pass?
@@ -36,7 +36,7 @@ The selected patch changed all three reads. Removing one edit at a time left 14,
 
 **What crossed the process boundary?** Each uninstrumented program wrote its ordinary output to a file. A [QNX sender](../qnx-cost/receiver.c) read that file and sent the message ID, status and three words. For each valid message, a second process compared the words with its own snapshot and returned its decision. For invalid input, it checked that all three words were zero before replying `INVALID`. Both variants rejected a truncated message and timed out on an empty channel.
 
-![A sender reads the archive output file and sends the ID, status and three words. For valid messages the QNX receiver compares those words with its snapshot and replies. Message 0 changes from CHANGED to MATCH.](receiver-path.png)
+![A sender reads the archive output file and sends the ID, status and three words. For valid messages the QNX receiver compares those words with its snapshot and replies. For message 0, the last bytes change from 15, 15 and 71 to 14, 14 and 72 in hexadecimal. The reply changes from CHANGED to MATCH.](receiver-path.png)
 
 The independent check derives the nearest binary64 word from each decimal using exact fractions and adjacent values. It compares the receiver trace with the ordinary output and the reference. The [record](record.json) links the phases to the selected diff, the delivered source inventory, and four clean executable digests. The offline check reconstructs the ordinary streams and validates the saved decision counts. It does not recompile, exercise IPC, or issue approval.
 

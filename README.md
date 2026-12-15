@@ -56,6 +56,8 @@ QNX        -263466  c11014a9ffffffff
 Reference  -263466  c11014aa00000000
 ~~~
 
+The screenshot shows the earlier viewer. The current report adds **Next hidden mismatch** and uses the same recorded values.
+
 ![Recorded report for array 1, second value. QNX and the reference show -263466 with different binary64 words. The original passes both checks on 9 of 48 arrays.](replay/array-one.png)
 
 </details>

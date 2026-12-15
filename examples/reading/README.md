@@ -25,7 +25,9 @@ On QNX OS 8.0.0 in x86-64 QEMU, the generated trial moved both boundary readings
 
 Correct classifications with matching words rose from **8/10 to 10/10**. Both QNX builds rejected **5/5** invalid readings.
 
-Both Linux builds matched all ten valid inputs and rejected all five controls. On each system, the original and trial agreed on consumed lengths and errno for all 15 lines. For rejected readings, the reader ignores the stored word. The controls exercise overflow, wrong or incomplete units, extra text and missing digits.
+Both Linux builds matched all ten valid inputs and rejected all five controls. On each system, the original and trial agreed on consumed lengths and `errno` for all 15 lines. The controls cover overflow, wrong or incomplete units, extra text and missing digits.
+
+**Does the stored value matter for a rejected reading?** Compare line 12 in the [original](record/qnx-native.txt#L12) and [adapted](record/qnx-trial.txt#L12) QNX captures. Both reject `384.941 cm` because the unit is wrong. The reader prints the stored word even on rejection. The checker ignores that word for invalid input.
 
 ## Generate the trial and compare it yourself
 

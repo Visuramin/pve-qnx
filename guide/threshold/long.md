@@ -31,7 +31,7 @@ Linux and a QNX OS 8.0.0 x86-64 guest in QEMU gave the same counts. The first se
 
 ## Build an isolated trial
 
-Use x86-64 Linux, Python 3.11+, Clang 17, C11 headers and libm. Set `SOURCE` to your own checkout of [TinyExpr ba2e32bb](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0) under its zlib license. Keep the original LF bytes of `repl.c`, `tinyexpr.c`, `tinyexpr.h` and `LICENSE`. The [four pinned hashes](../../portlab/span.py) are checked before staging. The trial includes both licenses and marks the altered source. No TinyExpr source is included with this exercise.
+Use x86-64 Linux, Python 3.11+, Clang 17, C11 headers and libm. Set `SOURCE` to your own checkout of [TinyExpr ba2e32bb](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0) under its zlib license. Keep the original LF bytes of `repl.c`, `tinyexpr.c`, `tinyexpr.h` and `LICENSE`. The [four pinned hashes](../../portlab/span.py) are checked before staging. The trial includes both licenses and marks the altered source. The [inspection snapshot](../../qualification/upstream/tinyexpr/) omits `repl.c`, so use the full pinned checkout for this trial.
 
 ~~~sh
 T=$(mktemp -d)

@@ -27,13 +27,14 @@ The confirmation set has 192 distinct real values. One real occurs twice in each
 Use this only for a program expected to preserve a complete JSON document. Review every assumption. A converter that intentionally rounds, filters or renames fields needs its own contract.
 
 ```sh
-python3 -B -c "from pathlib import Path; Path('sample.ndjson').write_text('[1.25, -0.0, 7]\n', encoding='ascii')"
-python3 -B -m portlab.roundtrip sample.ndjson --out draft
-python3 -B -m portlab.roundtrip sample.ndjson --generate 20 --compare-to draft --out other
-python3 -B -m portlab.roundtrip other --check
+T=$(mktemp -d)
+printf '%s\n' '[1.25, -0.0, 7]' > "$T/sample.ndjson"
+python3 -B -m portlab.roundtrip "$T/sample.ndjson" --out "$T/draft"
+python3 -B -m portlab.roundtrip "$T/sample.ndjson" --generate 20 --compare-to "$T/draft" --out "$T/other"
+python3 -B -m portlab.roundtrip "$T/other" --check
 ```
 
-Inspect `index.json` for field pointers, exact words, the seed, chunk order and hashes. Each `cases-0000.json` is a case file. Supply `--kind json-tree` to the guide when importing an application. The generator varies decimal values, preserves integer metadata and repeats equal tokens within a document. Generated values may exceed a business limit. Check them before use. Use a fresh, separate process to prepare independent acceptance data and freeze its digest before selecting a patch. Batches are verified separately. No automatic approval spans multiple batches.
+Inspect `$T/draft/index.json` for field pointers, exact words, the seed, chunk order and hashes. Each `cases-0000.json` is a case file. Supply `--kind json-tree` to the guide when importing an application. The generator varies decimal values, preserves integer metadata and repeats equal tokens within a document. Generated values may exceed a business limit. Check them before use. Use a fresh, separate process to prepare independent acceptance data and freeze its digest before selecting a patch. Batches are verified separately. No automatic approval spans multiple batches.
 
 ## Fresh nested CLI exercise
 
@@ -50,11 +51,12 @@ Review the calls and patch. The first execution should return 11, meaning PROPOS
 python3 -B workflow.py discover --build nested-input/documents-build.json --io nested-input/documents-io.json --cases nested-input/documents-cases.json --disk "$PVE_DISK" --execute-reviewed --out nested-search
 ```
 
-To reproduce the published input set, prepare `nested-confirm.json` with the following command. These values are now visible, so a repeated test cannot establish new independence. Set `PIN` to the exact selection seal retained from your own run.
+To reproduce the published input set, prepare `nested-confirm.json` in a fresh temporary directory. These values are now visible, so a repeated test cannot establish new independence. Set `PIN` to the exact selection seal retained from your own run.
 
 ```sh
-python3 -B -c "import json; from pathlib import Path; rows=json.loads(Path('guide/qnx-documents/nested.json').read_bytes())['confirmation']['rows']; print(json.dumps([dict(input=x['input'],expected=x['input'],group='nested-reserve') for x in rows]))" > nested-confirm.json
-python3 -B workflow.py confirm --record nested-search --expect-sha256 "$PIN" --cases nested-confirm.json --disk "$PVE_DISK" --execute-reviewed --out nested-check
+C=$(mktemp -d)
+python3 -B -c "import json; from pathlib import Path; rows=json.loads(Path('guide/qnx-documents/nested.json').read_bytes())['confirmation']['rows']; print(json.dumps([dict(input=x['input'],expected=x['input'],group='nested-reserve') for x in rows]))" > "$C/nested-confirm.json"
+python3 -B workflow.py confirm --record nested-search --expect-sha256 "$PIN" --cases "$C/nested-confirm.json" --disk "$PVE_DISK" --execute-reviewed --out nested-check
 python3 -B guide/qnx-documents/referee.py nested-search nested-check
 ```
 

@@ -32,7 +32,7 @@ python3 -B guide/linked-case/contracts.py Debug "$T/contracts"
 
 Check that the two programs use different tags, 11 and 12. The last column
 must be 4. It counts evaluations in the provider and argument paths. The second
-line must be rejected. Inspect `linked.sites` in `preview.json`. The provider
+line must be rejected. Inspect `linked.sites` in `$T/preview.json`. The provider
 and caller belong to the selected link. The preview has no guest results.
 
 For CMake, use a fresh copy in a new temporary directory, configure with
@@ -66,11 +66,11 @@ review. For Make, check the profile name against the flags and generated
 header yourself. The transcript alone cannot prove the name of the profile.
 Use the same configuration and extras for preview and measurement.
 
-Open `preview.json` and `changes.patch`. A `HOST_PREVIEW` result means that the original and trial versions of both programs linked on Linux. The trial includes every eligible linked call in the selected profile. The preprocessor check compares the neighboring program's active source before and after. Runtime behavior remains unmeasured.
+In `$T/host-review/`, open `preview.json` and `changes.patch`. A `HOST_PREVIEW` result means that the original and trial versions of both programs linked on Linux. The trial includes every eligible linked call in the selected profile. The preprocessor check compares the neighboring program's active source before and after. Runtime behavior remains unmeasured.
 
 In `profile.json`, inspect the recorded commands, link order, generated headers, consumer locations, target guard and provider. `builds.json` holds the host build commands and binary digests. The original and trial directories contain the inspected files and any requested extras. Keep the original project unchanged.
 
-Save the printed profile digest separately. Add `--preview-sha256` followed by that digest to the existing `--execute-reviewed` command in step 2. The measurement command checks the current profile against your saved digest before building candidates. The confirmation contract still needs its own independent `--confirm-sha256`. A changed project, host compiler, tracked tool or normalized build profile requires a new review.
+Save the digest printed after `--preview-sha256` and set `PROFILE_PIN` to that value for step 2. The measurement command checks the current profile against your saved digest before building candidates. The confirmation contract still needs its own independent `--confirm-sha256`. A changed project, host compiler, tracked tool or normalized build profile requires a new review.
 
 Only the measured command can choose a subset and export an accepted tree. Read the final `changes.patch` because that subset may differ from the all-sites preview. Continue using the original project if a check fails.
 
@@ -89,7 +89,8 @@ python3 -B -m portlab.linked_build --root "$T/meter" \
   --make-log "$T/make.log" --target build/recorder --configuration Debug \
   --extra Makefile --extra setup.h.in --extra CMakeLists.txt --extra qnx.cmake \
   --selection "$T/contracts/selection.json" --confirmation "$T/contracts/confirmation.json" \
-  --confirm-sha256 "$PIN" --disk "$DISK" --lock "$LOCK" \
+  --preview-sha256 "$PROFILE_PIN" --confirm-sha256 "$PIN" \
+  --disk "$DISK" --lock "$LOCK" \
   --execute-reviewed --out "$T/proof"
 ~~~
 

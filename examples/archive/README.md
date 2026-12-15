@@ -2,6 +2,8 @@
 
 The program reads two JSON numbers and one serial reading, then compares all three stored binary64 words to an archived snapshot. A difference in **any** channel triggers `CHANGED`. The checker was written for this experiment. The JSON readers are upstream cJSON and Parson. The final channel calls a local constant function pointer.
 
+**Two experiments use different sets of 104 unchanged snapshots.** This exercise checks the program’s output. The original raised 54 false alarms, two edits left 20 and all three edits eliminated them. The [QNX receiver experiment](../../guide/decision-path/README.md) measured the decision in another process, where false alarms fell from 60 to zero.
+
 ## Check the decision offline
 
 Start beside `workflow.py` with Python 3.11 or newer. On Windows, use `py -3` in place of `python3` for the offline steps. Each destination must be new. Run each line separately, especially the deliberate rejection.
@@ -88,7 +90,7 @@ An offline replay exports nothing by default. If you independently trust this re
 python3 -B workflow.py project replay --record examples/archive/record --expect-sha256 3416f6a884621a46d04e47d7b2e2a7ab1e639ac2e461bbd94cd4057df884a7e8 --out verified-project
 ```
 
-**Self-check** · Which file was untouched? `src/archive.c`. Would changing the two vendor files suffice? See the remaining twenty failures in the partial report. Can you approve a changed configuration from the old record? Capture it again.
+**Self-check** · Which of the four C files stayed unchanged? `src/archive.c`. Would changing the two vendor files suffice? See the remaining twenty failures in the partial report. Can you approve a changed configuration from the old record? Capture it again.
 
 [Return to the codelab](../../CODELAB_EN.md) · [Source notices](../../THIRD_PARTY.md)
 

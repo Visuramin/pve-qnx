@@ -16,7 +16,9 @@ python3 -B replay/check.py --row 1
 
 Compare **Input 2**. The `--text-only` option hides the binary64 words while keeping both checks active.
 
-In this checkout, **Next hidden mismatch** in the [interactive view](view.py) skips arrays with a visible text difference. It opens the next matching-text array at its first incorrect value and reveals the bits. The search wraps at array 48. The button is disabled when no such array exists in the selected build.
+For the [interactive view](view.py), run `python3 -B replay/view.py --out walkthrough.html` from the repository root. Choose an unused filename and open the generated file in a browser with JavaScript enabled.
+
+**Next hidden mismatch** skips arrays with a visible text difference. It opens the next matching-text array at its first incorrect value and reveals the bits. The search wraps at array 48. The button is disabled when no such array exists in the selected build.
 
 | QNX build | Printed / binary64 word |
 | --- | ---: |
@@ -76,15 +78,15 @@ python3 -B replay/check.py --all
 python3 -B replay/check.py --source
 ~~~
 
-The first command displays all 12 combinations. The second additionally
-checks 17 source and license files after normalizing CRLF to LF. Use a complete checkout.
-This revision checks its own [regression record](regression.json). The updated
+`--all` lists all 12 combinations. With a complete checkout, `--source` also verifies the [controller regression](regression.json) and checks 17 source and license files after normalizing CRLF to LF. Combine the two flags to see all combinations and check the sources in one run.
+
+The updated
 controller requires complete traces to justify each edit. Both phases ran
 again on Linux and QNX with the original data. All 96 ordinary and traced
 stream digests match. A clean QNX rebuild of the exported program also
 reproduced both ordinary streams. The new review digests identify the new
 run. The original [measurements](runs.json) and their source digests remain
-unchanged. To inspect the original controller, run the same command in the
+unchanged. To inspect the original controller, run `python3 -B replay/check.py --source` in the
 [measured revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678).
 
 [Build records](runs.json) store three choices in this order.
@@ -122,7 +124,7 @@ The measured sections total 31,730 and 30,946 bytes respectively. Execution time
 4. For each platform and combination, the replay reconstructs the complete
    application streams, including the array markers, final line, error messages
    and exit codes. It compares the hashes of all 96 streams with the recorded
-   digests. A missing or changed evidence file stops the check.
+   digests. The default replay requires `runs.json`, `select.json` and `confirm.json`.
 5. The report checks the computed winner against the recorded decision and
    source tree digest. A match establishes consistency with this snapshot.
    It cannot authenticate the measurement environment.
