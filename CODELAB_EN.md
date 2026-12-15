@@ -48,7 +48,7 @@ python3 -B replay/check.py --row 1
 | a8 | -263466 · `c11014a9ffffffff` |
 | a9 | -263466 · `c11014aa00000000` |
 
-**Keep a9.** The reader edit alone (a1) exposes a formatting error. The display edit alone (a8) leaves the original value wrong. Only a9 gets both right.
+**Keep a9 among these four builds.** The reader edit alone (a1) exposes a formatting error. The display edit alone (a8) leaves the original value wrong. The two edits together fix both problems.
 
 The two words represent adjacent binary64 values. At six significant digits, both can print as `-263466`.
 
@@ -68,7 +68,7 @@ python3 -B replay/view.py --out walkthrough.html
 
 Each grid cell reports the combined result for both numbers in the array. The message below the table describes only the selected number.
 
-For the same comparison in a terminal, run `python3 -B replay/check.py --row 36`.
+If the controls are missing, open the generated file instead of the template in `replay/`. Without JavaScript, use the terminal commands for [array 1](#1-compare-the-digits) and `python3 -B replay/check.py --row 36`.
 
 <details>
 <summary>What changes in array 36?</summary>
@@ -277,7 +277,9 @@ python3 -B -m portlab.console select --build "$T/app/build.json" \
   --lock "$LOCK" --objective code --execute-reviewed
 ~~~
 
-Proceed only after `PROPOSED`. Read `$T/search/review.json` and compare the proposed diff with the original. Save the full 64-character `review` digest printed by **your selection** separately. In the recorded run the winner was `a9`. Adding `--host-only` to selection with a different output directory builds both targets and runs Linux only. Its `HOST_TEST` result cannot advance to confirmation.
+**Which result lets you continue?** An exit code of zero can mean `HOST_TEST`, `KEEP`, or `PROPOSED`. Only `PROPOSED` lets you continue to confirmation. For `KEEP`, retain the original. For `REVIEW`, stop and inspect the reported reason. [Check the selection statuses](guide/console/README.md#3-select-without-touching-the-source).
+
+Read `$T/search/review.json` and compare the proposed diff with the original. Save the full 64-character `review` digest printed by **your selection** separately. In the recorded run the winner was `a9`. Adding `--host-only` to selection with a different output directory builds both targets and runs Linux only. Its `HOST_TEST` result cannot advance to confirmation.
 
 ### Confirm on 48 separate arrays
 
@@ -290,7 +292,12 @@ python3 -B -m portlab.console confirm --build "$T/app/build.json" \
   --out "$T/check" --disk "$DISK" --lock "$LOCK" --objective code --execute-reviewed
 ~~~
 
-On `ACCEPT`, retain the newly printed **confirmation** `review` digest separately. Use that value for `CONFIRM_PIN`. The `selection` and `export` fields identify different objects.
+**Stop unless confirmation returns `ACCEPT`.** Keep both printed `review` digests outside the run directories. Match them to the files below before you verify the delivery.
+
+- `PIN` — SHA-256 of `$T/search/review.json` from selection.
+- `CONFIRM_PIN` — SHA-256 of `$T/check/review.json` from confirmation.
+
+The `export` digest identifies the delivered tree. If a review digest differs, leave the original in place. Check that the files and saved digests came from the same run. Never replace a saved digest with the hash of a file that failed verification.
 
 ~~~sh
 read -r -p "Confirmation review digest: " CONFIRM_PIN
@@ -310,7 +317,9 @@ If `a9` won, open `$T/check/a9.diff`. Compare the recorded finalists. Both `a5` 
 - `ACCEPT` — Keep `$T/check/delivery/source` with `$T/check/delivery/decision.json`.
 - `OFFLINE_RECHECK` — Inspect integrity of an existing record. No new decision is issued.
 
-For a separate rebuild, inspect the compiler and link arrays under the winning key in `$T/check/builds.json`. For recovery, rebuild the untouched `$T/app/parser` using the `a0` recipe. No reverse patch to your working files is required. Keep the evidence and digests you need, then discard only temporary working copies you created. Choose a fresh output path for another run.
+For a separate rebuild, copy `$T/check/delivery/source` to an empty working directory. Inspect the compiler and link arrays under the winning key in `$T/check/builds.json`. Rebuild from the copy with the same toolchain and reviewed arguments in the recorded order. Run the newly built program on the confirmation cases and compare standard output, standard error, and exit status. A clean transcript alone cannot confirm the binary64 words.
+
+For recovery, rebuild the untouched `$T/app/parser` using the `a0` recipe. No reverse patch to your working files is required. Keep the evidence and digests you need, then discard only temporary working copies you created. Choose a fresh output path for another run.
 
 ### Review the two calls
 

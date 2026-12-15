@@ -12,7 +12,7 @@ In a YAJL 2.1.0 experiment on QNX, 34 of 48 arrays printed correctly. **25 of th
 
 ## Quick start with offline verification
 
-Extract the [measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) or use a full checkout. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
+Extract the [measured source ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) or use a full checkout of that revision. **Keep this page open.** The ZIP contains an earlier guide. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
 
 ```sh
 python3 -B replay/check.py --source
@@ -33,7 +33,7 @@ python3 -B replay/view.py --out walkthrough.html
 ```
 
 1. Open the generated HTML file in a browser with JavaScript enabled. Select **Original → array 1 → Second value → Show bits**.
-2. Both rows show `-263466`. Which hexadecimal digits differ in the two binary64 values?
+2. The **QNX** and **Reference** rows both show `-263466`. Which hexadecimal digits differ in the two binary64 values?
 3. Switch to **Reader only**, **Display only**, and **Both edits**. What changes each time? Which variant passes both checks?
 
 [Inspect the record](replay/README.md) · [Developer guide](#choose-your-next-step)
@@ -77,6 +77,8 @@ The **YAJL 2.1.0** diagnostic (`yajl_test -m`) ran on **QNX OS 8.0.0 in an x86-6
 | Display only | 10 | 40 | 10 |
 | **Both edits** | **48** | **48** | **48** |
 
+**Would you undo the reader edit?** It restored both values in all 48 arrays, yet the number with correct text fell from 34 to 28. The edit exposed a second problem. Changing the display as well brought both counts to 48.
+
 On Linux, both the original and patched builds passed both checks on all 48 arrays.
 
 **Why check error messages?** For each of eight malformed inputs, the patched program preserved standard output, reported the expected parse error on standard error, and exited with status zero. An exit code check alone would miss the error.
@@ -94,7 +96,7 @@ For your own program, supply build instructions, test inputs, and expected resul
 1. **Analyze.** Clang locates two possible readers and one display call in the reviewed C11 project. Two options per reader and three display options yield 12 combinations.
 2. **Measure.** PVE builds each variant for Linux and cross-compiles it with `qcc` for QNX. On each system it checks the printed digits and, in a separate build, the exact bits passed to the display.
 3. **Select.** Candidates must pass both checks on 24 arrays and preserve eight expected error responses on both systems. The QNX executable can be at most 1.5 times the size of the original. PVE minimizes changed call sites first, then applies the [selected size objective](guide/console/README.md).
-4. **Confirm and review.** Save the selection digest and confirm the choice on 48 separate arrays and eight new malformed inputs. Only after confirmation passes does PVE export a separate source copy. Your original tree stays intact.
+4. **Confirm and review.** Save the selection digest and confirm the choice on 48 separate arrays and eight new malformed inputs. Proceed only from `PROPOSED`. Confirmation must return `ACCEPT` before you use the exported copy. Your original tree stays intact. [Check the decision codes](guide/console/README.md#3-select-without-touching-the-source).
 
 Four candidates passed both checks on both datasets. The two with the fewest edits, `a5` and `a9`, changed only the active reader and the display. The selected patch uses the compact formatter.
 
@@ -119,7 +121,7 @@ Execution time requires a separate measurement.
 | Trace a decision | [Controller](portlab/console.py) → [Target runner](portlab/target.py) → [Recorded results](replay/runs.json). [How the reference works](replay/README.md#what-can-be-checked-offline) · [Checker source](replay/check.py). |
 | Check applicability | [Supported profiles and evidence](guide/support.md) · [Scope and limitations](#scope-and-limitations) |
 
-The [measured revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678) pairs the code with its records. Its ZIP contains earlier guides. Use this page for current instructions.
+The [measured revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678) pairs the code with its records.
 
 ## Explore other workflows
 
@@ -137,7 +139,7 @@ Each row counts either correct results or errors. The inputs and acceptance crit
 | [Decimal formatting](guide/cformat/README.md) · Exact output matches | 228/600 → 600/600 |
 | [QNX IPC](guide/qnx-cost/README.md) · Incorrect receiver decisions | 54/120 → 0/120 |
 
-The YAJL replay checks the first row only. The last two links explain how to repeat earlier studies. Their full raw runs are outside this repository.
+The YAJL replay checks the first row only. The IPC experiment measured a known patch on 120 historical rows. It did not select the patch. The last two links explain how to repeat earlier studies. Their full raw runs are outside this repository.
 
 These x86-64 QEMU results apply to the recorded inputs. Do not pool the counts as independent observations or extrapolate them to other programs, field error rates, or physical hardware.
 
