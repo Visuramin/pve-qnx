@@ -49,7 +49,7 @@ both contracts. The Release tags are 21 and 22.
 
 Use a reviewed pair of build targets with a shared consumer and a unique provider. This step links four programs using Clang 17 and ar. It runs neither application and starts no guest. You can stop here to inspect the proposed source changes.
 
-After creating the Make record in step 1 of the linked build guide, run the following command from the project root in the same shell.
+After step 1, stay in the same shell. Run this command from the project root, using the substitution above if you chose CMake.
 
 ~~~sh
 python3 -B -m portlab.linked_build --host-preview \

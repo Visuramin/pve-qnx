@@ -22,7 +22,7 @@
 <h2>Explore the 120 recorded messages</h2>
 <div class="legend"><b>+</b> corrected &nbsp; <b>=</b> retained match &nbsp; <b>!</b> retained alert &nbsp; <b>×</b> invalid</div>
 <div class="grid" id="grid"></div>
-<p>Each ID identifies one message, starting at zero. The sender read three 64-bit words from a clean program run. The receiver checked them against the saved snapshot. Invalid rows carry a status only.</p>
+<p>Message IDs start at zero. For valid inputs, the sender read three 64-bit words from the program’s output. The receiver compared them with its saved snapshot. For invalid inputs, the sender sent the ID, an INVALID status, and three zero words. The receiver checked for zeros and skipped the comparison.</p>
 <p>This offline view uses synthetic inputs and recorded process output. No guest starts and no approval is issued. The timing study measured the application batch separately.</p>
 </section>
 <noscript>Enable JavaScript for the row viewer or run the offline command with --row 0.</noscript>

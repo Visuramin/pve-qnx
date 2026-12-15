@@ -34,7 +34,7 @@ details{margin:18px 0}summary{cursor:pointer;font-weight:650}h1{max-width:18ch}.
   #jansson td:first-child::before{display:none}
   #json td:first-child div{width:100%}
 }
-</style><main><header><h1>What changed on QNX?</h1><p class="intro">Inspect values returned by the original library and the approved C source. Every table is reconstructed from target captures.</p></header>
+</style><main><header><h1>What changed on QNX?</h1><p class="intro">Compare recorded results from the original and adapted builds. The tables distinguish measured values from independently calculated references.</p></header>
 <nav aria-label="Evidence views"><button data-view="config">TOML configuration</button><button data-view="json">JSON catalog</button><button data-view="bounds">Conversion limits</button><button data-view="message">QNX messaging</button><button data-view="fixed" hidden>Fixed output</button><button data-view="jansson" hidden>Jansson documents</button></nav>
 <section id="jansson" hidden>
 <h2>Jansson 2.14 · One document per process</h2>
@@ -100,7 +100,7 @@ const formatting=evidence.formatting;
 function tableRow(body,cols){const tr=cell(get(body),"tr","");for(const x of cols)cell(tr,"td",x);}
 function filterConfig(){let q=get("lookup").value.trim(),only=get("only").checked;get("configRows").replaceChildren();let n=0;
 const name=get("cfgLib").value,table=qual.tables[name],changed=table.rows.filter(r=>r[1]!==r[2]).length;
-get("configSummary").textContent=name+" returned a different binary64 value in "+changed+" of "+table.rows.length+" configuration documents. The approved source differed in "+table.rows.filter(r=>r[1]!==r[3]).length+". Each document was parsed through the public table API.";
+get("configSummary").textContent=name+" returned a different binary64 value in "+changed+" of "+table.rows.length+" configuration documents. The adapted build differed in "+table.rows.filter(r=>r[1]!==r[3]).length+". Each document was parsed through the public table API.";
 get("patch").textContent=table.diff;
 for(const r of table.rows){if(!r[0].includes(q)||(only&&r[1]===r[2]))continue;let tr=cell(get("configRows"),"tr","");r.forEach((v,i)=>cell(cell(tr,"td","",i===2&&r[1]!==v?"bad":""),"code",v));n++;}
 get("configCount").textContent=n+(n===1?" matching row.":" matching rows.");}

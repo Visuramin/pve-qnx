@@ -2,21 +2,20 @@
 
 <a name="pve--verify-what-a-c-program-reads-and-prints-on-qnx-8"></a>
 
-**A passing output test can hide a wrong value.** PVE is a Linux host tool for porting C programs to QNX 8. It uses Clang to find supported conversion and formatting calls, then generates patches and tests them on both systems.
+**A passing output test can hide a wrong value.** PVE helps you decide which C calls to change when porting a program from Linux to QNX 8. On the Linux host, PVE uses Clang to find supported conversion and formatting calls. It generates candidate patches and tests them on both systems.
 
-In a YAJL 2.1.0 experiment on QNX, 34 of 48 arrays printed correctly. **25 of those 34 hid at least one wrong value.** With two calls changed, **48 of 48** arrays passed both checks, up from **9 of 48**.
+On QNX 8, the YAJL 2.1.0 diagnostic printed the expected digits for 34 of 48 arrays. **In 25 of those 34, at least one wrong value reached the display call.** Changing two calls raised the number of arrays with correct values and text from **9 of 48 to 48 of 48**.
 
 [Start offline](#quick-start-with-offline-verification) · [Codelab](CODELAB_EN.md) · [Demo](https://www.youtube.com/watch?v=M4wObQleLnM) · [Inspect a C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](CODELAB_EN.md#4-run-on-qnx-8) · [Evidence](#why-check-both-values-and-output) · [Scope](#scope-and-limitations)
 
 <a name="try-the-recorded-case"></a>
 
-**Would the value change a decision?** In the [TinyExpr calculator](guide/threshold/README.md), every literal in 72 boundary cases printed as expected. The original build gave 16 wrong comparison results on each system. One change to the reader reduced that count to zero. [Try the comparison offline](CODELAB_EN.md#5-follow-a-value-into-another-process).
-
-In a [separate QNX archive experiment](guide/decision-path/README.md), an automatically selected patch cleared 60 false alarms on 104 matching snapshots. The receiver still flagged all eight deliberate changes. Explore one message offline with `python3 -B guide/decision-path/check.py --row 0` from this checkout.
 
 ## Quick start with offline verification
 
-**For all three studies**, open the repository root at this revision on GitHub and choose **Code → Download ZIP**. Extract the archive. The [original measured ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) covers the YAJL exercise and predates both receiver studies. Open a terminal at the repository root, beside `workflow.py`. Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
+On GitHub, open the repository root at this revision and choose **Code → Download ZIP**. Extract it and open a terminal in the folder containing `workflow.py` and `replay/`.
+
+Use **Python 3.11 or later**. On Windows, replace `python3` with `py -3` or `python` if it selects a compatible version. Offline replay requires no compiler, network access, or QNX license.
 
 ```sh
 python3 -B replay/check.py --source
@@ -39,6 +38,8 @@ python3 -B replay/view.py --out walkthrough.html
 1. Open the generated HTML file in a browser with JavaScript enabled. Select **Original → array 1 → Second value → Show bits**.
 2. The **QNX** and **Reference** rows both show `-263466`. Which hexadecimal digits differ in the two binary64 values?
 3. Switch to **Reader only**, **Display only**, and **Both edits**. What changes each time? Which variant passes both checks?
+
+**Find another case.** Select **Original** and choose **Next hidden mismatch**. The report jumps to the first wrong value in the next array whose printed digits match. With **Both edits**, the count falls to zero.
 
 [Inspect the record](replay/README.md) · [Developer guide](#choose-your-next-step)
 
@@ -81,7 +82,7 @@ The **YAJL 2.1.0** diagnostic (`yajl_test -m`) ran on **QNX OS 8.0.0 in an x86-6
 | Display only | 10 | 40 | 10 |
 | **Both edits** | **48** | **48** | **48** |
 
-**Would you undo the reader edit?** It restored both values in all 48 arrays, yet the number with correct text fell from 34 to 28. The edit exposed a second problem. Changing the display as well brought both counts to 48.
+**Would you undo the reader edit?** It corrected the values in all 48 arrays, yet only 28 printed correctly, down from 34. Fixing the reader exposed a formatting error. With both edits, all 48 arrays passed both checks.
 
 On Linux, both the original and patched builds passed both checks on all 48 arrays.
 
@@ -100,7 +101,9 @@ For your own program, supply build instructions, test inputs, and expected resul
 1. **Analyze.** Clang locates two possible readers and one display call in the reviewed C11 project. Two options per reader and three display options yield 12 combinations.
 2. **Measure.** PVE builds each variant for Linux and cross-compiles it with `qcc` for QNX. On each system it checks the printed digits and, in a separate build, the exact bits passed to the display.
 3. **Select.** Candidates must pass both checks on 24 arrays and preserve eight expected error responses on both systems. The QNX executable can be at most 1.5 times the size of the original. PVE minimizes changed call sites first, then applies the [selected size objective](guide/console/README.md).
-4. **Confirm and review.** Save the selection digest and confirm the choice on 48 separate arrays and eight new malformed inputs. Proceed only from `PROPOSED`. Confirmation must return `ACCEPT` before you use the exported copy. Your original tree stays intact. [Check the decision codes](guide/console/README.md#3-select-without-touching-the-source).
+4. **Confirm and review.** Continue only from `PROPOSED`. Save the selection digest, then repeat the comparison on 48 separate arrays and eight new malformed inputs. Confirmation must select the same candidate and return `ACCEPT` before you use the exported copy. Your original tree stays intact. [Check the decision codes](guide/console/README.md#3-select-without-touching-the-source).
+
+Before proposing a patch, PVE checks that the original passes on Linux and that its QNX results are complete. It removes each chosen edit in turn. Each removal must expose a failing row in a complete QNX run while the Linux comparison still passes.
 
 Four candidates passed both checks on both datasets. The two with the fewest edits, `a5` and `a9`, changed only the active reader and the display. The selected patch uses the compact formatter.
 
@@ -125,7 +128,7 @@ Execution time requires a separate measurement.
 | Trace a decision | [Controller](portlab/console.py) → [Target runner](portlab/target.py) → [Recorded results](replay/runs.json). [How the reference works](replay/README.md#what-can-be-checked-offline) · [Checker source](replay/check.py). |
 | Check applicability | [Supported profiles and evidence](guide/support.md) · [Scope and limitations](#scope-and-limitations) |
 
-The [measured revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678) pairs the code with its records.
+The [measured YAJL revision](https://github.com/Visuramin/pve-qnx/tree/8f4e1018b127e29c58a09f319801f3b46e1f6678) pairs the original controller with its records. Its [ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip) predates both receiver studies. Use the current checkout for the full [codelab](CODELAB_EN.md).
 
 ## Explore other workflows
 
@@ -141,9 +144,15 @@ Each row counts either correct results or errors. The inputs and acceptance crit
 | [tomlc17](qualification-record/qnx-mold.txt) · Configurations with a wrong value | 20/69 → [0/69](qualification-record/qnx-mnew.txt) |
 | [Date parsing](guide/calendar-lab.md) · Cases with a mismatch | 11/40 → 0/40 |
 | [Decimal formatting](guide/cformat/README.md) · Exact output matches | 228/600 → 600/600 |
-| [QNX IPC](guide/qnx-cost/README.md) · Incorrect receiver decisions | 54/120 → 0/120 |
+| [Earlier QNX IPC study](guide/qnx-cost/README.md) · Incorrect receiver decisions with a known patch | 54/120 → 0/120 |
+| [Archive](guide/decision-path/README.md) · False alarms on unchanged snapshots | 60/104 → 0/104 |
+| [TinyExpr](guide/threshold/README.md) · Wrong comparisons on boundary cases | 16/72 → 0/72 |
+| [TinyExpr receiver](guide/threshold/README.md#what-did-the-other-process-decide) · Wrong QNX decisions on separate cases | 14/96 → 0/96 |
+| [TinyExpr long literals](guide/threshold/long.md) · Wrong comparisons with the earlier span edit and the optional replacement on two new sets | 12/24 → 0/24 and 8/16 → 0/16 |
 
-The YAJL replay covers only the first study in the table. The earlier IPC study used a known patch on 120 historical rows. The [automatic selection study](guide/decision-path/README.md) uses separate data. The last two links explain how to repeat earlier studies. Their full raw runs are outside this repository.
+The YAJL replay checks only the first row. For decimal formatting and the earlier IPC study, the guides explain how to repeat the experiments. Their full raw runs are outside this repository.
+
+**Can a value change a decision?** [Try TinyExpr offline](CODELAB_EN.md#5-follow-a-value-into-another-process). In all 72 boundary cases, the original calculator printed the expected digits. The reader edit corrected 16 comparisons on each system. In the separate [archive exercise](guide/decision-path/README.md), the receiver still flagged all eight deliberate changes after the patch eliminated the false alarms.
 
 These x86-64 QEMU results apply to the recorded inputs. Do not pool the counts as independent observations or extrapolate them to other programs, field error rates, or physical hardware.
 
@@ -159,7 +168,7 @@ Run the host test suite with `python3 -B -m unittest discover -s tests -v`. Some
 
 ## Scope and limitations
 
-The terminal workflow supports direct calls to the standard `strtod` function and a narrow class of standalone `printf` statements. The format must contain a short literal prefix, one `%f` or `%g` conversion, and a trailing newline. The argument must be a single `double`.
+The terminal workflow supports direct calls to the standard `strtod` function and a narrow class of standalone `printf` statements. The format accepts an optional short literal prefix, one `%f` or `%g` conversion, and a trailing newline. The argument must be a single `double`.
 
 Use finite binary64 values, the C locale with a decimal point, round-to-nearest with ties to even, and masked floating-point traps. The caller must ignore the formatting call’s return value and floating-point exception flags. Independent calls may differ in `errno` and exception flags. Review any code that requires identical side effects on repeated calls.
 

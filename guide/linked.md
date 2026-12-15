@@ -48,16 +48,20 @@ record numbers in link order, expanding the supplied archive list.
 
 Only one visible strong definition can satisfy this proof. Supported provider
 bodies have an explicit return on every path to the same standard conversion.
-The narrow additional forms use a local immutable pointer, a const record with
-one initialized field or a complete const table with a literal in-range index.
-All table entries must denote the same function. The declaration must be
-immediately followed by the return. The linked result assumes the recorded
+A provider can use a local immutable pointer, a const record with one
+initialized field, or a fully initialized const table. The declaration must
+immediately precede the return. All table entries must name the same
+function. For a two-entry table and an `int row` parameter, the
+[index check](../portlab/linked.py) accepts `table[0]`, `table[row & 1]`,
+and `table[row ? 0 : 1]`. It cannot prove that `table[row]` stays in bounds.
+
+The linked result assumes the recorded
 closed executable, ordinary C linkage and unchanged runtime binding.
 
 If the list is empty, inspect the caller's original review reason, each
 unit's `link_summary` and the compiler/link records. Resolve missing or
 ambiguous dependencies before trying a source change. Mutable callbacks,
-unresolved macros, dynamically selected slots, symbol interposition, arbitrary
+unresolved macros, unbounded indexes, symbol interposition, arbitrary
 control flow and unknown build options remain outside this profile.
 
 ---

@@ -20,7 +20,7 @@ Include `directed.h` with both this directory and `qualification` on the include
 
 * Use IEEE binary64 and mask floating-point exceptions. Keep the C locale fixed during the call. Supported modes are nearest with ties to even, downward, upward and toward zero.
 * Use one native conversion to establish the consumed prefix, `errno` and exception flags. Recompute the number with fixed-storage integer arithmetic. A corrected finite value can coexist with a native `ERANGE`. Check the caller's rejection rule separately. This profile does not synthesize equivalent exceptions across platforms.
-* A decimal prefix up to 4,096 bytes includes any leading whitespace and exponent. Only the first 800 significant digits and whether the remaining digits contain a nonzero digit are needed. All binary64 midpoint boundaries fit within 768 significant digits. Reaching a boundary exactly and crossing it by one trailing digit produce different rounding decisions.
+* A decimal prefix up to 4,096 bytes includes any leading whitespace and exponent. Only the first 800 significant digits and whether the remaining digits contain a nonzero digit are needed. All binary64 midpoint boundaries fit within 768 significant digits. In nearest mode, an exact tie goes to the even neighbor. A nonzero trailing digit can tip the result toward the other neighbor.
 * On no conversion, return positive zero and leave the pointer at the start. Preserve signed zero for actual conversions. Hexadecimal, NaN, infinity, oversized and unrecognized consumed prefixes remain native. The optional flag distinguishes these paths from the integer conversion.
 * Keep the legacy method when native value identity or native underflow classification itself is the contract.
 

@@ -7,7 +7,7 @@ python3 -B guide/threshold/check.py --row 1 --out threshold.html
 python3 -B guide/threshold/check.py --set relay --row 4
 ~~~
 
-Open the generated file offline. Predict the result of `31426.999999999997 >= 31427` before looking at the bits. The original calculator prints **31427** and answers **true**. The edited program prints **31427** and answers **false**. Its stored value is one binary64 step below 31427.
+Predict the result of `31426.999999999997 >= 31427` before looking at the bits. Open the file you generated in a browser with JavaScript enabled. The report starts at confirmation case 1. The second command shows a separate receiver case in the terminal. The original calculator prints **31427** and answers **true**. The edited program prints **31427** and answers **false**. Its stored value is one binary64 step below 31427.
 
 ## Why the answer depends on the contract
 
@@ -17,11 +17,11 @@ Try confirmation row 2. The decimal `31611.0000000000014` is above 31611, yet ro
 
 ## What changed
 
-The [upstream calculator](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0) accumulates decimal digits itself. The earlier call search found a display call and no supported library reader. Two changes to the display left the wrong comparisons intact.
+The [upstream calculator](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0) accumulates decimal digits itself. The earlier call search found a display call and no supported library reader. Neither display alternative corrected the comparisons.
 
 [PVE's source inspection](../../portlab/span.py) now finds a local pointer that advances from a cursor and is written back just before a function returns its result. It checks declaration identities and source ranges. **This is a review hint.** Staging is limited to one pinned revision with one unambiguous site in `parse_number`. The generated edit passes the accepted character range to the existing [decimal helper](../../qualification/exact.h) before the cursor moves. The original parser still decides which characters to accept.
 
-On **36 selection cases** near limits, only the span edit passed all automatic checks on both systems. The baseline and two display alternatives each missed five decisions. A separately scripted manual patch produced the same observed results as the span edit. It was excluded from selection.
+Of the candidates considered for selection, only the span edit passed all checks on both systems for the **36 boundary cases**. The original and both display alternatives each missed five decisions. A separately scripted manual patch matched the observed results of the span edit. It served as a control and was excluded from selection.
 
 ### Separate confirmation on 72 new boundary cases
 
@@ -74,5 +74,7 @@ python3 -B guide/threshold/run.py "$SOURCE" "$T/both" --review "$REVIEW" \
 Check `identity`, `builds.json`, the three result folders, `clean-builds.json` and `completed.json`. A missing completion record means the run is incomplete. The [offline record](record.json) binds the measured sources, inputs, observations and receiver decisions. Offline verification never approves a new run.
 
 The selected QNX calculator grew from **28,016 to 32,328 bytes**. No speed or latency benefit is claimed. Scope is limited to the tested decimal literals, grammar and default rounding mode. Review flags, error handling, locale, exceptional values and other expressions separately.
+
+**Beyond 800 digits.** [Try a separate long-literal experiment](long.md). The earlier edit falls back to the original parser when the digit buffer fills. That fallback can leave a wrong value even for a decimal equal to one.
 
 [Return to the codelab](../../CODELAB_EN.md) · [Source notices](../../THIRD_PARTY.md)

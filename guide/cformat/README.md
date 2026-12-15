@@ -54,7 +54,7 @@ The generated typed adapters use the same renderer and pass unhandled values to 
 
 The exact decimal path preserves incoming errno, rounding mode and exception flags. QNX native formatting often raises additional exceptions such as inexact. Review any application that observes these changes. Directed rounding, nonfinite values, long double, hexadecimal formats and larger fields remain native. Bare hexadecimal outputs are compared by represented bits. Explicit hexadecimal precision is checked for unchanged output only. A synthetic comma tests the guard. No installed comma locale is required. The separate native reader inventory reports end positions, errno, ERANGE and exception flags without changing `strtod`. This exercise makes no timing, thread-safety or hardware claim.
 
-PVE wrote the original adapter, probes, tests and generated input recipes in this directory. The decimal engine is the unchanged V11 helper. The upstream programs retain their own licenses. Generated edits are marked in the patch and must travel with both PVE headers and license notices.
+This directory contains the project’s own adapter, probes, tests, and input generators. The decimal engine is the unchanged V11 helper. The upstream programs retain their own licenses. Generated edits are marked in the patch and must travel with both PVE headers and license notices.
 
 ---
 

@@ -41,6 +41,23 @@ Every build reports `DOWN` for row 13. Compare the words for each reading.
 
 [View row 13 in the recorded report](../../guide/paired-readings.png). Each original number is one representable step from its reference. Editing only the first call leaves the second error intact. The first-site-only result comes from the separate `partial` capture below.
 
+<details>
+<summary>Row 13 · Read the QNX words as text</summary>
+
+The label stays the same. Compare the last digit in each pair of words.
+
+**[Original](record/qnx_native.txt#L13) · DOWN**
+
+1. `415eec48eee3fc28`
+2. `411fe7f5838a4f79`
+
+**[Both edits](record/qnx_trial.txt#L13) · DOWN**
+
+1. `415eec48eee3fc29`
+2. `411fe7f5838a4f7a`
+
+</details>
+
 Open **Source changes** to locate both replacements in [pairs.c](pairs.c). In **Receipt**, compare the source hash and selected IDs with [sites.json](record/sites.json). The report is self-contained. Store sensitive inputs, source and reports privately.
 
 ## 2. Make the tool say no

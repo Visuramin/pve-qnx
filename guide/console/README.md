@@ -4,7 +4,7 @@
 
 A program can print the expected text after reading the wrong number, or print the wrong text after reading the right number. This lab checks both the binary64 value passed to the formatting call and the complete terminal transcript. It runs the compiled programs on Linux and in an x86-64 QEMU guest running QNX OS 8.
 
-Start with a reviewed C11 project. The tool does not run arbitrary build scripts. The terminal tool recognizes direct standard `strtod` calls and standalone `printf("prefix%f\n", x)` or `printf("prefix%g\n", x)` statements with one double and a short literal prefix. Use a dot radix, finite binary64, round to nearest with ties to even and a program that does not observe the formatting call's floating-point flags. The helper leaves the native call in place outside its format profile. This mode makes **no** promise about repeated native calls having identical side effects. See [the single-call API](../cformat/profiles/DECIMAL15.md).
+Start with a reviewed C11 project. The tool does not run arbitrary build scripts. The terminal tool recognizes direct standard `strtod` calls and standalone `printf("prefix%f\n", x)` or `printf("prefix%g\n", x)` statements with one `double` and an optional literal prefix of up to 64 characters. The [format rule](../../portlab/console.py) allows ASCII letters, digits, spaces, colons, underscores, periods, and hyphens in that prefix. Use the C locale, finite binary64 values, round-to-nearest with ties to even, and masked floating-point traps. The caller must ignore the formatting call’s return value and floating-point flags. The helper leaves the native call in place outside its format profile. This mode makes **no** promise about repeated native calls having identical side effects. See [the single-call API](../cformat/profiles/DECIMAL15.md).
 
 ## 1. Prepare a real parser
 
@@ -24,7 +24,7 @@ python3 -B guide/console/cases.py yajl "$T/cases" --seed 2150301
 python3 -B -m portlab.console preview --build "$T/app/build.json"
 ~~~
 
-Inspect the preview. PVE finds two possible readers and one formatting call in the source. The input contract supplies no edit locations. Clang’s abstract syntax tree (AST) identifies both readers, but only execution reveals which one the CLI uses.
+Inspect the preview. PVE finds two possible readers and one formatting call in the source. The input contract supplies no edit locations. Clang’s abstract syntax tree (AST) identifies both readers. The AST match alone cannot tell you which one the CLI uses on these inputs.
 
 Each reader can keep the native conversion or use the exact method. The formatting call has three options. It can keep the native formatter, use the general decimal formatter or use the compact six-digit implementation. Together these choices yield **2 × 2 × 3 = 12 candidates**.
 
@@ -79,7 +79,9 @@ PVE first favors the fewest changed call sites. The selected objective breaks ti
 - `--objective file` favors the smallest executable file.
 - `--objective code` favors the smallest total size of allocated executable ELF sections, then the smallest file.
 
-Stable enumeration order breaks any remaining tie. Neither size measure establishes runtime, peak memory use or energy consumption.
+Stable enumeration order breaks any remaining tie.
+
+A winning score alone cannot justify a proposal. The [controller](../../portlab/console.py) also requires a passing Linux baseline and a complete QNX baseline. It compares the winner with each variant that omits one selected edit. Each such variant must pass on Linux and show a failing row in a complete QNX capture. If a comparison is incomplete, inspect the evidence before repeating the run. Neither size measure establishes runtime, peak memory use or energy consumption.
 
 ## 4. Confirm, audit and return to the original
 
@@ -92,7 +94,7 @@ python3 -B -m portlab.console confirm --build "$T/app/build.json" \
   --out "$T/check" --disk "$DISK" --lock "$LOCK" --objective code --execute-reviewed
 ~~~
 
-Continue only after `ACCEPT`. Save the new `review` digest from confirmation independently. Enter that digest below, keeping `PIN` unchanged. The `selection` and `export` fields identify different artifacts.
+Confirmation repeats the comparison and requires the same winner. Continue only after `ACCEPT`. Save the new `review` digest from confirmation independently. Enter that digest below, keeping `PIN` unchanged. The `selection` and `export` fields identify different artifacts.
 
 ~~~sh
 read -r -p "Confirmation review SHA-256: " CONFIRM_PIN

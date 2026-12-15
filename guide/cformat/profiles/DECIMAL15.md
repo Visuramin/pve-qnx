@@ -7,13 +7,19 @@ on the measured QNX 8.0.0 x86-64 guest. The two values in a receipt come
 from one call to the platform's `strtod` and an integer calculation over the
 consumed prefix.
 
-Run the smoke test from the repository root with the existing Linux compiler.
+Run the smoke test from the repository root on Linux with Bash, Clang 17, C11 headers, and libm. Use a fresh directory so a failed build cannot leave you running a previous executable.
 
 ~~~sh
-clang-17 -std=c11 -O2 -Iqualification -Idecimal \
-    guide/cformat/profiles/check_decimal15.c -lm -o /tmp/pve-decimal15
-/tmp/pve-decimal15
+(
+    set -e
+    trial=$(mktemp -d)
+    clang-17 -std=c11 -O2 -Iqualification -Idecimal \
+        guide/cformat/profiles/check_decimal15.c -lm -o "$trial/pve-decimal15"
+    "$trial/pve-decimal15"
+)
 ~~~
+
+Expect `40 single-call checks and 4 early refusals passed`.
 
 For a separate C file, add `-Iguide/cformat/profiles` as well as the two
 include directories above. Keep `decimal15.h`, `directed.h`,

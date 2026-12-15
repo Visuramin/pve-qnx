@@ -16,6 +16,8 @@ python3 -B replay/check.py --row 1
 
 Compare **Input 2**. The `--text-only` option hides the binary64 words while keeping both checks active.
 
+In this checkout, **Next hidden mismatch** in the [interactive view](view.py) skips arrays with a visible text difference. It opens the next matching-text array at its first incorrect value and reveals the bits. The search wraps at array 48. The button is disabled when no such array exists in the selected build.
+
 | QNX build | Printed / binary64 word |
 | --- | ---: |
 | Original | -263466 · `c11014a9ffffffff` |
@@ -35,8 +37,8 @@ python3 -B replay/check.py
 ~~~
 
 This compares the **same 48 confirmation arrays** from the YAJL 2.1.0 diagnostic
-CLI (`yajl_test -m`). Each array contains two numbers. A row earns a match in
-a column only if **both** numbers meet that condition.
+CLI (`yajl_test -m`). Each array contains two numbers. An array passes a check
+only if **both** numbers meet its criteria.
 
 | QNX build | Values | Text | Both |
 |---|---:|---:|---:|

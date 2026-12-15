@@ -9,11 +9,11 @@ Choose how far to go, or [explore other projects](#more-labs).
 - **[Steps 1–2 · Replay](#1-compare-the-digits)** — Verify a recorded decision with a complete checkout and Python 3.11 or later. No SDK, extra packages, or network access required.
 - **[Step 3 · Inspect](#3-inspect-a-c-file)** — Preview a C edit on x86-64 Linux with Bash, Clang 17, and C development headers. The preview does not run the application.
 - **[Step 4 · Measure](#4-run-on-qnx-8)** — Add the reviewed YAJL archive, QEMU, and a licensed QNX environment to build and run on both systems.
-- **[Step 5 · Trace a decision](#5-follow-a-value-into-another-process)** — Return to Python alone to follow a calculator value into a QNX receiver.
+- **[Step 5 · Trace a decision](#5-follow-a-value-into-another-process)** — Use Python to replay a recorded QNX receiver decision. You can skip steps 3 and 4 for this exercise.
 
 **For all five steps**, choose **Code → Download ZIP** at the repository root for this revision and extract it. If you use the [original measured ZIP](https://github.com/Visuramin/pve-qnx/archive/8f4e1018b127e29c58a09f319801f3b46e1f6678.zip), stop after step 4. It contains an earlier guide. Keep this page open. This checkout adds stricter checks on incomplete traces and a [separate controller regression](replay/regression.json). The original YAJL data remain intact. [Watch the YAJL walkthrough](https://www.youtube.com/watch?v=M4wObQleLnM&t=13s).
 
-Open a terminal at the repository root, beside `workflow.py`. Use `python3` below, or `py -3` on Windows for the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
+Open a terminal at the repository root, beside `workflow.py`. Run `python3 --version` (`py -3 --version` on Windows) and check for Python 3.11 or later. On Windows, replace `python3` with `py -3` throughout the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 
 ## 1. Compare the digits
 
@@ -49,9 +49,9 @@ python3 -B replay/check.py --row 1
 | a8 | -263466 · `c11014a9ffffffff` |
 | a9 | -263466 · `c11014aa00000000` |
 
-**Keep a9 among these four builds.** The reader edit alone (a1) exposes a formatting error. The display edit alone (a8) leaves the original value wrong. The two edits together fix both problems.
+**Of these four builds, keep a9.** The reader edit alone (a1) exposes a formatting error. The display edit alone (a8) leaves the original value wrong. The two edits together fix both problems.
 
-The two words represent adjacent binary64 values. At six significant digits, both can print as `-263466`.
+The two words represent adjacent binary64 values. At six significant digits, both can print as `-263466`. A single step can change several bits. In this pair, 34 bits differ.
 
 </details>
 
@@ -119,7 +119,7 @@ Check all 12 combinations and the 17 source and license files bound to the recor
 python3 -B replay/check.py --all --source
 ~~~
 
-The table counts arrays in the same set of 48 confirmation inputs. For a check to pass, **both numbers** must match the reference. Compare the binary64 values first, then the printed text.
+Look for `Source files checked  |  17` and `Offline check passed  |  a9  |  No guest started`. Compare these four rows of the 12-row table for the same 48 confirmation arrays. For a check to pass, **both numbers** must match the reference. Compare the binary64 values first, then the printed text.
 
 | QNX build | Values | Text | Both |
 |---|---:|---:|---:|
@@ -155,7 +155,7 @@ In array 11, the second number already has the expected word `4116b77a00000000`.
 
 Now check the first number. Its printed digits match, but its binary64 word is wrong. That explains the **×** in the grid for **Original**. The two checks fail on different numbers in the same array.
 
-Array 3 has a different cause. The original word is `411d4eddffffffff` and the expected word is `411d4ede00000000`, exactly `480183.5`. At six significant digits that tie rounds to the even integer `480184`. The reader edit alone corrects this number from `480183`. The other arrays establish why the display edit also matters.
+In array 3, return to **Input 2**. The original word is `411d4eddffffffff` and the expected word is `411d4ede00000000`, exactly `480183.5`. At six significant digits that tie rounds to the even integer `480184`. The reader edit alone changes the printed digits from `480183` to `480184`. The other arrays establish why the display edit also matters.
 
 </details>
 
@@ -167,13 +167,13 @@ python3 -B replay/check.py --negative 1
 
 The diagnostic writes a parse error to standard error and exits with **0**. Checking the exit code alone would miss the error. The replay checks both output streams and the exit code for eight variations of this malformed array. Each runs separately. The valid arrays run together in one process.
 
-**Where does the reference come from?** The [offline checker](replay/check.py) uses rational arithmetic to reconstruct the nearest binary64 word, then decimal arithmetic to round the stored value for display. Linux is a second measured platform. The checker reconstructs and compares the digests of the recorded streams and verifies the decision. See the [record format and limits](replay/README.md), [selection](replay/select.json), [confirmation](replay/confirm.json) and [build records](replay/runs.json). A successful replay ends with `Offline check passed  |  a9  |  No guest started`. It cannot issue a new approval.
+**Where does the reference come from?** The [offline checker](replay/check.py) uses rational arithmetic to reconstruct the nearest binary64 word, then decimal arithmetic to round the stored value for display. Linux is a second measured platform. The checker reconstructs and compares the digests of the recorded streams and verifies the decision. See the [record format and limits](replay/README.md), [selection](replay/select.json), [confirmation](replay/confirm.json) and [build records](replay/runs.json). Offline replay cannot issue a new approval.
 
 **If replay stops**, run `python3 --version` and confirm that the current directory contains `replay/confirm.json`. For a source digest mismatch, retry from a fresh extraction of the same commit. Keep local edits separate. If only the HTML export fails because the file already exists, use `--out walkthrough-2.html` with a fresh name.
 
 ## 3. Inspect a C file
 
-In a Linux Bash shell at the repository root, inspect [a meter that reads millimeters](examples/reading/reading.c). This example checks one line of text. You need Python 3.11+, Clang 17 and C development headers. Check that `clang-17 --version` succeeds. PVE looks for the executable named `clang-17` on your `PATH`. Under WSL, use a native Linux directory for working files. Keep the same shell open for all of step 3.
+In a Linux Bash shell at the repository root, inspect [a meter that reads millimeters](examples/reading/reading.c). This example checks one line of text. You need Python 3.11+, Clang 17 and C development headers. Check that `clang-17 --version` succeeds. Look for version 17 in the first line. If the command fails, switch to a Linux environment with `clang-17` on your `PATH` or continue with [step 5](#5-follow-a-value-into-another-process). Under WSL, use a native Linux directory for working files. Keep the same shell open for all of step 3.
 
 **Before you preview the edit**, predict what happens at the upper limit. The meter accepts readings from −384.941 to +384.941 mm, including both endpoints. The sample pairs an input with its expected classification, binary64 word, character count and error code.
 
@@ -206,7 +206,15 @@ In a [separate recorded test of this reader](examples/reading/README.md), the or
 
 Use a reviewed, standalone C11 file that reads one line from standard input. For multiple translation units, start with the [project importer](guide/import-project.md).
 
-1. In the [step 3 commands](#3-inspect-a-c-file), replace `examples/reading/reading.c` in **both** `init` and `verify` with your file path. Quote paths containing spaces.
+Before creating a single-file profile, run the read-only check below from the repository root. Substitute your own path.
+
+~~~sh
+python3 -B workflow.py inspect --for-profile --input examples/reading/reading.c
+~~~
+
+Look for `TRIAL` and exit code 0. A `REVIEW` decision returns 2. Check the filename, the selected declaration and any conditional definitions before proceeding. The check covers a direct reader in the reviewed host configuration. It cannot establish how an external library will bind on QNX.
+
+1. In the [step 3 commands](#3-inspect-a-c-file), replace `examples/reading/reading.c` in **both** `init` and `verify` with your file path. Quote the path if the parent folder contains spaces. The filename itself must be a simple name such as `my_tank.c`. For `my tank.c`, use a separate copy named `my_tank.c` for both steps. Check any use of `__FILE__` before renaming a copy.
 2. Replace the two arguments after `--sample` with one input and its exact expected output, omitting the final newline. The expected output comes from your application contract.
 3. Run the block from the first line to create a fresh directory. Check `$WORK/profile/CONTRACT.md` and `$WORK/plan/plan.json` alongside the patch. If a step returns `REVIEW`, stop and read the reason before continuing.
 
@@ -266,7 +274,7 @@ This profile recognizes direct standard `strtod` calls and standalone literal `%
 
 ### Select on 24 arrays
 
-Activate your licensed QNX SDP 8 environment with `qcc`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Check [guest compatibility](guide/calendar-lab.md#guest-compatibility) first. The runner expects `uname -srm` to print `QNX 8.0.0 x86pc` and the transfer partition to appear as `/dev/hd1t6`. Use a single agreed lock path for all runs sharing the guest. Keep the lock outside the project. Each guest uses a temporary disk overlay with networking disabled.
+Activate your licensed QNX SDP 8 environment with `qcc`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Check [guest compatibility](guide/calendar-lab.md#guest-compatibility) first. The runner expects `uname -srm` to print `QNX 8.0.0 x86pc`. It mounts the transfer partition `/dev/hd1t6` read-only. Use a single agreed lock path for all runs sharing the guest. Keep the lock outside the project. Each guest uses a temporary disk overlay with networking disabled.
 
 **Stop and inspect the sources, build and both case files.** Only use `--execute-reviewed` after review. Keep the same shell for the remaining steps.
 
@@ -284,7 +292,7 @@ Read `$T/search/review.json` and compare the proposed diff with the original. Sa
 
 ### Confirm on 48 separate arrays
 
-Enter the saved selection digest as `PIN`. The command verifies the selection and rejects reused input or overlapping binary64 words. This public seed reproduces a known fixture. For a new engineering decision, reserve new data before selection.
+Enter the saved selection digest as `PIN`. Confirmation checks the selection record, rejects reused inputs or overlapping binary64 words, and repeats the comparison. The same candidate must win again. This public seed reproduces a known fixture. For a new engineering decision, reserve new data before selection.
 
 ~~~sh
 read -r -p "Selection review digest: " PIN
@@ -306,7 +314,7 @@ python3 -B -m portlab.console verify-delivery --selection "$T/search" \
   --selection-pin "$PIN" --record "$T/check" --pin "$CONFIRM_PIN"
 ~~~
 
-Expect `OFFLINE_RECHECK` with `delivery_intact: true` and `approval_issued: false`. This last command checks both decisions and the delivered source bytes without starting a guest.
+Expect `OFFLINE_RECHECK` with `"delivery_intact": true` and `"approval_issued": false`. This last command checks both decisions and the delivered source bytes without starting a guest.
 
 ### Inspect the result and roll back
 
@@ -343,21 +351,42 @@ Use the full current checkout and the Python setup from step 1. Skip this step i
 python3 -B guide/threshold/check.py --row 1 --out threshold.html
 ~~~
 
-Open the generated report. Compare the two words, then switch to Linux. Both systems made the same mistake. Changing only the display leaves the comparison unchanged. Expand **Compare the other approaches** to see why.
+Open the generated file in a browser with JavaScript enabled. Under **Confirmation**, compare **Original** and **Span edit** for case 1. Both print `31427`. The edited value is one binary64 step below that limit, so `>= 31427` changes from true to false. Switch to **Linux** and check the same case. Expand **Compare the other approaches**. Why do the two display edits leave the comparison unchanged?
 
-Now choose **Receiver set → QNX 8 → case 4**. Which process decided whether the value was at most 63220? The receiver got the bits, applied the limit itself and changed its answer from true to false. The original path got 14 of 96 boundary decisions wrong. The edited path got all 96 right.
+Choose **Receiver set → QNX 8 → case 4**. Who decided whether the value was at most 63220? The QNX receiver compared the transmitted word with its own limit. Its answer changed from true to false. On the 96 boundary cases in this separate set, the number of wrong receiver decisions fell from 14 to zero. Switching to Linux shows the calculator result only.
 
-If the file already exists, choose another output name. A source mismatch calls for a fresh, complete checkout of the same revision. Only the generated report needs to be discarded. [Inspect the reader and stage a separate trial](guide/threshold/README.md) to repeat the experiment with your own copy of TinyExpr.
+If the file already exists, choose another name after `--out` and open the file you created. Without JavaScript, run `python3 -B guide/threshold/check.py --set relay --row 4`. For QNX, look for `1` in the original row and `0` in the edited row. If a source digest differs, keep your work and retry in a clean copy of the same revision. [Inspect the reader and stage a separate trial](guide/threshold/README.md) with your own copy of TinyExpr.
+
+### Check your reasoning
+
+Answer from your results before opening the notes.
+
+1. How could two builds print the same digits and take different branches?
+2. Why keep the reader edit when it makes the printed digits worse?
+3. Which reader stayed unchanged, and why?
+4. Does a successful replay qualify your new build?
+
+<details>
+<summary>Compare your answers with the evidence</summary>
+
+1. [Array 1](#try-a-threshold) has adjacent values that give different answers to `value <= -263466.5`. That branch is an illustration. The TinyExpr receiver above made its own comparison on QNX.
+2. On [array 1](#1-compare-the-digits), the reader restores the expected word and exposes the formatting error. Only the combined edits pass both checks among the four builds shown.
+3. The reader in `src/yajl_tree.c` stayed native. [Compare a9 and a11](#review-the-two-calls). Editing it added no passing arrays.
+4. Replay checks [saved measurements](replay/README.md#what-can-be-checked-offline). A new target claim needs a [new target run](#4-run-on-qnx-8).
+
+</details>
 
 ## More labs
+**Can adding one zero change a comparison?** Try the [long decimal exercise](guide/threshold/long.md). Predict what happens to `1.` followed by 800 zeros. From this full checkout, run `python3 -B guide/threshold/long_replay.py` and compare the earlier span edit with the optional replacement. Both sets should report zero wrong comparisons for the replacement. Check why that result still leaves error flags for the caller to review.
 
-**Does a change in the last bit affect another process?** Use a checkout that contains [the archive exercise](guide/decision-path/README.md). Before opening the result, predict how a receiver would classify a supposedly unchanged snapshot if one of three readings differed by one binary64 step.
+
+**Can a one-step difference trigger an alert in another process?** Use a checkout that contains [the archive exercise](guide/decision-path/README.md). Before opening the result, predict how a receiver would classify a supposedly unchanged snapshot if one of three readings differed by one binary64 step.
 
 ~~~sh
 python3 -B guide/decision-path/check.py --row 0 --out receiver.html
 ~~~
 
-Open the generated HTML file. Compare message 0 with 104 and 112. Why would a program that always answers MATCH fail? Check the three reference words and the saved snapshot before reading the explanation. The recorded QNX programs exchanged numeric words, so this exercise tests a different path from the printed YAJL output.
+Open the generated HTML file. Compare message 0 with 104 and 112. Why would a program that always answers MATCH fail? Check the three reference words and the saved snapshot before reading the explanation. In message 0, the reply changes from `CHANGED` to `MATCH`. Both builds report `CHANGED` for message 104 and `INVALID` for 112. The QNX receiver compared three words for each valid message. It skipped the comparison for invalid input.
 
 **Transfer the technique to a configuration file.** Reuse the review you generated for this checkout, or run `python3 -B workflow.py review --out first-review` with an unused directory name. The `approved` directory holds an earlier example. This review issues no new approval. Open `evidence.html` in the review directory, choose **TOML configuration**, select **tomlc17** and search for `384.941`. Compare the final hexadecimal digit, then clear the filter. Repeat for **tomlc99**. Each library was evaluated on a separate input set. Compare the original and adapted builds within the same experiment.
 

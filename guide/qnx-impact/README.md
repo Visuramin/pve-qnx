@@ -44,7 +44,7 @@ If a candidate printed every selection row correctly but later failed the displa
 
 **What if the display must cover much larger magnitudes?** For a second, independent experiment, use `reserve.py` to compare the smaller-magnitude experiment with `wide.py` and choose three new directories for the corpus, discovery and measurement. The generator pairs a signed input near a rounding boundary with a decimal whose fixed expansion can span over 60 digits. It retains the original two-field schema and the same four production variants. Look at `observations.qnx` in each `review.json`. A nonzero `read_mismatches` signals a problem before printing. Correct reading with remaining `error_rows` signals a problem in the transcript. Compare a candidate with one operation removed to establish which operation mattered.
 
-Run the optional TinyExpr control by adding `--tiny PATH` to **both** stages. Supply the pinned LF versions of `repl.c`, `tinyexpr.c`, `tinyexpr.h` and `LICENSE` from ba2e32b. The upstream REPL uses its own number parser. This control observes output only. No TinyExpr repair is proposed. See [third-party notices](../../THIRD_PARTY.md).
+Run the optional TinyExpr control by adding `--tiny PATH` to **both** stages. Supply the pinned LF versions of `repl.c`, `tinyexpr.c`, `tinyexpr.h` and `LICENSE` from ba2e32b. The upstream REPL uses its own number parser. This control observes output only. For a separate test of a reader edit, see the [TinyExpr calculator study](../threshold/README.md). See [third-party notices](../../THIRD_PARTY.md).
 
 ## Rebuild independently
 

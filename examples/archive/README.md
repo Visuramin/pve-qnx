@@ -15,6 +15,25 @@ python3 -B workflow.py project replay --record variants/controls --out controls-
 
 Open `project-review/evidence.html` locally or [view the recorded comparison for case 82](../../guide/archive-comparison.png). Search for `481.38859531109` and inspect case 82. The three words each moved by one representable step. Compare the last digits, the label and the expected line. In **Source & diff**, find the calls in [the combined patch](record/project.patch). In **Receipt**, compare the executable identities with [the build record](record/build.json). Restore reconstructs two captures using shared bytes and verifies their hashes. Replay checks the recordings without running the C programs.
 
+<details>
+<summary>Case 82 · Read the QNX words as text</summary>
+
+Check the final digit of each word. How many readers needed a change?
+
+**[Original](record/qnx_native.txt#L82) · CHANGED**
+
+1. `c181f400f6d53262`
+2. `407e1637afb7882a`
+3. `4235a0a08e643be8`
+
+**[All three edits](record/qnx_trial.txt#L82) · MATCH**
+
+1. `c181f400f6d53261`
+2. `407e1637afb7882b`
+3. `4235a0a08e643be7`
+
+</details>
+
 Compare the number of matching QNX rows before and after each trial.
 
 - **`REJECT` (exit 2)** · `two-readers/evidence.html` improved from 66 to 100 of 120 matches. Filter the remaining errors. All twenty are in the serial channel.

@@ -60,7 +60,7 @@ function draw(){
  el('more').hidden=key==='relay';
  el('arms').replaceChildren(...(key==='relay'?[]:['b','c','m'].map(describe)));
  let desc=!ok?'Both builds reported an error. No numeric result was used.':samples.a[i][2]!==expected?
- 'Both builds print the same digits. Only the span edit gets the decision right.':samples.a[i][0]!==r.word?
+ 'The original and the span edit print the same digits. The span edit corrects the decision.':samples.a[i][0]!==r.word?
  'The original word differs even though the decision agrees. A decision check alone would miss that difference.':'Both builds agree with the reference on this input.';
  el('detail').textContent=desc+(ipc?' The receiver compared the transmitted word with the limit. Printed digits come from the separate calculator run.':key==='relay'?' This Linux run checks the expression on the same inputs. Only QNX ran the message exchange.':'');
 }

@@ -32,15 +32,15 @@ Open the new file with JavaScript enabled. Use a new filename if one already exi
 | Receiver · deliberate changes flagged | 8/8 | 8/8 |
 | Receiver · invalid messages reported | 8/8 | 8/8 |
 
-The selected patch changed all three reads. Removing one edit at a time left 14, 22, or 20 mismatches in the confirmation set. The original and selected Linux programs matched all 120 expected outputs in the receiver exercise. These are deliberately constructed cases. The snapshot comparison is an application example, not a field error rate.
+The selected patch changed all three reads. Removing one edit at a time left 14, 22, or 20 mismatches in the confirmation set. On Linux, the original and selected applications produced all 120 expected outputs. Only QNX ran the sender and receiver. These are deliberately constructed cases. The snapshot comparison is an application example, not a field error rate.
 
-**What crossed the process boundary?** Each uninstrumented program wrote its ordinary output to a file. A [QNX sender](../qnx-cost/receiver.c) read that file and sent the message ID, status and three words. A second process compared the words with the snapshot in the input. It returned its own decision for valid messages and checked invalid frames separately. Both variants rejected a truncated message and timed out on an empty channel.
+**What crossed the process boundary?** Each uninstrumented program wrote its ordinary output to a file. A [QNX sender](../qnx-cost/receiver.c) read that file and sent the message ID, status and three words. For each valid message, a second process compared the words with its own snapshot and returned its decision. For invalid input, it checked that all three words were zero before replying `INVALID`. Both variants rejected a truncated message and timed out on an empty channel.
 
 ![A sender reads the archive output file and sends the ID, status and three words. For valid messages the QNX receiver compares those words with its snapshot and replies. Message 0 changes from CHANGED to MATCH.](receiver-path.png)
 
 The independent check derives the nearest binary64 word from each decimal using exact fractions and adjacent values. It compares the receiver trace with the ordinary output and the reference. The [record](record.json) links the phases to the selected diff, the delivered source inventory, and four clean executable digests. The offline check reconstructs the ordinary streams and validates the saved decision counts. It does not recompile, exercise IPC, or issue approval.
 
-The QNX executable grew from **73,784 to 82,096 bytes**. Timings include process and file overhead. They do not establish a speedup. The [earlier fixed-patch study](../qnx-cost/README.md) and the [YAJL replay](../../replay/README.md) use different programs or inputs. Keep their counts separate.
+The QNX executable grew from **73,784 to 82,096 bytes**. The timed batches included process startup and file I/O. They excluded the message exchange and showed no reliable speedup. The [earlier fixed-patch study](../qnx-cost/README.md) and the [YAJL replay](../../replay/README.md) use different programs or inputs. Keep their counts separate.
 
 ## Repeat the experiment on QNX
 
