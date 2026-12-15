@@ -42,7 +42,7 @@ The selected patch changed all three reads. Removing one edit at a time left 14,
 
 The independent check derives the nearest binary64 word from each decimal using exact fractions and adjacent values. It compares the receiver trace with the ordinary output and the reference. The [record](record.json) links the phases to the selected diff, the delivered source inventory, and four clean executable digests. The offline check reconstructs the ordinary streams and validates the saved decision counts. It does not recompile, exercise IPC, or issue approval.
 
-The QNX executable grew from **73,784 to 82,096 bytes**. The timed batches included process startup and file I/O. They excluded the message exchange and showed no reliable speedup. The [earlier fixed-patch study](../qnx-cost/README.md) and the [YAJL replay](../../replay/README.md) use different programs or inputs. Keep their counts separate.
+The QNX executable grew from **73,784 to 82,096 bytes**. Across 18 paired runs in QEMU, the median ratio of patched to original batch time was 1.22 (range 0.82–1.96). Timing included process startup and file I/O but excluded message exchange. These measurements do not establish a speedup. The [earlier fixed-patch study](../qnx-cost/README.md) and the [YAJL replay](../../replay/README.md) use different programs or inputs. Keep their counts separate.
 
 ## Repeat the experiment on QNX
 

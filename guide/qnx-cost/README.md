@@ -30,7 +30,7 @@ A different toolchain, header or ABI may require a new baseline review. Keep a f
 
 ## Read the evidence
 
-* Compare the first differing word in `qnx_native.txt` against `qnx_trial.txt`. The text after the last pipe in the corresponding `inputs` line is the expected snapshot. Output row IDs start at zero.
+* In `$WORK/run01`, find the first line where `qnx_native.txt` and `qnx_trial.txt` differ. Read the same line in [`examples/archive/record/inputs`](../../examples/archive/record/inputs). The expected snapshot follows the last pipe. Line 1 corresponds to receiver ID 0 in `qnx-receiver.txt`.
 * In `qnx-receiver.txt`, each sender reads the actual clean CLI output. A separate process receives three 64-bit words, reads the snapshot from its own input file, recomputes the decision and replies. For an invalid row, the receiver checks that all three words are zero before replying `INVALID`. The reviewer checks it against the recorded contract. A truncated frame must return `EINVAL`. An empty channel must time out with `ETIMEDOUT`. This is a local ABI demonstration. It measures no network or IPC latency.
 * In `qnx-context.txt` and `linux-context.txt`, compare locale, type widths, rounding and consumed token length. Each `OBS` line records row, column, word, byte count, errno and finite status. The reviewer checks finite numeric rows against the original CLI words and an independent Python rational conversion.
 * Inspect `observations.json` for source and binary digests, compiler and linker calls, stage durations and host load. The reviewer checks the serial payload against captured result bytes. It relies on the integrity of the review package and provides no external attestation.

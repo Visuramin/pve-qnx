@@ -4,7 +4,7 @@ This comparison used the same 40 date inputs with two initial `errno` values and
 
 Each trial used a fresh working directory and two disposable QNX 8.0.0 x86-64 guests on the same backing image. The controller compiled five programs per platform, transferred five executables to the guest and captured five command outputs.
 
-The original and alias-only builds each [matched 13 of 17 complete output lines](../measured/checks.txt#L13-L16). Their decisions differed. The original routed or rejected 14 requests correctly and the alias-only build got 13 right. Both selected repairs matched all 17 lines. Each trial accepted one correct candidate and rejected one incorrect candidate. All submitted input sites were supported.
+The original `%Y-%m-%d` build and the `%F` shorthand build each [matched 13 of 17 complete output lines](../measured/checks.txt#L13-L16). The original routed or rejected 14 requests correctly. The shorthand build got 13 right. Both selected repairs matched all 17 lines. Each trial accepted one correct candidate and rejected one incorrect candidate. All submitted input sites were supported.
 
 One paired run, with the handwritten repair first and the PVE-generated repair second.
 

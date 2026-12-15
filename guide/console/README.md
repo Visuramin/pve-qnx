@@ -65,12 +65,12 @@ For a host-only rehearsal, add `--host-only` and use a fresh output directory. K
 
 | Status | What to do |
 |---|---|
-| `HOST_TEST` | Review the host rehearsal. No guest ran. Run a full selection before confirmation. |
+| `HOST_TEST` | PVE saved the Linux output without scoring it. No guest ran and no `review.json` was written. Run a full selection in a new directory. |
 | `KEEP` | The original met the selection criteria. Leave it in place. |
 | `REVIEW` | Inspect the reported problem. Delivery is blocked. |
 | `PROPOSED` | Save the printed `review` digest separately. Inspect the patch before confirming it on fresh inputs. |
 
-Inspect `review.json` for the earliest wrong row, measured sizes and each rejected alternative. Patches use `aN.diff`. The `aN` programs produce the ordinary transcript. The `tN` builds also record the binary64 values passed to the display.
+After a full selection, inspect `review.json` for the earliest wrong row, measured sizes and each rejected alternative. Patches use `aN.diff`. The `aN` programs produce the ordinary transcript. The `tN` builds also record the binary64 values passed to the display.
 
 Candidates must meet the output, value and negative-control requirements on both platforms. The QNX executable file can be at most 1.5 times the original size.
 

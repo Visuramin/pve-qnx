@@ -48,7 +48,7 @@ python3 -B -m portlab.guide verify-export --record checked --expect-sha256 "$con
 python3 -B -m portlab.guide verify --profile profile --project demo/documents
 ```
 
-`explain` reads the decision. `sha256sum` computes the confirmation seal digest. The export check compares the approved files, helper, license, patch, handoff and exact rebuild instructions against the measured records. Use a separate copy of `checked/approved` for each rebuild in `checked/REBUILD.md`. Compare each executable digest. To roll back, build a fresh copy of `checked/record/original` using the original recipe. Keep later edits separate. If a digest differs, retain both copies and inspect the changed source before starting over in a fresh directory.
+`explain` reads the decision. `sha256sum` computes the confirmation seal digest. The export check compares the approved files, helper, license, patch, handoff and exact rebuild instructions against the measured records. In `checked/REBUILD.md`, run each accepted build in a fresh copy of `checked/approved`. For rollback, run each `Original` block in a fresh copy of `checked/record/original`. Compare each executable’s digest with its recorded value. Keep later edits separate. If a digest differs, retain both copies and inspect the changed source before starting over in a fresh directory.
 
 ## Try a two-field sensor line
 

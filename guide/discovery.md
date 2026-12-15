@@ -22,7 +22,7 @@ The guide saves original hashes and a selected snapshot. A changed source or hea
 
 ## Define expected behavior independently
 
-Use distinct printable ASCII lines of 1–2,048 characters, up to 4,096 rows in one case array, partitioned into batches of up to 512 for execution. Each JSON case contains `input`, `expected` and `group`. The runner supplies a final LF on input. Each case launches a new process in a shared directory. Use a deterministic program with no dependence on prior files. The environment includes the C locale, UTC0, JSON_REAL_PRECISION=17 and HASHSEED=1. Limit each captured stream to 640,000 bytes.
+Use distinct printable ASCII lines of 1–2,048 characters, up to 4,096 rows in one case array, partitioned into batches of up to 512 for execution. Each JSON case contains `input`, `expected` and `group`. The runner supplies a final LF on input. Each case launches a new process in a shared directory. Use a deterministic program with no dependence on prior files. The environment includes the C locale, UTC0, JSON_REAL_PRECISION=17 and HASHSEED=1. For each build on each platform, limit the combined capture to 640,000 bytes per batch. This includes standard output, diagnostics, captured file contents and record delimiters.
 
 | Kind | Meaning of the expected string |
 |---|---|

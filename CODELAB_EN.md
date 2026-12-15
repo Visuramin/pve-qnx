@@ -117,7 +117,7 @@ Type `exit()` to return to the shell.
 
 ## 2. Decide which edits matter
 
-Check all 12 combinations and the 17 source and license files bound to the recorded controller.
+Compare all 12 recorded combinations. The `--source` option checks 17 local source and license files against the [updated controller’s regression record](replay/regression.json). Six files differ from the [original YAJL experiment](replay/runs.json), but all 96 recorded stream digests match across the two runs.
 
 ~~~sh
 python3 -B replay/check.py --all --source
@@ -295,7 +295,7 @@ python3 -B -m portlab.console select --build "$T/app/build.json" \
 
 **Which result lets you continue?** An exit code of zero can mean `HOST_TEST`, `KEEP`, or `PROPOSED`. Only `PROPOSED` lets you continue to confirmation. For `KEEP`, retain the original. For `REVIEW`, stop and inspect the reported reason. [Check the selection statuses](guide/console/README.md#3-select-without-touching-the-source).
 
-Read `$T/search/review.json` and compare the proposed diff with the original. Save the full 64-character `review` digest printed by **your selection** separately. In the recorded run the winner was `a9`. Adding `--host-only` to selection with a different output directory builds both targets and runs Linux only. Its `HOST_TEST` result cannot advance to confirmation.
+Read `$T/search/review.json` and compare the proposed diff with the original. Save the full 64-character `review` digest printed by **your selection** separately. In the recorded run the winner was `a9`. Adding `--host-only` to selection with a different output directory builds both targets and runs Linux only. A `HOST_TEST` run saves Linux output without scoring it or writing `review.json`. Run a full selection before confirmation.
 
 ### Confirm on 48 separate arrays
 
@@ -366,7 +366,7 @@ python3 -B guide/threshold/check.py --row 1 --out threshold.html
 
 Open the generated file in a browser with JavaScript enabled. Under **Confirmation**, compare **Original** and **Span edit** for case 1. Both print `31427`. The edited value is one binary64 step below that limit, so `>= 31427` changes from true to false. Switch to **Linux** and check the same case. Expand **Compare the other approaches**. Why do the two display edits leave the comparison unchanged?
 
-Choose **Receiver set → QNX 8 → case 4**. Who decided whether the value was at most 63220? The QNX receiver compared the transmitted word with its own limit. Its answer changed from true to false. On the 96 boundary cases in this separate set, the number of wrong receiver decisions fell from 14 to zero. Switching to Linux shows the calculator result only. For **Invalid input**, read the [error status](guide/threshold/README.md#what-did-the-other-process-decide). The receiver skips the numeric comparison.
+Choose **Receiver set → QNX 8 → case 4**. Who decided whether the value was at most 63220? The QNX receiver compared the transmitted word with its own limit. Its answer changed from true to false. On the 96 boundary cases in this separate set, the number of wrong receiver decisions fell from 14 to zero. Switching to Linux shows the calculator result only. For **Invalid input** (calculator cases 104–111), the receiver [replies `-1`](guide/threshold/README.md#what-did-the-other-process-decide) without comparing a number. Ignore the report’s comparison note for these cases.
 
 If the file already exists, choose another name after `--out` and open the file you created. Without JavaScript, run `python3 -B guide/threshold/check.py --set relay --row 4`. For QNX, look for `1` in the original row and `0` in the edited row. If a source digest differs, keep your work and retry in a clean copy of the same revision. [Inspect the reader and stage a separate trial](guide/threshold/README.md) with your own copy of TinyExpr.
 

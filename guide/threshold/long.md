@@ -62,7 +62,7 @@ do
 done
 ~~~
 
-Expect `0 0 0` for both groups. The unmodified REPL may warn about an unused `line` parameter. Its prompt stream contains one `> ` per line and one at EOF. Check build and process exit codes and keep the original input with both outputs. Scoring compares the supplied files and cannot authenticate a build or a guest. A mismatch returns 1. An invalid input file or incomplete trace returns 13. Restore a matched checkout, check the line endings and start again in an unused directory. Return to the unmodified source to undo the trial.
+Expect `Errors in value / text / decision 0 0 0` for each group. These counts exclude `errno` and floating-point flags. Check both separately in the trace. The unmodified REPL may warn about an unused `line` parameter. Its prompt stream contains one `> ` per line and one at EOF. Check build and process exit codes and keep the original input with both outputs. Scoring compares the supplied files and cannot authenticate a build or a guest. A mismatch returns 1. An invalid input file or incomplete trace returns 13. Restore a matched checkout, check the line endings and start again in an unused directory. Return to the unmodified source to undo the trial.
 
 ### Repeat on QNX
 

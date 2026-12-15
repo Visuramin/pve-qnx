@@ -26,7 +26,8 @@ export a compatible discovery contract.
    eligible host objects only within this process. A failed pass clears
    both. Restart the session after toolchain or environment changes.
 3. Inspect `refresh.object_hits` and `refresh.object_builds` for actual
-   reuse and compilation. `build.commands` gives the complete clean recipe.
+   reuse and compilation. For a clean build, read `build.commands` for the
+   compile and archive steps and `build.link` for the final link command.
    Each pass rebuilds local archives, cross-compiles any requested QNX
    objects and relinks the selected target. The session retains at most
    64 MiB of host object data. Larger builds may need additional compiles.
@@ -37,8 +38,9 @@ export a compatible discovery contract.
    and investigate the discrepancy before acting on either report.
 
 With a configured QNX SDP 8 environment, `--qnx-link` adds a temporary
-x86-64 build. Compare `cross_link.commands`, archive member inputs, link
-order and binary digest. Both builds leave `execution` at `UNMEASURED`.
+x86-64 build. Check `cross_link.commands` and `cross_link.link` for the
+compile and link steps. Compare archive inputs, link order and the binary
+digest. Both builds leave `execution` at `UNMEASURED`.
 Run reviewed applications separately on the intended target before relying
 on a behavioral result.
 

@@ -4,7 +4,7 @@
 
 **A passing output test can hide a wrong value.** PVE helps you decide which C calls to change when porting a program from Linux to QNX 8. On the Linux host, PVE uses Clang to find supported conversion and formatting calls. It generates candidate patches and tests them on both systems.
 
-On QNX 8, the YAJL 2.1.0 diagnostic printed the expected digits for 34 of 48 arrays. **In 25 of those 34, at least one wrong value reached the display call.** Changing two calls raised the number of arrays with correct values and text from **9 of 48 to 48 of 48**.
+In an x86-64 QEMU guest running QNX 8, the YAJL 2.1.0 diagnostic printed the expected digits for 34 of 48 arrays chosen to stress rounding boundaries. **In 25 of those 34, at least one wrong value reached the display call.** Changing two calls raised the number of arrays with correct values and text from **9 of 48 to 48 of 48**.
 
 [Start offline](#quick-start-with-offline-verification) · [Codelab](CODELAB_EN.md) · [Demo](https://www.youtube.com/watch?v=M4wObQleLnM) · [Inspect a C file](CODELAB_EN.md#3-inspect-a-c-file) · [Run on QNX](CODELAB_EN.md#4-run-on-qnx-8) · [Evidence](#why-check-both-values-and-output) · [Scope](#scope-and-limitations)
 

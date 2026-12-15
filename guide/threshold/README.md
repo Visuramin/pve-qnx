@@ -47,7 +47,7 @@ On **96 further boundary inputs**, the original receiver path gave eight false p
 
 ## Inspect or rerun on Linux
 
-Use x86-64 Linux, Python 3.11+, Clang 17 (`clang-17`), C headers and the C locale. Obtain your own copy of the [pinned revision](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0). Set `SOURCE` to its absolute path. Keep the original LF bytes of `tinyexpr.c`, `tinyexpr.h`, `repl.c` and `LICENSE`. Start in the PVE root.
+Use x86-64 Linux, Python 3.11+, Clang 17 (`clang-17`), C headers and the C locale. Obtain your own copy of the [pinned revision](https://github.com/codeplea/tinyexpr/tree/ba2e32bbcc2d1e644a7e132d24c2f542821cabe0). Set `SOURCE` to the absolute path of that checkout. The [bundled inspection example](../../qualification/upstream/tinyexpr/) lacks `repl.c`. Keep the original LF bytes of `tinyexpr.c`, `tinyexpr.h`, `repl.c` and `LICENSE`. Start in the PVE root.
 
 ~~~sh
 T=$(mktemp -d)
