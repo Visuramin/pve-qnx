@@ -96,7 +96,10 @@ def replay(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--row", type=int, help="inspect a receiver message ID from 0 to 119")
+    parser.add_argument("--out", type=Path, help="create a new offline HTML message viewer")
     args = parser.parse_args()
+    if args.out and (args.out.suffix.lower() != ".html" or args.out.exists()):
+        parser.error("Choose an unused .html filename. Existing files are preserved.")
     if args.row is not None and not 0 <= args.row < 120:
         parser.error("Use a zero-based message ID from 0 to 119.")
     data = study()
@@ -113,6 +116,20 @@ def main():
     for name in ("native", "trial", "expected"):
         print(f"{name.capitalize():10}", result["rows"][i][name])
     print("No guest started. No new approval issued.")
+    if args.out:
+        cards = []
+        for observed, case in zip(result["rows"], rows):
+            state = observed["expected"].split()[0]
+            note = {"MATCH": "Retained match", "CHANGED": "Retained alert",
+                    "INVALID": "Invalid input"}[state]
+            cards.append(dict(observed, input=case["input"],
+                              note="False alarm resolved" if observed["corrected"] else note))
+        template = (HERE/"receiver.html").read_text(encoding="utf-8")
+        require(template.count("/*RECORDS*/null") == 1, "Viewer template differs")
+        payload = json.dumps(cards, ensure_ascii=True).replace("<", "\\u003c")
+        with args.out.open("x", encoding="utf-8") as stream:
+            stream.write(template.replace("/*RECORDS*/null", payload))
+        print("Open", args.out, "in a browser with JavaScript enabled.")
 
 
 if __name__ == "__main__":

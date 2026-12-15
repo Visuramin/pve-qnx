@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVE · What changed at the receiver?</title>
+<style>
+*{box-sizing:border-box}body{background:#071725;color:#eff7ff;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:930px;margin:auto;padding:3vw 4vw 4rem}h1{font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.06;letter-spacing:-.035em;margin:.6em 0 .4em}p{max-width:70ch;color:#c6dbea}small,.tag{font-size:.83rem;color:#80e6d1;font-weight:700;letter-spacing:.045em}section{margin:1.4rem 0;padding:1.2rem 0;border-top:1px solid #376073}h2{margin:0 0 .5rem;font-size:1.15rem}button,select{background:#12344a;color:#fff;border:1px solid #58859c;border-radius:.4rem;font:inherit;padding:.5rem .65rem;cursor:pointer;min-height:44px}button:hover,select:hover{background:#235067}button:focus-visible,select:focus-visible{outline:3px solid #ffcd8a;outline-offset:3px}.flex{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.tile{flex:1 1 190px;min-width:0;background:#10283a;border-radius:.5rem;padding:1rem}.num{font-size:1.55rem;color:#82efd1;line-height:1.2;font-weight:700}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:.85rem 0}.grid button{padding:0;min-width:0;font:700 .87rem/1.3 monospace}.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}.grid .resolved{color:#ffd49a;background:#462d1f}.grid .alert{color:#92f5df;background:#0b3939}.grid .invalid{background:#28334c;color:#e4ddff}code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.55 ui-monospace,monospace}mark{color:#ffdbac;background:#6c3820}.row{margin:1rem 0}.legend{font-size:.92rem;color:#c6dbea}.legend b{color:#fff}.outcome{font-weight:700;font-size:1.08rem}#detail{scroll-margin:1rem}
+@media(max-width:720px){.grid{grid-template-columns:repeat(6,1fr)}.grid button{font-size:.79rem}.flex>.tile{flex-basis:100%}main{padding:1.2rem .9rem 2rem}}
+</style>
+<main>
+<div class="tag">PVE &nbsp; / &nbsp; ARCHIVE &nbsp; / &nbsp; QNX 8.0.0 · x86-64 QEMU</div>
+<h1>Did the archive really change?</h1>
+<p>The original program raised false alarms for 60 of 104 matching snapshots. After the patch, the receiver recognized every match and still flagged all eight deliberate changes.</p>
+<div class="flex">
+<div class="tile"><small>1 · SELECT</small><div class="num">8 variants</div>48 inputs · 3 calls</div>
+<div class="tile"><small>2 · CONFIRM</small><div class="num">41 → 0</div>mismatched rows out of 72</div>
+<div class="tile"><small>3 · RECEIVE</small><div class="num">60 → 0</div>false alarms in 120 messages</div>
+</div>
+<section id="detail" aria-live="polite" aria-atomic="true"></section>
+<div class="flex"><button id="first">First correction</button><button id="alarm">Deliberate change</button><button id="bad">Invalid input</button></div>
+<section>
+<h2>Explore the 120 recorded messages</h2>
+<div class="legend"><b>+</b> corrected &nbsp; <b>=</b> retained match &nbsp; <b>!</b> retained alert &nbsp; <b>×</b> invalid</div>
+<div class="grid" id="grid"></div>
+<p>Each ID identifies one message, starting at zero. The sender read three 64-bit words from a clean program run. The receiver checked them against the saved snapshot. Invalid rows carry a status only.</p>
+<p>This offline view uses synthetic inputs and recorded process output. No guest starts and no approval is issued. The timing study measured the application batch separately.</p>
+</section>
+<noscript>Enable JavaScript for the row viewer or run the offline command with --row 0.</noscript>
+</main>
+<script>
+"use strict";
+const records=/*RECORDS*/null;
+const el=id=>document.getElementById(id);
+function show(id,scroll){
+  const r=records[id], detail=el("detail");
+  detail.replaceChildren();
+  function add(parent,tag,value,cls=""){
+    const node=document.createElement(tag);node.className=cls;
+    node.textContent=value;parent.append(node);return node;
+  }
+  add(detail,"h2","Message "+id+" · "+r.note);
+  if(r.input.includes("|")){
+    const parts=r.input.split("|");
+    add(detail,"code",parts.slice(0,3).join("  ·  "),"row");
+    add(detail,"small","SAVED SNAPSHOT");
+    add(detail,"code",parts[3].match(/.{16}/g).join("  "));
+  } else add(detail,"code",r.input);
+  const bar=add(detail,"div","","flex row");
+  const ref=r.expected.split(" ");
+  for(const [tag,name] of [["Original","native"],["Selected patch","trial"],["Reference","expected"]]){
+    const box=add(bar,"div","","tile");
+    add(box,"small",tag);
+    const [status,...words]=r[name].split(" ");
+    add(box,"div",status,"outcome");
+    words.forEach((w,i)=>{
+      const c=add(box,"code","");
+      for(let k=0;k<w.length;k++)add(c,w[k]===ref[i+1][k]?"span":"mark",w[k]);
+    });
+  }
+  add(detail,"div",r.note==="Invalid input"?"The sender reported invalid input. No comparison of numeric words took place.":r.note==="Retained alert"?"The saved snapshot differs from the exact reference. Both builds triggered the expected alert.":r.corrected?"Highlighted digits differ from the independent reference. Only the original build triggered an alert.":"Both builds agree with the reference and the saved snapshot.","legend");
+  [...el("grid").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===id)));
+  if(scroll)detail.scrollIntoView({block:"start"});
+}
+records.forEach((r,i)=>{
+ const b=document.createElement("button");
+ const symbol=r.corrected?"+":r.note==="Retained alert"?"!":r.note==="Invalid input"?"×":"=";
+ b.className=({"+":"resolved","!":"alert","×":"invalid"})[symbol]||"";
+ b.textContent=symbol+i;
+ b.setAttribute("aria-label","Message "+i+", "+r.note);
+ b.onclick=()=>show(i,true);el("grid").append(b);
+});
+for(const [key,i] of [["first",0],["alarm",104],["bad",112]])el(key).onclick=()=>show(i,true);
+show(0,false);
+</script>
+</html>
