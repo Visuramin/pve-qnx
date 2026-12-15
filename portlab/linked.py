@@ -13,7 +13,7 @@ from .target import digest
 
 
 def _bounded_index(index, parameter, count):
-    """Prove a literal, a parameter-selected literal pair or a masked int is in bounds."""
+    """Prove a bounded index without assuming the sign of an int argument."""
     def literal(expr):
         node = sites._bare(expr)
         return node.get("kind") == "IntegerLiteral" and 0 <= int(node["value"]) < count
@@ -22,8 +22,24 @@ def _bounded_index(index, parameter, count):
     if literal(node):
         return True
     args = node.get("inner", [])
+    if node.get("kind") == "BinaryOperator" and node.get("opcode") == "%" and len(args) == 2:
+        # C permits a negative remainder for signed division. Check the
+        # arithmetic type after promotions, not just the literal's spelling.
+        if sites._type(node) != "unsigned int":
+            return False
+        left, right = map(sites._bare, args)
+        if (left.get("kind") in ("CStyleCastExpr", "ImplicitCastExpr")
+                and left.get("castKind") == "IntegralCast" and sites._type(left) == "unsigned int"):
+            left = sites._bare(left["inner"][0])
+        if right.get("kind") == "ImplicitCastExpr" and right.get("castKind") == "IntegralCast":
+            right = sites._bare(right["inner"][0])
+        return (bindings._ref(left) == parameter["id"] and right.get("kind") == "IntegerLiteral"
+                and 0 < int(right["value"]) <= count)
     if not args or bindings._ref(sites._bare(args[0])) != parameter["id"]:
         return False
+    if (node.get("kind") == "BinaryOperator" and node.get("opcode") in ("==", "!=", "<", "<=", ">", ">=")
+            and len(args) == 2 and sites._bare(args[1]).get("kind") == "IntegerLiteral"):
+        return count >= 2  # C comparisons yield 0 or 1.
     if node.get("kind") == "ConditionalOperator" and len(args) == 3:
         return all(literal(arm) for arm in args[1:])
     # The right operand is a nonnegative int literal smaller than count.

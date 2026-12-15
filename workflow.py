@@ -20,6 +20,69 @@ from portlab.qualification import evaluate_qualification, install_qualified, run
 from portlab.preview import inspect_one as inspect_source
 from portlab.fixed_trial import evaluate as evaluate_format, qualify as qualify_format
 
+
+def review_source(args):
+    """Check the active host translation unit before offering a source trial."""
+    from portlab import intake, multisite, preview
+    from portlab.discover import publish
+    from portlab.field import require
+    from portlab.source_review import compiler_flags
+    from portlab.target import digest
+    import re
+
+    path, includes, defines = args.input, args.include_dir, args.define
+    require(path.is_file() and not path.is_symlink() and path.suffix == ".c",
+            "Select a regular C translation unit.")
+    require(all(Path(p).is_dir() for p in includes)
+            and all(re.fullmatch(r"[A-Za-z_]\w*(?:=[A-Za-z0-9_]+)?", x, re.ASCII) for x in defines),
+            "Check the include directories and use NAME or NAME=value definitions.")
+    if getattr(args, "for_profile", False):
+        from portlab import project
+        require(not (args.out or includes or defines),
+                "Use --for-profile with --input alone for a standalone reader.")
+        try:
+            project.path_ok(path.name)
+        except ValueError as exc:
+            raise ValueError("Use a simple filename such as my_tank.c for the profile. "
+                             "Quote folders with spaces. Keep your original and check any "
+                             "use of __FILE__ before renaming a copy.") from exc
+    source = path.resolve()
+    options = [*compiler_flags(includes, defines), f"-fmacro-prefix-map={source}={source.name}"]
+
+    def context():
+        require(not path.is_symlink() and path.resolve() == source, "Source path changed.")
+        raw = digest(source.read_bytes())
+        active = digest(preview.clang(options, "-E", "-dD", str(source)))
+        intake.check_symbols(multisite._ast(source, options))
+        # An optimized translation unit can activate another symbol or call site.
+        optimized = [*options, "-O2"]
+        intake.check_symbols(multisite._ast(source, optimized))
+        return raw, active, digest(preview.clang(optimized, "-E", "-dD", str(source)))
+
+    before = context()
+    if not args.out:
+        fn = inspect_source if args.mode == "inspect" else multisite.analyze
+        report = fn(path, includes, defines)
+        checksum = report.get("source_sha256", report.get("site", {}).get("source_sha256"))
+        require(context() == before and (report["decision"] != "TRIAL" or checksum == before[0]),
+                "Source or active headers changed during inspection.")
+        return report
+    out = args.out
+    require(out.parent.is_dir() and not out.exists() and not any(
+            p.is_symlink() for p in (out, *out.absolute().parents)), "Choose an unused output directory without links.")
+    with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
+        trial = Path(scratch) / "trial"
+        if args.mode == "inspect":
+            report = preview.preview(path, trial, includes, defines)
+            checksum = report["site"]["source_sha256"]
+        else:
+            report = multisite.preview(path, trial, includes, defines, args.site)
+            checksum = report["source_sha256"]
+        require(checksum == before[0] and context() == before,
+                "Source or active headers changed during preview. Review the project again.")
+        publish(trial, out)
+        return report
+
 def companion(record):
     folder = record.parent / "jansson-record"
     return folder if folder.exists() else None
@@ -82,6 +145,9 @@ def main():
     run.add_argument("--seed",help="repeat a particular relay input set")
     scan=cmds.add_parser("inspect",help="locate a direct decimal conversion or explain why source needs review")
     scan.add_argument("--input",type=Path,required=True)
+    scan.add_argument("--for-profile", action="store_true",
+                      help="check a standalone reader before guide init. Quote folders with spaces. "
+                           "Use a simple .c filename such as my_tank.c. REVIEW exits with code 2.")
     scan.add_argument("--out",type=Path,help="preview one direct conversion in a new directory and compile both host objects")
     scan.add_argument("-I", "--include-dir", action="append", default=[], help="include directory used by the build")
     scan.add_argument("-D", "--define", action="append", default=[], help="build macro, optionally NAME=value")
@@ -111,6 +177,8 @@ def main():
     a=p.parse_args()
     try:
         if a.mode=="project":
+            if a.action in ("scan", "preview", "verify"):
+                intake.check_project_symbols(*project.load_contract(a.contract))
             return project.run(a)
         if a.mode=="import-project":
             return intake.run(a)
@@ -130,16 +198,37 @@ def main():
             print(json.dumps(result, ensure_ascii=True, allow_nan=False))
             return discover.CODES[result['status']]
         if a.mode in ('discover','proof'):
+            if a.mode == 'discover' and (a.plan or a.execute_reviewed) and shutil.which("clang-17"):
+                try:
+                    base, build = discover.inputs(a.build)
+                    units = project.configuration(dict(build, selected={}, rows=[]))
+                    intake.check_project_symbols(base, build, units)
+                except (OSError, ValueError, TypeError, KeyError, IndexError, subprocess.SubprocessError) as error:
+                    return discover.emit(dict(status='REVIEW', reason=str(error),
+                                              next='Check the build, headers and linked symbols.'))
             return discover.run(a)
         if a.mode=="field":
             from portlab.field import run as measure_application
+            if a.input and a.contract and a.execute_reviewed and a.disk:
+                from portlab import field
+                plan = field.read(a.contract)
+                field.check_plan(plan)
+                field.require(a.input.is_file() and not a.input.is_symlink() and a.input.suffix == ".c",
+                              "Use a regular C file for a fresh field measurement.")
+                raw = a.input.read_bytes()
+                field.require(field.digest(raw) == plan["source_sha256"], "Field source differs from the contract.")
+                # The field runner compiles one self-contained unit in a clean directory.
+                with tempfile.TemporaryDirectory() as temp:
+                    base = Path(temp)
+                    (base/a.input.name).write_bytes(raw)
+                    unit = dict(path=a.input.name, includes=[], defines=plan["defines"])
+                    intake.check_project_symbols(base, dict(files={a.input.name: plan["source_sha256"]}, libraries=["m"]),
+                                                 [unit])
             return measure_application(a)
         if a.mode=="scan":
-            from portlab.multisite import preview, analyze
             if not shutil.which("clang-17"):raise ValueError("Source analysis needs Clang 17 on Linux or WSL.")
             if a.site and not a.out: raise ValueError("Use --out to preview selected sites.")
-            result=(preview(a.input,a.out,a.include_dir,a.define,a.site) if a.out else
-                    analyze(a.input,a.include_dir,a.define))
+            result=review_source(a)
             print(json.dumps(result,indent=2))
             return 0 if result["decision"]=="TRIAL" else 2
         if a.mode=="jansson":
@@ -157,12 +246,9 @@ def main():
             review_bundle(a.record, a.out)
         elif a.mode=="inspect":
             if not shutil.which("clang-17"):raise ValueError("Clang 17 is required for source inspection. Use replay to inspect the bundled results.")
-            if a.out is not None:
-                from portlab.preview import preview
-                result=preview(a.input, a.out, includes=a.include_dir, defines=a.define)
-            else:
-                result=inspect_source(a.input, includes=a.include_dir, defines=a.define)
+            result=review_source(a)
             print(json.dumps(result,indent=2))
+            return 0 if result["decision"] == "TRIAL" else 2
         elif a.mode=="doctor":
             print("Offline replay: Python",sys.version.split()[0])
             for name in ("clang-17","qcc","qemu-img","qemu-system-x86_64","qemu-system-aarch64"):

@@ -1,6 +1,5 @@
 """Write a self-contained view of the checked YAJL recordings."""
 import argparse
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -21,12 +20,14 @@ def main():
                for key in check.LABELS}
     data = dict(ref=rows, builds=samples, names=check.LABELS,
                 inputs=[r["input"] for r in sheet["contract"]["rows"]])
-    payload = json.dumps(data, ensure_ascii=True).replace("<", "\\u003c")
-    template = (check.HERE / "view.html").read_text(encoding="utf-8")
-    with dest.open("x", encoding="utf-8") as file:
-        file.write(template.replace("/*RECORDS*/null", payload))
+    sys.path.insert(0, str(check.HERE.parent))
+    from portlab.offline_report import publish
+    publish(check.HERE / "view.html", dest, "const data=/*RECORDS*/null", data)
     print("Open", dest, "in a browser.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError) as exc:
+        sys.exit(f"Report withheld. {exc}")

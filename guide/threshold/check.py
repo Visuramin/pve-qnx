@@ -122,10 +122,11 @@ def main():
                   x['false_negative']+x['false_positive'],'->',y['false_negative']+y['false_positive'],
                   'of',x['rows']-16)
         if args.out:
-            body=(HERE/'compare.html').read_text(encoding='utf8')
-            values=json.dumps([inputs,rec['observations'],args.set,args.row],separators=(',',':')).replace('<','\\u003c')
-            with args.out.open('x',encoding='utf8') as f:
-                f.write(body.replace('/*ROWS*/null',values))
+            sys.path.insert(0, str(HERE.parents[1]))
+            from portlab.offline_report import publish
+            publish(HERE / "compare.html", args.out,
+                    "const [inputs,observations,set,row]=/*ROWS*/null",
+                    [inputs, rec["observations"], args.set, args.row])
             print('Open',args.out)
     except FileExistsError:
         parser.exit(2,'The file already exists. Use a new output filename.\n')

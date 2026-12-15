@@ -111,6 +111,7 @@ def _compile(root, base, row, number):
     compiler = _tool(args)
     require(compiler in _COMPILERS and args.count("-c") == 1, "Expected one C compilation with -c.")
     flags, normalized = [], []
+    dependencies = {}
     output = source = None
     i = 1
     while i < len(args):
@@ -121,6 +122,17 @@ def _compile(root, base, row, number):
             output = _inside(root, cwd, value)
             continue
         if op == "-c":
+            continue
+        if op in ("-MD", "-MMD", "-MP", "-MF", "-MT"):
+            # These flags only request Make dependency data. Retain the recipe
+            # but never let inspection create or replace a project depfile.
+            require(op not in dependencies, "Repeated Make dependency option.")
+            if op in ("-MF", "-MT"):
+                require(i < len(args), "Missing Make dependency path.")
+                dependencies[op] = _inside(root, cwd, args[i])
+                i += 1
+            else:
+                dependencies[op] = True
             continue
         if op in ("-I", "-iquote", "-isystem", "-include"):
             name = _inside(root,cwd,value,"file" if op == "-include" else "dir")
@@ -143,6 +155,11 @@ def _compile(root, base, row, number):
     output = output or _inside(root,cwd,Path(file).stem+".o")
     require(output.endswith(".o") and ("output" not in row or _inside(root,cwd,row["output"])==output),
             "Object output and compilation metadata disagree.")
+    if dependencies:
+        require(len({"-MD", "-MMD"} & dependencies.keys()) == 1
+                and dependencies.get("-MT", output) == output
+                and dependencies.get("-MF", output+".d") in (output+".d", output[:-2]+".d"),
+                "Use -MD or -MMD with this object's own optional -MT and .d file.")
     def mask(text):
         return text.replace(str(root),"$ROOT").replace(root.as_posix(),"$ROOT")
     record = {"number":number,"directory":folder,"file":file,"output":output,
@@ -235,11 +252,38 @@ def _load(root, base, args):
         return _records(root, folder or base, text)
     build = root/_inside(root,root,str(args.cmake.absolute()),"dir")
     rows = read(_small(build/"compile_commands.json"))
-    links = sorted((build/"CMakeFiles").glob("*.dir/link.txt"))
-    require(1<=len(links)<=128, "Expected CMakeFiles/*.dir/link.txt. Otherwise supply --database and --link.")
-    texts = [_small(root/_inside(root,root,str(p),"file")).read_text(encoding="utf-8") for p in links]
-    require(sum(map(len,texts)) <= _LIMIT,"CMake link metadata too large.")
-    _, archives, targets = _records(root,build,"\n".join(texts),cmake=True)
+    require(type(rows) is list and 1 <= len(rows) <= 512, "Expected 1–512 CMake compilations.")
+    folders = {build}
+    for row in rows:
+        require(type(row) is dict and "directory" in row, "Missing CMake compilation directory.")
+        folder = root / _inside(root, base, row["directory"], "dir")
+        require(folder.is_relative_to(build), "CMake working directory outside the selected build.")
+        folders.add(folder)
+        if "output" in row:
+            # Unix Makefiles records output from the top build directory.
+            # The actual -o argument is relative to the compile working directory.
+            # _compile still requires both identities to agree.
+            row["output"] = str(root / _inside(root, build, row["output"]))
+    archives, targets = {}, {}
+    count = size = 0
+    for folder in sorted(folders):
+        # Only inspect the recorded working directories, never arbitrary
+        # parallel build trees below the CMake root.
+        metadata = folder / "CMakeFiles"
+        if not metadata.exists():
+            continue
+        _inside(root, root, str(metadata), "dir")
+        for path in sorted(metadata.glob("*.dir/link.txt")):
+            file = _small(root / _inside(root, root, str(path), "file"))
+            count += 1
+            size += file.stat().st_size
+            require(count <= 128 and size <= _LIMIT, "CMake link metadata too large.")
+            _, libs, programs = _records(root, folder, file.read_text(encoding="utf-8"), cmake=True)
+            require(not (libs.keys() & archives.keys() or programs.keys() & targets.keys()),
+                    "Repeated CMake output. Check the selected build tree.")
+            archives.update(libs)
+            targets.update(programs)
+    require(count, "Expected CMakeFiles/*.dir/link.txt. Otherwise supply --database and --link.")
     return rows, archives, targets
 
 
@@ -316,6 +360,32 @@ def _context(root, recipe):
     return raw, digest(pre), deps, b"\n".join(active)
 
 
+def check_symbols(ast):
+    # A sibling can replace the library symbol without ever using its C name.
+    # Stop before offering any other unit's direct or linked calls for trial.
+    for node in ast["inner"]:
+        if node.get("kind") not in ("FunctionDecl", "VarDecl"):
+            continue
+        if node.get("mangledName", node.get("name")) == "strtod":
+            require(node.get("name") == "strtod" and node["kind"] == "FunctionDecl"
+                    and not any(n.get("kind") in ("AliasAttr", "IFuncAttr", "CompoundStmt") for n in node.get("inner", [])),
+                    "The link redirects the strtod symbol. Check local definitions, aliases and assembly names.")
+
+
+def check_project_symbols(base, plan, units):
+    """Check each original host recipe, including declarations enabled only at -O2."""
+    require(project.inventory(base) == plan["files"], "The reviewed project has changed.")
+    commands, _ = project.commands("linux_native", units, plan)
+    for cmd in commands:
+        # Keep the exact working directory, definitions and include order.
+        # Check both the analysis context and the optimized link context.
+        for flags in (cmd[1:-4], [opt for opt in cmd[1:-4] if opt != "-O2"]):
+            ast = json.loads(_invoke([cmd[0], *flags, "-Xclang", "-ast-dump=json",
+                                      "-fsyntax-only", cmd[-3]], base))
+            check_symbols(ast)
+    require(project.inventory(base) == plan["files"], "Source or headers changed during symbol checks.")
+
+
 def _inspect(root, recipe, context=None, linked=False):
     entry,flags,source=recipe
     cwd=root/entry["directory"]
@@ -323,6 +393,7 @@ def _inspect(root, recipe, context=None, linked=False):
     ast=json.loads(_invoke(["clang-17",*flags,"-Werror=incompatible-pointer-types",
                             "-Werror=incompatible-pointer-types-discards-qualifiers",
                             "-Xclang","-ast-dump=json","-fsyntax-only",source],cwd))
+    check_symbols(ast)
     report=bindings.classify(ast,raw,multisite._classify(ast,raw),active)
     calls=sum(1 for n in tree_nodes(ast) if n.get("kind")=="CallExpr"
               and "includedFrom" not in n["range"]["begin"].get("expansionLoc",n["range"]["begin"]))

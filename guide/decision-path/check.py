@@ -124,11 +124,8 @@ def main():
                     "INVALID": "Invalid input"}[state]
             cards.append(dict(observed, input=case["input"],
                               note="False alarm resolved" if observed["corrected"] else note))
-        template = (HERE/"receiver.html").read_text(encoding="utf-8")
-        require(template.count("/*RECORDS*/null") == 1, "Viewer template differs")
-        payload = json.dumps(cards, ensure_ascii=True).replace("<", "\\u003c")
-        with args.out.open("x", encoding="utf-8") as stream:
-            stream.write(template.replace("/*RECORDS*/null", payload))
+        from portlab.offline_report import publish
+        publish(HERE / "receiver.html", args.out, "const records=/*RECORDS*/null", cards)
         print("Open", args.out, "in a browser with JavaScript enabled.")
 
 

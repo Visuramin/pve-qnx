@@ -6,21 +6,52 @@
 :root{color-scheme:dark;--bg:#081523;--ink:#f4f5ed;--line:#294154;--dim:#b2c6d6;--mint:#74f0ce;--amber:#ffaf70}
 *{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--ink);font:17px/1.5 'Segoe UI',sans-serif;max-width:1180px;padding:2.4vw 4vw}header,nav,section,.head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.head{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:15px;color:var(--dim)}header b{font-size:21px;color:var(--mint);letter-spacing:.08em}h1{font-size:clamp(25px,4.1vw,49px);line-height:1.14;letter-spacing:-.035em;margin:.6em 0}h2{font-size:22px;margin:0}nav{gap:7px;margin:12px 0}button,select{font:inherit;color:var(--ink);cursor:pointer;background:#122539;padding:8px 13px;border:1px solid #3b586d;border-radius:7px}button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--mint)}[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#082331}#total{font-size:22px;color:var(--mint);margin-left:auto;font-weight:600}
 #grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:18px 0 10px}#grid button{font:17px/1.5 Consolas,monospace;white-space:nowrap;padding:4px 0;letter-spacing:.02em;background:#142c40;color:var(--dim);border:1px solid var(--line)}#grid .pair{color:var(--mint);background:#0a3a36}#grid .miss{color:var(--amber);background:#392723}#grid button[aria-current=true]{outline:2px solid var(--ink);color:var(--ink)}
-.note{font-size:15px;color:var(--dim);margin:.4em 0 1.3em}.note span{display:inline-block;margin-right:17px}section{gap:9px}section button{font-size:16px;padding:5px 11px}.r{margin-left:auto}code{font:1em Consolas,monospace;overflow-wrap:anywhere}#entry{display:block;padding:9px 0;color:var(--dim);font-size:16px}.table{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:center}.table>*{border-top:1px solid var(--line);padding:8px 0;display:block;font-size:clamp(16px,2vw,24px)}.table b{color:var(--dim);font-size:14px;text-transform:uppercase;letter-spacing:.12em}.hit{color:var(--mint)}.bad{color:var(--amber)}#msg{font-size:20px;line-height:1.35;font-weight:600;margin:9px 0}footer{color:var(--dim);font-size:15px;border-top:1px solid var(--line);padding:12px 0}
-@media(max-width:760px){#grid{grid-template-columns:repeat(6,1fr)}#grid button{font-size:15px}body{font-size:15px}#total{margin:0}.r{margin-left:0}header{gap:2px}.table{grid-template-columns:23% 27% 50%}.table b{font-size:11px}.table>*{font-size:clamp(12px,3.7vw,18px)}#msg{font-size:17px}}
+.note{font-size:15px;color:var(--dim);margin:.4em 0 1.3em}.note span{display:inline-block;margin-right:17px}section{gap:9px}section button{font-size:16px;padding:5px 11px}.r{margin-left:auto}code{font:1em Consolas,monospace;overflow-wrap:anywhere}#entry{display:block;padding:9px 0;color:var(--dim);font-size:16px}.table{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:center}.table [role=row]>*{border-top:1px solid var(--line);padding:8px 0;display:block;font-size:clamp(16px,2vw,24px)}.table [role=columnheader]{color:var(--dim);font-size:14px;text-transform:uppercase;letter-spacing:.12em}.hit{color:var(--mint)}.bad{color:var(--amber)}#msg{font-size:20px;line-height:1.35;font-weight:600;margin:9px 0}footer{color:var(--dim);font-size:15px;border-top:1px solid var(--line);padding:12px 0}
+@media(max-width:760px){#grid{grid-template-columns:repeat(6,1fr)}#grid button{font-size:15px}body{font-size:15px}#total{margin:0}.r{margin-left:0}header{gap:2px}.table{grid-template-columns:23% 27% 50%}.table [role=columnheader]{font-size:11px}.table [role=row]>*{font-size:clamp(12px,3.7vw,18px)}#msg{font-size:17px}}
+#grid button.hidden[aria-current=true]{outline-offset:1px}
+#explore{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--dim)}
+#jump{padding:5px 10px;font-size:15px}
+#jump:disabled{color:var(--dim);cursor:default;background:transparent}
+#grid{margin-top:12px}
+#grid button:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+#grid .hidden{border-color:var(--amber)}
+@media(max-width:420px){#grid{gap:5px}#grid button{font-size:13px;min-height:35px}#entry{font-size:14px}
+.table{grid-template-columns:24% 26% 50%}.table [role=cell]{font-size:clamp(12px,3.75vw,16px)}
+.table [role=columnheader]{letter-spacing:.025em;font-size:10px}#explore{font-size:14px}}
 </style>
 <header><b>PVE &nbsp; / &nbsp; REPLAY</b><span>YAJL 2.1.0 &nbsp; · &nbsp; QNX OS 8.0.0 &nbsp; / &nbsp; x86-64 QEMU</span></header>
 <h1>Can you trust the printed digits?</h1>
 <nav aria-label="Change the C build" id="modes"><span id="total" aria-live="polite"></span></nav>
+<div id="explore"><button id="jump">Next hidden mismatch</button>
+<span id="hiddenCount" aria-live="polite"></span></div>
 <div id="grid" role="group" aria-label="Select one of the 48 confirmation arrays"></div>
 <p class="note"><span>✓ Both pass</span><span>W Word differs</span><span>T Text differs</span><span>× Both differ</span>Each cell tests two numbers.</p>
 <section><h2 id="number"></h2><button id="one">First value</button><button id="two">Second value</button><button class="r" id="toggle">Show bits</button></section>
 <code id="entry"></code>
-<div class="table" id="table"></div><p id="msg" aria-live="polite"></p>
+<div class="table" id="table" role="table" aria-label="Printed digits and binary64 words"></div><p id="msg" aria-live="polite"></p>
 <footer>Recorded confirmation · Normal output and a separate trace of the value at the display call. The reference is computed independently. No guest runs in this page.</footer>
 <script>
 const data=/*RECORDS*/null, el=id=>document.getElementById(id);
 if(!data){document.body.textContent="Run python3 -B replay/view.py --out walkthrough.html and open the resulting file.";throw Error('Template only')}
+// The list is per build. A hidden mismatch requires BOTH texts to match.
+const hidden = {};
+for(const [key,run] of Object.entries(data.builds)){
+ hidden[key]=[];
+ run.forEach((v,i)=>{
+   const expected=data.ref[i];
+   if(v[0]!==expected[0] || v[1]!==expected[1])return;
+   const first=v[2]!==expected[2]?0:v[3]!==expected[3]?1:null;
+   if(first!==null)hidden[key].push([i,first]);
+ });
+}
+el('jump').onclick=()=>{
+ const options=hidden[mode];
+ if(!options.length)return;
+ [row,col]=options.find(entry=>entry[0]>row)||options[0];
+ reveal=true;
+ draw();
+ el(col===0?'one':'two').focus();
+};
 let mode='a0', row=0, col=1, reveal=false;
 function btn(text,action){let b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
 const modes={},cells=[];
@@ -32,10 +63,13 @@ el('one').onclick=()=>{col=0;draw()};el('two').onclick=()=>{col=1;draw()};el('to
 function draw(){
  for(let k in modes)modes[k].setAttribute('aria-pressed',k===mode);
  const a=data.builds[mode];let score=0;
+ const count=hidden[mode].length;
+ el('jump').disabled=count===0;
+ el('hiddenCount').textContent=count+(count===1?' array':' arrays')+' with matching text but a wrong value';
  a.forEach((r,i)=>{
    const ref=data.ref[i], w=r[2]===ref[2]&&r[3]===ref[3], t=r[0]===ref[0]&&r[1]===ref[1];
    let key=w&&t?'✓':w?'T':t?'W':'×';if(key==='✓')score++;
-   let b=cells[i];b.textContent=String(i+1).padStart(2,'0')+' '+key;b.className=w&&t?'pair':'miss';
+   let b=cells[i];b.textContent=String(i+1).padStart(2,'0')+' '+key;b.className=w&&t?'pair':t?'miss hidden':'miss';
    b.setAttribute('aria-current',i===row);b.setAttribute('aria-label','Array '+(i+1)+', word '+(w?'pass':'fail')+', text '+(t?'pass':'fail'));
  });
  el('total').textContent=score+' / 48 pass both';
@@ -44,11 +78,20 @@ function draw(){
  el('entry').textContent=data.inputs[row].slice(1,-1).split(',')[col];
  const ref=data.ref[row], run=a[row],txt=ref[col]===run[col],word=ref[2+col]===run[2+col];
  const box=el('table');box.replaceChildren();
- function cell(tag,x,c=''){let s=document.createElement(tag);s.textContent=x;s.className=c;box.appendChild(s)}
+ let line;
+ function cell(tag,x,c=''){
+   if(tag==='span'||!line){
+     line=document.createElement('div');line.style.display='contents';
+     line.setAttribute('role','row');box.appendChild(line);
+   }
+   const s=document.createElement(tag);s.textContent=x;s.className=c;
+   s.setAttribute('role',tag==='b'?'columnheader':tag==='span'?'rowheader':'cell');
+   line.appendChild(s);
+ }
  for(let t of ['Source','Printed','Binary64 word'])cell('b',t);
  for(let r of [run,ref]){cell('span',r===run?'QNX':'Reference');cell('code',r[col],r===ref?'':txt?'hit':'bad');cell('code',reveal?r[2+col]:'••••••••',r===ref||!reveal?'':word?'hit':'bad')}
  el('toggle').textContent=reveal?'Hide bits':'Show bits';
- el('msg').textContent=!reveal?'Check the value reaching the display.':word?(txt?'Both checks pass for this value.':'Right value, different text.'):(txt?'Same digits, different value.':'The value and the text both differ.');
+ el('msg').textContent='Array '+(row+1)+' · '+(col?'Second':'First')+' value — '+(!reveal?'Check the value reaching the display.':word?(txt?'Both checks pass for this value.':'Right value, different text.'):(txt?'Same digits, different value.':'The value and the text both differ.'));
 }
 draw();
 </script></html>
