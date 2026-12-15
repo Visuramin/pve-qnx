@@ -7,7 +7,7 @@ import tempfile
 from bridge import ROOT, cost, decisions, digest, expected, pack, prepare, require
 
 HERE = Path(__file__).resolve().parent
-PIN = "f2b8fd3386efccda278ec2eb7a27716d13f22ba7cb383d6f0ad085f7c5e503d5"
+PIN = "0751018a1385fd98083a448c157d08f0acb06b88a63ce2b0d0225768271ff899"
 
 
 def study():

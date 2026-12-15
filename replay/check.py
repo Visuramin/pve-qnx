@@ -9,7 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 PINS = {
-    "regression": "de4994fac4048632161ff9a976cdc693bd0c0b049edff9b724f266c535ddd20a",
+    "regression": "3c14640e6bb386b665e88d33a0437f74b021af8c7c84c5c27f14cbda4c0fcff9",
     "select": "06f963c8b92c9b06ea3631d1f0c0b6dd07e692d296b09219de6a2b188ae448e2",
     "confirm": "dd8209815c5ca108ed8827108de223cf95d029615f4d65e0cfcb365750b3a598",
     "runs": "04211284c71efb374d44f1f838d487ad39b04bc5fc551d39b4b9d964928c5b59",
