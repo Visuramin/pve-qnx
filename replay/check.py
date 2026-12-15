@@ -9,6 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 PINS = {
+    "regression": "de4994fac4048632161ff9a976cdc693bd0c0b049edff9b724f266c535ddd20a",
     "select": "06f963c8b92c9b06ea3631d1f0c0b6dd07e692d296b09219de6a2b188ae448e2",
     "confirm": "dd8209815c5ca108ed8827108de223cf95d029615f4d65e0cfcb365750b3a598",
     "runs": "04211284c71efb374d44f1f838d487ad39b04bc5fc551d39b4b9d964928c5b59",
@@ -155,6 +156,40 @@ def show_summary(result, all_rows):
     print("Malformed inputs  |  8/8 expected responses preserved")
 
 
+def verify_controller(index, regression, base):
+    """Check a new controller against its own run. Never change the original pins."""
+    files = regression["source_sha256"]
+    require(files.keys() == index["source_sha256"].keys(), "Controller file list changed")
+    for name, digest in files.items():
+        raw = (base / name).read_bytes().replace(b"\r\n", b"\n")
+        require(sha256(raw).hexdigest() == digest,
+                f"Source mismatch in {name}. Keep your edits and use a clean checkout of this revision.")
+    phases = regression["phases"]
+    selection, confirmation = (phases[p]["decision"] for p in ("select", "confirm"))
+    require(selection["status"] == "PROPOSED" and confirmation["status"] == "ACCEPT"
+            and confirmation["selection"] == selection["review"]
+            and confirmation["review"] != index["decision"]["review"]
+            and selection["winner"] == confirmation["winner"] == index["decision"]["winner"]
+            and confirmation["export"] == index["decision"]["export"]
+            and phases["select"]["builds"] == phases["confirm"]["builds"],
+            "Regression and measured delivery disagree")
+    rerun = regression["clean_guest"]
+    require(rerun["guest"] == regression["target"] == "QNX 8.0.0 x86pc"
+            and rerun["binary"] == index["builds"]["a9"]["qnx_binaries"][0],
+            "Unexpected rebuilt program or guest")
+    for phase in ("select", "confirm"):
+        sheet = load(phase)
+        expected = {}
+        for system, arms in sheet["streams"].items():
+            for key, stream in arms.items():
+                expected[f"{system}-{key}.raw"] = stream["normal_sha256"]
+                expected[f"{system}-t{key[1:]}.raw"] = stream["traced_sha256"]
+        require(len(expected) == 48 and expected == phases[phase]["raw"]
+                and sheet["contract_sha256"] == phases[phase]["input"]
+                and rerun[phase]["sha256"] == expected["qnx-a9.raw"],
+                f"Regression capture differs in {phase}")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     detail = cli.add_mutually_exclusive_group()
@@ -172,9 +207,7 @@ def main():
         cli.error("--negative must be between 1 and 8")
     index = load("runs")
     if args.source:
-        for name, digest in index["source_sha256"].items():
-            raw = (HERE.parent / name).read_bytes().replace(b"\r\n", b"\n")
-            require(sha256(raw).hexdigest() == digest, f"Source mismatch in {name}")
+        verify_controller(index, load("regression"), HERE.parent)
     initial, ids = verify_phase(load("select"), 24)
     proposal = select(index, initial, 24)
     sheet = load("confirm")
@@ -198,6 +231,7 @@ def main():
     else:
         show_summary(result, args.all)
     if args.source:
+        print("Controller regression  |  96 recorded streams match the measured revision")
         print(f"Source files checked  |  {len(index['source_sha256'])}")
     print(f"\nOffline check passed  |  {proposal}  |  No guest started")
 

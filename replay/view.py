@@ -13,7 +13,8 @@ def main():
     dest = parser.parse_args().out
     if dest.suffix.lower() != ".html" or dest.exists():
         parser.error("Choose a new .html file. Existing files will be preserved.")
-    subprocess.run([sys.executable, "-IB", str(check.HERE / "check.py"), "--source"], check=True)
+    if subprocess.run([sys.executable, "-IB", str(check.HERE / "check.py"), "--source"]).returncode:
+        sys.exit("Report withheld. Check the message above and use a clean copy of this revision.")
     sheet = check.load("confirm")
     rows, _ = check.expected(sheet["contract"], 48)
     samples = {key: sheet["measurements"][sheet["streams"]["qnx"][key]["sample"]]

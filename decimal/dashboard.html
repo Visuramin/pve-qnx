@@ -90,7 +90,7 @@ for(const [label,val] of [["Input numbers",rows.length],["Native differences",ro
 const el=cell(stats,"div","","stat");cell(el,"span",val);cell(el,"div",label)}
 const shown=rows.filter(r=>f==="all"||(f==="wide"?r[6]:r[5])!==r[3]);const tbody=get("body");tbody.replaceChildren();
 for(const r of shown){const tr=cell(tbody,"tr","");const td=cell(tr,"td","","long");cell(td,"code",r[1]);cell(td,"div",r[2]);for(let i=3;i<8;i++){cell(cell(tr,"td","",r[i]!==r[3]?"bad":""),"code",r[i]);}}
-get("count").textContent=shown.length+" matching rows in this view.";
+get("count").textContent=shown.length+(shown.length===1?" matching row":" matching rows")+" in this view.";
 const v=evidence.summary.libraries[lib].cand;
 get("ipc").textContent="The QNX coordinator checked "+v.ipc16.rows+" scalar results in "+v.ipc16.messages+" native request/reply messages. Single-result messages required "+v.ipc1.messages+" round trips. Both traversed a process boundary.";
 }
@@ -103,7 +103,7 @@ const name=get("cfgLib").value,table=qual.tables[name],changed=table.rows.filter
 get("configSummary").textContent=name+" returned a different binary64 value in "+changed+" of "+table.rows.length+" configuration documents. The approved source differed in "+table.rows.filter(r=>r[1]!==r[3]).length+". Each document was parsed through the public table API.";
 get("patch").textContent=table.diff;
 for(const r of table.rows){if(!r[0].includes(q)||(only&&r[1]===r[2]))continue;let tr=cell(get("configRows"),"tr","");r.forEach((v,i)=>cell(cell(tr,"td","",i===2&&r[1]!==v?"bad":""),"code",v));n++;}
-get("configCount").textContent=n+" matching rows.";}
+get("configCount").textContent=n+(n===1?" matching row.":" matching rows.");}
 function showView(name){for(const btn of document.querySelectorAll("nav button")){const on=btn.dataset.view===name;btn.setAttribute("aria-pressed",String(on));get(btn.dataset.view).hidden=!on;}}
 for(const btn of document.querySelectorAll("nav button")){btn.addEventListener("click",()=>showView(btn.dataset.view));if(!qual&&btn.dataset.view!=="json")btn.hidden=true}
 if(qual){const r=qual.review,n=r.config_differences["qnx-told"].length;
