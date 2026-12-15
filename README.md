@@ -94,7 +94,7 @@ These inputs deliberately stress rounding boundaries. The counts apply to this d
 
 ### Why this matters for QNX
 
-A C program can take a different branch after a port even when its logs look identical. PVE lets you review the [two calls that changed](CODELAB_EN.md#review-the-two-calls) and the evidence for each edit without rebuilding 12 variants by hand. The [other experiments](#explore-other-workflows) trace differences into configuration values and decisions made by a receiving process.
+A C program can take a different branch after a port even when its logs look identical. PVE lets you review the [two calls that changed](CODELAB_EN.md#review-the-two-calls) and the evidence for each edit without rebuilding 12 variants by hand. The checkout includes the two edited lines and the [recorded patch digest](replay/runs.json). A [fresh run](CODELAB_EN.md#4-run-on-qnx-8) produces the full diff and the source tree you can rebuild. The [other experiments](#explore-other-workflows) trace differences into configuration values and decisions made by a receiving process.
 
 ## From source to a reviewable change
 
@@ -152,7 +152,7 @@ Each row counts either correct results or errors. The inputs and acceptance crit
 | [TinyExpr receiver](guide/threshold/README.md#what-did-the-other-process-decide) · Wrong QNX decisions on separate cases | 14/96 → 0/96 |
 | [TinyExpr long literals](guide/threshold/long.md) · Wrong comparisons with the earlier span edit and the optional replacement on two new sets | 12/24 → 0/24 and 8/16 → 0/16 |
 
-The YAJL replay checks only the first row. For decimal formatting and the earlier IPC study, the guides explain how to repeat the experiments. Their full raw runs are outside this repository.
+The YAJL replay checks all 48 confirmation arrays. It covers only the YAJL experiment in this table. For decimal formatting and the earlier IPC study, the guides explain how to repeat the experiments. Their full raw runs are outside this repository.
 
 **Can a value change a decision?** [Try TinyExpr offline](CODELAB_EN.md#5-follow-a-value-into-another-process). In all 72 boundary cases, the original calculator printed the expected digits. The reader edit corrected 16 comparisons on each system. In the separate [archive exercise](guide/decision-path/README.md), the receiver still flagged all eight deliberate changes after the patch eliminated the false alarms.
 

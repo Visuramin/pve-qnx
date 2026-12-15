@@ -1,6 +1,6 @@
 # Repair a maintenance-routing decision on QNX 8
 
-A maintenance desk handles weekday requests. A separate on-call team handles weekends. Thursday, February 29, 2024, should reach the desk. The original application sends it to the on-call team on our QNX guest, even though its date parser consumes the whole input.
+A maintenance desk handles weekday requests. A separate on-call team handles weekends. Thursday, February 29, 2024, should reach the desk. The original application sends it to the on-call team on the QNX guest, even though its date parser consumes the whole input.
 
 In this lab you will capture the fields returned by the target C library, generate a C source change for a supported caller, cross-build it, and check the resulting routing decisions against an independent calendar. The application is a controlled teaching example.
 

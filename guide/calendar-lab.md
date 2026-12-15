@@ -28,7 +28,7 @@ qnx$ ./civil 2024-02-29
 
 Now inspect query 26. Both libraries reject `09:x`, but one changes the hour before returning. Checking only the return pointer would miss that difference.
 
-**What if we only expand the date alias?** In the replay, `alias-only` increases the number of cases that differ from Linux from 11 to 13. The complete repair reduces it to zero. Each case counts once across two initial error states.
+**What if only the date alias changes?** In the replay, `alias-only` increases the number of cases that differ from Linux from 11 to 13. The complete repair reduces it to zero. Each case counts once across two initial error states.
 
 ![Of 40 date cases, 11 differed from Linux on native QNX, 13 with alias expansion alone and zero with all selected repairs. Each case counted once across two initial errno values.](results.png)
 
@@ -107,7 +107,7 @@ python3 -B workflow.py plan --input "$LAB/computed.c" --key service_log --out "$
 
 Expect exit status 2 and `REVIEW | REVIEW: a single direct format literal is required`. The review directory is created only after a supported plan. The runtime fallback for a noncanonical input is independently exercised in `record/guard.txt`.
 
-Each fresh run sets a seed before the first probe, records hashes of the recipe and source-analysis implementation and generates a relay function with new identifiers and 32 date/time messages. Open `$RUN/generated/relay.c`, its candidate and `$RUN/record/fixture.json`. The independent expected values use Python's date arithmetic. To repeat the same input set across two runs, pass `--seed tutorial-repeat` to both and use a new directory each time. The fixture generator is available to the authors. This is a controlled holdout.
+Each fresh run sets a seed before the first probe, records hashes of the recipe and source-analysis implementation and generates a relay function with new identifiers and 32 date/time messages. Open `$RUN/generated/relay.c`, its candidate and `$RUN/record/fixture.json`. The independent expected values use Python's date arithmetic. To repeat the same input set across two runs, pass `--seed tutorial-repeat` to both and use a new directory each time. You can inspect the [fixture generator](../portlab/fixture.py). This is a controlled holdout.
 
 ## 6 · Interpret an engineering comparison
 
@@ -117,9 +117,9 @@ Each fresh run sets a seed before the first probe, records hashes of the recipe 
 | Would a conventional implementation work? | Yes. The UTC/mktime comparison and PVE both produce 53/53 expected application rows and 148,800/148,800 exact maintenance rows. |
 | What did automation remove? | Once the image and toolchain are ready, one command handles compilation, all four guest boots, binary transfers, capture collection and checks. The earlier hands-on workflow had four operator transfer batches. |
 | What does the timing measure? | Nine alternating batches of 20,000 date parses per implementation after warm-up. QNX ClockCycles and the system-page frequency convert guest counter deltas to nanoseconds per call. Use the median and range. VM scheduling, workload and the chosen manual algorithm influence the result. |
-| Which domains did we exercise? | Eight literal input-date/time formats, four output-time formats and two bounded text formats in the C locale. Only the parsing family received repairs. The strict 400-year validation belongs to the separate maintenance caller. |
+| Which formats did the experiment cover? | Eight literal input-date/time formats, four output-time formats and two bounded text formats in the C locale. Only the parsing family received repairs. The strict 400-year validation belongs to the separate maintenance caller. |
 
-The experiment was run by the project team on one target architecture. Human time savings, field reliability and real-time deadlines require different experiments. [QNX cycle counter](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clockcycles.html) · [Original single-caller lab](maintenance.md)
+I ran this experiment on one target architecture. Human time savings, field reliability and real-time deadlines require different experiments. [QNX cycle counter](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clockcycles.html) · [Original single-caller lab](maintenance.md)
 
 ## Troubleshooting
 

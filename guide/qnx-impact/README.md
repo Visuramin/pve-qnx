@@ -11,16 +11,16 @@ The study uses the PVE decimal reader and one additional Clang AST check for a d
 
 ## Two-scale result
 
-The [recorded comparison](observations.json) counts QNX documents that matched both the expected binary64 values and the complete transcript. The two-scale generator is `wide.py`.
+The table counts documents whose printed output on QNX matched the reference. The [record](observations.json) lists binary64 mismatches separately. To [qualify](referee.py#L166-L170), a candidate had to get every value and every output right on both Linux and QNX. The two-scale generator is `wide.py`.
 
-| Edits | Selection → confirmation |
+| Edits | Correct output · selection → confirmation |
 | --- | ---: |
 | None | 0/24 → 0/48 |
 | Reader only | 0/24 → 0/48 |
 | Formatting only | 7/24 → 19/48 |
 | Both | 24/24 → 48/48 |
 
-Removing the reader edit cost 29 matches in confirmation. Removing the formatting edit cost all 48.
+Removing the reader edit cost 29 output matches in confirmation. Removing the formatting edit cost all 48.
 
 In a separate trial with smaller magnitudes, the selected reader-only candidate failed on four of 48 reserved documents. PVE rejected it. The two-scale trial used a separate reserve.
 

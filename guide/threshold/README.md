@@ -39,6 +39,8 @@ Each column counts cases. The same counts occurred on Linux and QNX OS 8.0.0 in 
 
 Select **Receiver set → QNX 8 → case 4**. The original word equals the limit, but the reference lies one step above it. Both programs display 63220. The receiver changes its answer to `<= 63220` from true to false. Try **Simple control** and **Invalid input**.
 
+**Reading an invalid result.** For receiver cases 104–111, both builds report a parse error. The [receiver](relay.c#L83) replies `-1` without comparing a number. The report repeats a note about comparing the word with the limit. That note applies only to valid inputs.
+
 The calculator evaluated each expression. A [separate caller](words.c) used the same library to write the literal's bits or error status to a file. A child read that file and sent the ID, status and word via `MsgSend`. The [QNX receiver](relay.c) used its own limit and operator to compare the word and reply. It never received the expected answer. Short, duplicate, out-of-order and invalid-state messages triggered errors. An empty receive timed out.
 
 On **96 further boundary inputs**, the original receiver path gave eight false positives and six false negatives. The edited path gave neither. Linux reproduced the expression results. Only QNX ran this message exchange. These generated cases target rounding boundaries. They share a design across sets and cannot estimate field reliability.

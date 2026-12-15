@@ -8,7 +8,7 @@ Start with a reviewed C11 project. The tool does not run arbitrary build scripts
 
 ## 1. Prepare a real parser
 
-Use Python 3.11+ with the tarfile data filter, Linux, Clang 17 and writable Linux storage. Work from the source root. Download the [YAJL 2.1.0 source archive](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and verify its SHA-256 digest against [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
+Use Linux, Python 3.11 or later, Clang 17, C development headers and writable Linux storage. Work from the source root. Download the [YAJL 2.1.0 source archive](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and verify its SHA-256 digest against [projects.py](projects.py). The exercise uses the original upstream `test/parsing/yajl_test.c` diagnostic CLI. The formatter in `json_reformat` forwards raw tokens and would not exercise this conversion. No source is fetched by these commands.
 
 In Bash, provide the archive path. Continue only if the SHA-256 matches `3fb73364a5a30efe615046d07e6db9d09fd2b41c763c5f7d3bfb121cd5c5ac5a`. Keep the [upstream notices](../../THIRD_PARTY.md) with the source.
 
@@ -28,7 +28,7 @@ Inspect the preview. PVE finds two possible readers and one formatting call in t
 
 Each reader can keep the native conversion or use the exact method. The formatting call has three options. It can keep the native formatter, use the general decimal formatter or use the compact six-digit implementation. Together these choices yield **2 × 2 × 3 = 12 candidates**.
 
-For the optional second project, finish the YAJL exercise first. Start again with a fresh `T` and replace `yajl` with `jansson` in both setup commands. Use the [Jansson 2.14 archive and its own digest](../jansson/README.md) in place of the YAJL archive and use seed `2151101`. This exercises an interactive program with a different output grammar.
+For the optional second project, finish the YAJL exercise first. The Jansson setup also requires Python’s `tarfile` data filter. Start again with a fresh `T` and replace `yajl` with `jansson` in both setup commands. Use the [Jansson 2.14 archive and its own digest](../jansson/README.md) in place of the YAJL archive and use seed `2151101`. This exercises an interactive program with a different output grammar.
 
 ## 2. Review the contract before execution
 
@@ -49,7 +49,7 @@ This workflow excludes interactive shells, arbitrary format strings and timing s
 
 ## 3. Select without touching the source
 
-Use an activated QNX SDP 8 environment, QEMU tools, your own authorized QNX OS 8 x86-64 raw disk and the same exclusive guest lock as other local PVE runs. Check the [guest identity, transfer device and working directories](../calendar-lab.md#guest-compatibility) before starting QEMU. In the same Bash session, enter absolute paths for the disk and lock file. Use an existing parent directory for the lock outside the project tree. Review all source files and both case contracts before granting execution. Keep the outputs on a native Linux filesystem. Each guest uses a temporary overlay and no network interface.
+Activate QNX SDP 8 for `qcc -Vgcc_ntox86_64`. You need `qemu-img`, `qemu-system-x86_64`, your own authorized QNX OS 8 x86-64 raw disk and the same exclusive guest lock as other local PVE runs. The local disk path must contain no commas. Check the [guest identity, transfer device and working directories](../calendar-lab.md#guest-compatibility) before starting QEMU. In the same Bash session, enter absolute paths for the disk and lock file. Use an existing parent directory for the lock outside the project tree. Review all source files and both case contracts before granting execution. Keep the outputs on a native Linux filesystem. Each guest uses a temporary overlay and no network interface.
 
 ~~~sh
 read -r -p "QNX raw disk path: " DISK

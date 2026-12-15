@@ -17,7 +17,7 @@ Choose how far to go, or [explore other projects](#more-labs).
 
 [Watch the YAJL walkthrough](https://www.youtube.com/watch?v=M4wObQleLnM&t=13s).
 
-Open a terminal at the repository root, beside `workflow.py`. Run `python3 --version` (`py -3 --version` on Windows) and check for Python 3.11 or later. On Windows, replace `python3` with `py -3` throughout the offline exercises. We ran the **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
+Open a terminal at the repository root, beside `workflow.py`. Run `python3 --version` (`py -3 --version` on Windows) and check for Python 3.11 or later. On Windows, replace `python3` with `py -3` throughout the offline exercises. The **YAJL 2.1.0 diagnostic program** (`yajl_test -m`) ran on the Linux host and in an x86-64 QEMU guest running QNX OS 8.0.0.
 
 ## 1. Compare the digits
 
@@ -241,7 +241,7 @@ This path starts from the original diagnostic program. The tool compares source 
 
 ### Prepare and preview
 
-Use a native Linux working directory. The host exercises were checked with Ubuntu 24.04, Python 3.12.3, Clang 17.0.6 and C development headers. Use Python 3.11+ with the `tarfile` data filter available. Supply your own [YAJL 2.1.0 tag tarball](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and retain the [ISC notice](guide/console/YAJL-COPYING.txt). The lab links the upstream diagnostic and library C files directly with C11, `-O2` and libm.
+Use a native Linux working directory. The host exercises were checked with Ubuntu 24.04, Python 3.12.3, Clang 17.0.6 and C development headers. Use Python 3.11 or later. Supply your own [YAJL 2.1.0 tag tarball](https://codeload.github.com/lloyd/yajl/tar.gz/refs/tags/2.1.0) and retain the [ISC notice](guide/console/YAJL-COPYING.txt). The lab links the upstream diagnostic and library C files directly with C11, `-O2` and libm.
 
 Keep this Bash shell open. Run each `read` line separately and answer its prompt before pasting the next command. Start with the absolute path to the archive. After `sha256sum`, pause and compare the digest with the [pinned archive identity](THIRD_PARTY.md). Stop if it differs. The preparation tool refuses a different archive.
 
@@ -281,7 +281,7 @@ This profile recognizes direct standard `strtod` calls and standalone literal `%
 
 ### Select on 24 arrays
 
-Activate your licensed QNX SDP 8 environment with `qcc`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Check [guest compatibility](guide/calendar-lab.md#guest-compatibility) first. The runner expects `uname -srm` to print `QNX 8.0.0 x86pc`. It mounts the transfer partition `/dev/hd1t6` read-only. Use a single agreed lock path for all runs sharing the guest. Keep the lock outside the project. Each guest uses a temporary disk overlay with networking disabled.
+Activate your licensed QNX SDP 8 environment. The build uses `qcc -Vgcc_ntox86_64`. You need `qemu-img`, `qemu-system-x86_64` and your authorized x86-64 QNX OS 8 raw disk. Use a local disk path without commas. Check [guest compatibility](guide/calendar-lab.md#guest-compatibility) first. The runner expects `uname -srm` to print `QNX 8.0.0 x86pc`. It mounts the transfer partition `/dev/hd1t6` read-only. Use a single agreed lock path for all runs sharing the guest. Choose a lock file in an existing directory outside the project. Each guest uses a temporary disk overlay with networking disabled.
 
 **Stop and inspect the sources, build and both case files.** Only use `--execute-reviewed` after review. Keep the same shell for the remaining steps.
 
@@ -325,7 +325,9 @@ Expect `OFFLINE_RECHECK` with `"delivery_intact": true` and `"approval_issued": 
 
 ### Inspect the result and roll back
 
-If `a9` won, open `$T/check/a9.diff`. Compare the recorded finalists. Both `a5` and `a9` changed two calls and produced 55,712-byte files. The `code` objective favored `a9` because its allocated executable sections totaled 30,946 bytes versus 31,730 for `a5`. Measure execution time separately.
+If `a9` won, open `$T/check/a9.diff` to review the changes to the C files. Rebuild from a copy of `$T/check/delivery/source`, which also includes `exact.h`, `console6.h` and `PVE-LICENSE`.
+
+Compare the recorded finalists. Both `a5` and `a9` changed two calls and produced 55,712-byte files. The `code` objective favored `a9` because its allocated executable sections totaled 30,946 bytes versus 31,730 for `a5`. Measure execution time separately.
 
 - `KEEP` — The original met the selection contract. Leave it in place.
 - `REVIEW` — Read the reason. Check the input, reviewed hashes and unused destinations. Do not export.
@@ -343,7 +345,7 @@ To recover the original, repeat the build in a fresh copy of `$T/app/parser` usi
 
 ### Review the two calls
 
-In the recorded YAJL result, compare these selected lines from the a9 patch with your own delivery. The [build record](replay/runs.json) gives the site order, choices and patch digest. See the [YAJL license](guide/console/YAJL-COPYING.txt).
+You can review these two calls from the recorded `a9` patch offline. If you ran the QNX exercise, compare them with your own delivery. The [build record](replay/runs.json) gives the site order, choices and patch digest. See the [YAJL license](guide/console/YAJL-COPYING.txt).
 
 ~~~diff
 - d = strtod((char *) buf, NULL);
@@ -364,7 +366,7 @@ python3 -B guide/threshold/check.py --row 1 --out threshold.html
 
 Open the generated file in a browser with JavaScript enabled. Under **Confirmation**, compare **Original** and **Span edit** for case 1. Both print `31427`. The edited value is one binary64 step below that limit, so `>= 31427` changes from true to false. Switch to **Linux** and check the same case. Expand **Compare the other approaches**. Why do the two display edits leave the comparison unchanged?
 
-Choose **Receiver set → QNX 8 → case 4**. Who decided whether the value was at most 63220? The QNX receiver compared the transmitted word with its own limit. Its answer changed from true to false. On the 96 boundary cases in this separate set, the number of wrong receiver decisions fell from 14 to zero. Switching to Linux shows the calculator result only.
+Choose **Receiver set → QNX 8 → case 4**. Who decided whether the value was at most 63220? The QNX receiver compared the transmitted word with its own limit. Its answer changed from true to false. On the 96 boundary cases in this separate set, the number of wrong receiver decisions fell from 14 to zero. Switching to Linux shows the calculator result only. For **Invalid input**, read the [error status](guide/threshold/README.md#what-did-the-other-process-decide). The receiver skips the numeric comparison.
 
 If the file already exists, choose another name after `--out` and open the file you created. Without JavaScript, run `python3 -B guide/threshold/check.py --set relay --row 4`. For QNX, look for `1` in the original row and `0` in the edited row. If a source digest differs, keep your work and retry in a clean copy of the same revision. [Inspect the reader and stage a separate trial](guide/threshold/README.md) with your own copy of TinyExpr.
 
@@ -388,7 +390,7 @@ Answer from your results before opening the notes.
 </details>
 
 ## More labs
-**Can a long decimal change a decision?** In the [long decimal exercise](guide/threshold/long.md), boundary case 6 rounds to 157 in binary64. Predict the result of `value <= 157`. Run `python3 -B guide/threshold/long_replay.py` for the two sets of totals. The optional replacement should report zero wrong comparisons in both sets. Inspect the individual record in the guide. What would a caller learn from the floating-point flags alone?
+**Can a long decimal change a decision?** In the [long decimal exercise](guide/threshold/long.md), the seventh boundary input (zero-based index 6) rounds to 157 in binary64. Predict the result of `value <= 157`. Run `python3 -B guide/threshold/long_replay.py` for the two sets of totals. The optional replacement should report zero wrong comparisons in both sets. Inspect the individual record in the guide. What would a caller learn from the floating-point flags alone?
 
 
 **Can a one-step difference trigger an alert in another process?** Use a checkout that contains [the archive exercise](guide/decision-path/README.md). Before opening the result, predict how a receiver would classify a supposedly unchanged snapshot if one of three readings differed by one binary64 step.

@@ -68,6 +68,8 @@ Four disposable boot overlays protect the original disk. The runner verifies bin
 
 Open `$RUN/numeric-record/ccand-ipc.txt`. The candidate executable sends its parsed values to a separate QNX coordinator. Each reply acknowledges one validated message. The coordinator checks the sending process, sequence, message sizes and the exact returned words. It retains the received stream. The host rechecks that stream against its own oracle. Compare the last line with `ccand-single.txt`. For the same 390 documents, groups of up to 16 use **25 request/reply exchanges**. One result per message uses **390**. The byte counts cover application payloads. Time includes process startup and parsing in this experiment. [QNX synchronous messaging](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html)
 
+**Do the two captures agree?** In the original cJSON runs, the binary64 word for input 306 ends in `7` in the [standalone record](../numeric-record/cnative.txt#L307) and `8` in the [batched IPC record](../numeric-record/cnative-ipc.txt#L307). This is the only word that differs between those two captures. The records do not establish why. With the selected reader, the [standalone](../numeric-record/ccand.txt#L307) and [IPC](../numeric-record/ccand-ipc.txt#L307) words both match the reference, `430acf02fc579d17`.
+
 For each library, compare its seven batch timings in the native and candidate `*-bench.txt` files. Each batch parses eight passes over the same mixed workload. Guest cycles use the measured system-page frequency. The candidate can be slower. Neither guest timing nor ELF size measures worst-case latency or process peak memory.
 
 ## 6 · Revisit the earlier calendar problem

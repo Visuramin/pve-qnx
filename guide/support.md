@@ -10,7 +10,7 @@ Start with the task you want to complete. Run commands from the repository root.
 - [Replay the recorded YAJL decision](../replay/README.md) offline.
 - [Preview a change in one C file](source-preview.md) or [import a project](import-project.md) on Linux.
 - [Run a fresh selection and confirmation on QNX](console/README.md) with your own SDK and guest image.
-- [See how PVE checks a source edit](qualification-path.png).
+- [See how PVE checks a source edit](qualification-path.png). Compare Linux and QNX results, use Clang to match the call to the source bytes, run the candidate on QNX and check reserved inputs against an independent reference.
 
 All recorded target runs here used QNX OS 8.0.0 x86pc in a local x86-64 QEMU guest. They do not establish physical hardware performance or real-time guarantees. Customer deployments and human usability were outside the evaluation.
 

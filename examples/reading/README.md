@@ -1,6 +1,6 @@
 # When a reading at the boundary lands in the wrong group
 
-The small [C reader](reading.c) sorts signed offsets into three groups. Values from −384.941 mm to +384.941 mm, including both limits, belong in **IN**. Each other valid reading goes to **LOW** or **HIGH**. We chose this example because the PVE catalog exercise had already identified a one-step rounding difference at 384.941. These [15 lines](cases.txt) demonstrate the consequence for one decision rule. They do not estimate how often this happens in field data.
+The small [C reader](reading.c) sorts signed offsets into three groups. Values from −384.941 mm to +384.941 mm, including both limits, belong in **IN**. Each other valid reading goes to **LOW** or **HIGH**. I chose this example because the PVE catalog exercise had already identified a one-step rounding difference at 384.941. These [15 lines](cases.txt) demonstrate the consequence for one decision rule. They do not estimate how often this happens in field data.
 
 ## Check the captures
 
@@ -45,7 +45,7 @@ LC_ALL=C "$work/trial" < "$d/cases.txt" > "$work/trial.txt"
 python3 -B "$d/check.py" "$work/native.txt" "$work/trial.txt"
 ```
 
-The [preview](../../guide/source-preview.md) reports **TRIAL** and **UNMEASURED** at generation time. We then built and ran the two programs separately on the target. With the licensed QNX SDP 8 environment sourced on the host, keep the shell variables from above and run the following.
+The [preview](../../guide/source-preview.md) reports **TRIAL** and **UNMEASURED** at generation time. I then built and ran the two programs separately on the target. With the licensed QNX SDP 8 environment sourced on the host, keep the shell variables from above and run the following.
 
 ```sh
 qcc -Vgcc_ntox86_64 -D_QNX_SOURCE -std=c11 -O2 -D_XOPEN_SOURCE=700 "$d/reading.c" -lm -o "$work/qnx-native"
