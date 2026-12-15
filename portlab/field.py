@@ -109,6 +109,34 @@ def fingerprint(rec):
             "files":{k:digest((rec/k).read_bytes()) for k in RAW}}
 
 
+def capture_matches(actual, seal, saved, pins):
+    """Only an exact historical capture can use its recorded Python controller.
+
+    All raw files, C helpers, license, input and output bytes must still match.
+    Recompute the decision with today's verifier and keep export opt-in.
+    Fresh captures and unknown records must match the entire current engine.
+    """
+    if pack(actual) == seal:
+        return True
+    if not saved or digest(seal) not in pins:
+        return False
+    from .replay_profiles import CHECKED_READERS
+    recorded = json.loads(seal)
+    return (digest(pack(actual["engine"])) in CHECKED_READERS
+            and recorded["engine"].keys() == actual["engine"].keys()
+            and recorded["files"] == actual["files"]
+            and all(recorded["engine"][name] == value for name, value in actual["engine"].items()
+                    if not name.endswith(".py")))
+
+
+TELEMETRY_PINS = frozenset((
+    "276fc658a6e65d267261af6b0620ad93ff6e03df913305e6270f038872a40913",
+    "8ae2f88e8c4e18b387afb091ec3402db31335c772deb5c8517fd39372cb41094",
+    "e0dc6c01bb33ef5219d4e7a722cbcd191cd5abb3050882bebaaf79681e444006",
+    "985dafdb1ce49fa55808b44256e81863058804b125f0fe7c8b3c2360f7c9436f",
+))
+
+
 def evaluate(rec, expected_hash=None, *, saved=True):
     """Replay never invokes the compiler, the application, or the guest."""
     require(rec.is_dir() and not rec.is_symlink() and
@@ -120,7 +148,8 @@ def evaluate(rec, expected_hash=None, *, saved=True):
     seal=(rec/"manifest.json").read_bytes()
     stamp=digest(seal)
     require(expected_hash is None or expected_hash==stamp, "Capture does not match the trusted SHA-256.")
-    require(pack(fingerprint(rec))==seal, "Capture, helper or analysis engine changed.")
+    actual = fingerprint(rec)
+    require(capture_matches(actual, seal, saved, TELEMETRY_PINS), "Capture, helper or analysis engine changed.")
     plan=read(rec/"contract.json")
     inputs=check_plan(plan)
     require(inputs==(rec/"inputs").read_bytes(), "Input bytes or order changed.")
@@ -164,7 +193,7 @@ def evaluate(rec, expected_hash=None, *, saved=True):
             "manifest_sha256":stamp,"selected":plan["selected"],"source_sha256":plan["source_sha256"]}
     if saved:
         require((rec/"decision.json").read_bytes()==pack(result), "Saved decision disagrees with the observed rows.")
-    require(pack(fingerprint(rec))==seal and (rec/"manifest.json").read_bytes()==seal,
+    require(fingerprint(rec)==actual and (rec/"manifest.json").read_bytes()==seal,
             "A record changed during verification.")
     page={**result,"rows":rows,"source":name,"sites":sites,"title":plan["title"],
           "identity":identity.decode().strip(),"patch":(rec/"source.patch").read_text(encoding="utf-8-sig")}

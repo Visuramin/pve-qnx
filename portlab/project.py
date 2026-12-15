@@ -405,14 +405,23 @@ def fingerprint(rec):
             "files":{p:h for p,h in inventory(rec,1050).items() if p not in ("manifest.json","decision.json")}}
 
 
+ARCHIVE_PINS = frozenset((
+    "3416f6a884621a46d04e47d7b2e2a7ab1e639ac2e461bbd94cd4057df884a7e8",
+    "3114dc78e782e6d41f1b2b3d4ffa0ae1e561d1e08e9bd06115cbaa916fa1486e",
+    "051c95cccb93ddbe28d3a8d88210182004f76e34879dab187e72199d3ccda322",
+))
+
+
 def evaluate(rec,expected_hash=None,saved=True):
+    from .field import capture_matches
     names={"original","trial","units.json","contract.json","project.patch","inputs","identity.txt",
            "execution.json","build.json","manifest.json",*(arm+".txt" for arm in ARMS)}
     if saved:names.add("decision.json")
     require(not rec.is_symlink() and {p.name for p in rec.iterdir()}==names,"Missing or extra project record.")
     actual=fingerprint(rec)
-    stamp=digest(pack(actual))
-    require((rec/"manifest.json").read_bytes()==pack(actual),"Capture or project verifier changed.")
+    seal=(rec/"manifest.json").read_bytes()
+    stamp=digest(seal)
+    require(capture_matches(actual,seal,saved,ARCHIVE_PINS),"Capture or project verifier changed.")
     require(expected_hash is None or expected_hash==stamp,"Trusted manifest does not match.")
     plan=read(rec/"contract.json")
     units=configuration(plan)
@@ -480,7 +489,8 @@ def evaluate(rec,expected_hash=None,saved=True):
     result=dict(decision=decision,rows=len(rows),mismatch_rows=errors,regressions=regressions,
                 manifest_sha256=stamp,project_sha256=digest(pack(plan["files"])))
     if saved:require((rec/"decision.json").read_bytes()==pack(result),"Saved project verdict is inconsistent.")
-    require(fingerprint(rec)==actual,"Project record changed during verification.")
+    require(fingerprint(rec)==actual and (rec/"manifest.json").read_bytes()==seal,
+            "Project record changed during verification.")
     page={**result,"title":plan["title"],"identity":"QNX 8.0.0 x86pc","rows":rows,
           "files":files,"link_order":plan["link_order"],"binaries":binaries}
     return result,page
